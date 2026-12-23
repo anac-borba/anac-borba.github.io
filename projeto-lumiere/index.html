@@ -37,7 +37,7 @@
 <h1>O projeto Lumière</h1>
 <p class="lead" style="--i:1">Quatro ferramentas que acompanham a imagem de um filme, na ordem em que ele é feito: da pré-produção à cor final. Todas rodam no navegador, sem enviar nenhum arquivo para um servidor, e dividem a mesma ciência de cor por baixo.</p>
 </div>
-<nav class="indice" aria-label="Nesta página"><a href="#previs">Previs 3D</a><a href="#continuidade">Comparador de continuidade</a><a href="#analisador">Analisador de fotografia</a><a href="#lut">Gerador de LUT</a><a href="#projeto">O projeto viaja junto</a><a href="#cor-cinema">cor-cinema</a></nav>
+<nav class="indice" aria-label="Nesta página"><a href="#previs">Previs 3D</a><a href="#continuidade">Comparador de continuidade</a><a href="#analisador">Analisador de fotografia</a><a href="#lut">Gerador de LUT</a><a href="#projeto">O projeto viaja junto</a><a href="#caderno">Caderno de cinema</a><a href="#cor-cinema">cor-cinema</a></nav>
 <article class="artigo">
 <figure class="s"><nav class="dia" aria-label="As quatro ferramentas"><div class="fichas"><a class="p" style="--i:0" href="#previs"><small>Pré-produção</small>Previs 3D</a><a class="p" style="--i:1" href="#continuidade"><small>Set de filmagem</small>Comparador de continuidade</a><a class="p" style="--i:2" href="#analisador"><small>Estudo</small>Analisador de fotografia</a><a class="p" style="--i:3" href="#lut"><small>Pós-produção</small>Gerador de LUT</a></div></nav></figure>
 
@@ -45,7 +45,7 @@
 <h2 class="s" id="previs">Previs 3D</h2>
 <p class="s">Antes de filmar, a equipe precisa saber o que cabe no quadro. A Previs monta o set em 3D e mostra o enquadramento exato que uma lente e um sensor reais vão produzir.</p>
 <figure class="s larga"><img src="/projeto-lumiere/previs.jpg" data-modos width="1440" height="900" alt="Previs com a vista do set, a pirâmide de visão da câmera e o enquadramento em 2,39:1"></figure>
-<ul><li class="s"><b>Câmeras e lentes reais:</b> Alexa 35, Venice 2, V-Raptor, jogos Signature, Cooke e anamórficas 2x.</li><li class="s"><b>Luz do sol</b> pela data, hora e lugar, com hora dourada e hora azul.</li><li class="s">Movimento de câmera entre dois pontos e <b>storyboard em PDF</b>.</li></ul>
+<ul><li class="s"><b>Câmeras e lentes reais:</b> Alexa 35, Venice 2, V-Raptor, jogos Signature, Cooke e anamórficas 2x.</li><li class="s"><b>Luz do sol</b> pela data, hora e lugar, com hora dourada e hora azul, incluindo o verão nórdico, em que a noite quase não escurece.</li><li class="s">Movimento de câmera entre dois pontos e <b>storyboard em PDF</b>.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Previs-3D/">Abrir a ferramenta</a><a href="https://github.com/anac-borba/Previs-3D">Código</a></p>
 
 <p class="etapa s">Set de filmagem</p>
@@ -59,22 +59,26 @@
 <h2 class="s" id="analisador">Analisador de fotografia</h2>
 <p class="s">Para aprender com os filmes que eu admiro: o analisador lê um quadro ou um trecho e explica as escolhas de fotografia por trás dele.</p>
 <figure class="s larga"><img src="/projeto-lumiere/analisador.jpg" data-modos width="1440" height="900" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"></figure>
-<ul><li class="s"><b>Proporção de tela</b>, composição, paleta, exposição e direção da luz.</li><li class="s">Num trecho, acha os <b>cortes</b> e monta o <b>color script</b> do filme.</li><li class="s">Acerto medido em 400 quadros com valores conhecidos.</li></ul>
+<ul><li class="s"><b>Proporção de tela</b>, composição, paleta, exposição e direção da luz.</li><li class="s">Num trecho, acha os <b>cortes</b> e monta o <b>color script</b> do filme.</li><li class="s">Mede o <b>ritmo da montagem</b>, encontra os <b>silêncios</b> no áudio e estima a <b>escala de cada plano</b> pelos rostos.</li><li class="s">Acerto medido em 400 quadros com valores conhecidos.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/">Abrir a ferramenta</a><a href="https://github.com/anac-borba/Analisador-de-Fotografia">Código</a></p>
 
 <p class="etapa s">Pós-produção</p>
 <h2 class="s" id="lut">Gerador de LUT</h2>
 <p class="s">Na correção de cor, o diretor costuma chegar com uma referência: “quero este visual”. O gerador copia a cor dessa imagem e cria uma LUT pronta para o DaVinci Resolve e o Premiere.</p>
 <figure class="s larga"><img src="/projeto-lumiere/lut.jpg" data-modos width="1440" height="900" alt="Gerador de LUT aplicando o visual de uma referência" loading="lazy"></figure>
-<ul><li class="s">Entrada em <b>log de câmera</b> (ARRI LogC4, Sony S-Log3, RED, Panasonic) e <b>ACES</b>.</li><li class="s">Conversões conferidas com o <b>OpenColorIO</b>: erro abaixo de 0,1%.</li><li class="s">Exporta <b>.cube</b>, <b>.3dl</b> e <b>ASC CDL</b>.</li></ul>
+<ul><li class="s">Entrada em <b>log de câmera</b> (ARRI LogC4, Sony S-Log3, RED, Panasonic) e <b>ACES</b>.</li><li class="s">Conversões conferidas com o <b>OpenColorIO</b>: erro abaixo de 0,1%.</li><li class="s">Exporta <b>.cube</b>, <b>.3dl</b> e <b>ASC CDL</b>.</li><li class="s">Laboratório de <b>preto e branco</b> com filtros de lente, como na película, e grão.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/">Abrir a ferramenta</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Código</a></p>
 
 <h2 class="s" id="projeto">O projeto viaja junto</h2>
 <p class="s">Os planos salvos na Previs viram referência na Continuidade. O quadro analisado no Analisador vira a referência de cor do Gerador de LUT, que guarda o visual de volta no projeto. Tudo fica num arquivo <code>.lumiere</code>, que abre em qualquer uma das quatro.</p>
 <figure class="s larga"><div class="dia"><div class="fluxo"><span class="p" style="--i:0">plano + quadro</span><i class="p" style="--i:1"></i><span class="p" style="--i:2">takes comparados</span><i class="p" style="--i:3"></i><span class="p" style="--i:4">paleta e luz</span><i class="p" style="--i:5"></i><span class="p" style="--i:6">visual em LUT e CDL</span></div></div><figcaption>O que cada ferramenta grava no arquivo do projeto.</figcaption></figure>
 
+<h2 class="s" id="caderno">Caderno de cinema</h2>
+<p class="s">Estudo cinema por conta própria, então precisava de um lugar para juntar o que aprendo com cada filme. O caderno reúne, por filme, os quadros, as paletas, o ritmo, os silêncios e as escalas que salvei nas ferramentas, junto com as minhas anotações. O exemplo que vem nele é Morangos Silvestres, do Bergman, o meu filme favorito.</p>
+<p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/caderno.html">Abrir o caderno</a></p>
+
 <h2 class="s" id="cor-cinema">cor-cinema</h2>
-<p class="s">A ciência de cor das quatro virou uma biblioteca própria: curvas log de câmera, ACES, LUTs .cube e .3dl, ASC CDL, ΔE2000, cortes e paletas, validada contra o OpenColorIO e com tipos para TypeScript.</p>
+<p class="s">A ciência de cor das quatro virou uma biblioteca própria: curvas log de câmera, ACES, LUTs .cube e .3dl, ASC CDL, ΔE2000, cortes, paletas, ritmo, silêncio e preto e branco, validada contra o OpenColorIO e com tipos para TypeScript.</p>
 <pre class="s larga" tabindex="0"><code><span class="l"><span class="k">$</span> npm install cor-cinema</span><span class="l"></span><span class="l"><span class="k">import</span> { imageStats, createTransfer, generateLut, toCube } <span class="k">from</span> <span class="n">'cor-cinema'</span></span><span class="l"><span class="k">const</span> cor = <span class="f">createTransfer</span>(<span class="f">imageStats</span>(referencia), <span class="f">imageStats</span>(quadro))</span><span class="l"><span class="k">const</span> arquivo = <span class="f">toCube</span>(<span class="f">generateLut</span>(cor, <span class="n">33</span>))</span></code></pre>
 </article>
 </main>

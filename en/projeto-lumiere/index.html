@@ -37,7 +37,7 @@
 <h1>The Lumière project</h1>
 <p class="lead" style="--i:1">Four tools that follow the image of a film in the order it is made: from pre-production to the final grade. All of them run in the browser without uploading any file to a server, and they share the same color science underneath.</p>
 </div>
-<nav class="indice" aria-label="On this page"><a href="#previs">3D Previs</a><a href="#continuidade">Continuity checker</a><a href="#analisador">Cinematography analyzer</a><a href="#lut">LUT Generator</a><a href="#projeto">The project travels with you</a><a href="#cor-cinema">cor-cinema</a></nav>
+<nav class="indice" aria-label="On this page"><a href="#previs">3D Previs</a><a href="#continuidade">Continuity checker</a><a href="#analisador">Cinematography analyzer</a><a href="#lut">LUT Generator</a><a href="#projeto">The project travels with you</a><a href="#caderno">Cinema notebook</a><a href="#cor-cinema">cor-cinema</a></nav>
 <article class="artigo">
 <figure class="s"><nav class="dia" aria-label="The four tools"><div class="fichas"><a class="p" style="--i:0" href="#previs"><small>Pre-production</small>3D Previs</a><a class="p" style="--i:1" href="#continuidade"><small>On set</small>Continuity checker</a><a class="p" style="--i:2" href="#analisador"><small>Study</small>Cinematography analyzer</a><a class="p" style="--i:3" href="#lut"><small>Post-production</small>LUT Generator</a></div></nav></figure>
 
@@ -45,7 +45,7 @@
 <h2 class="s" id="previs">3D Previs</h2>
 <p class="s">Before shooting, the crew needs to know what fits in the frame. Previs builds the set in 3D and shows the exact framing a real lens and sensor will produce.</p>
 <figure class="s larga"><img src="/projeto-lumiere/previs.jpg" data-modos width="1440" height="900" alt="Previs with the set view, the camera frustum and the 2.39:1 framing"></figure>
-<ul><li class="s"><b>Real cameras and lenses:</b> Alexa 35, Venice 2, V-Raptor, Signature and Cooke sets and 2x anamorphics.</li><li class="s"><b>Sunlight</b> by date, time and place, with golden and blue hour.</li><li class="s">Camera moves between two marks and a <b>PDF storyboard</b>.</li></ul>
+<ul><li class="s"><b>Real cameras and lenses:</b> Alexa 35, Venice 2, V-Raptor, Signature and Cooke sets and 2x anamorphics.</li><li class="s"><b>Sunlight</b> by date, time and place, with golden and blue hour, including the Nordic summer, when the night barely gets dark.</li><li class="s">Camera moves between two marks and a <b>PDF storyboard</b>.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Previs-3D/">Open the tool</a><a href="https://github.com/anac-borba/Previs-3D">Code</a></p>
 
 <p class="etapa s">On set</p>
@@ -59,22 +59,26 @@
 <h2 class="s" id="analisador">Cinematography analyzer</h2>
 <p class="s">To learn from the films I admire: the analyzer reads a frame or a clip and explains the cinematography choices behind it.</p>
 <figure class="s larga"><img src="/projeto-lumiere/analisador.jpg" data-modos width="1440" height="900" alt="Analyzer showing a 2.39:1 letterbox, the subject on the left third and the palette" loading="lazy"></figure>
-<ul><li class="s"><b>Aspect ratio</b>, composition, palette, exposure and light direction.</li><li class="s">On a clip, it finds the <b>cuts</b> and builds the film’s <b>color script</b>.</li><li class="s">Accuracy measured on 400 frames with known values.</li></ul>
+<ul><li class="s"><b>Aspect ratio</b>, composition, palette, exposure and light direction.</li><li class="s">On a clip, it finds the <b>cuts</b> and builds the film’s <b>color script</b>.</li><li class="s">Measures the <b>editing rhythm</b>, finds the <b>silences</b> in the audio and estimates each <b>shot size</b> from the faces.</li><li class="s">Accuracy measured on 400 frames with known values.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/">Open the tool</a><a href="https://github.com/anac-borba/Analisador-de-Fotografia">Code</a></p>
 
 <p class="etapa s">Post-production</p>
 <h2 class="s" id="lut">LUT Generator</h2>
 <p class="s">In grading, the director often brings a reference: “I want this look”. The generator copies that image&#39;s color and creates a LUT ready for DaVinci Resolve and Premiere.</p>
 <figure class="s larga"><img src="/projeto-lumiere/lut.jpg" data-modos width="1440" height="900" alt="LUT generator applying the look of a reference" loading="lazy"></figure>
-<ul><li class="s"><b>Camera log</b> input (ARRI LogC4, Sony S-Log3, RED, Panasonic) and <b>ACES</b>.</li><li class="s">Transforms checked against <b>OpenColorIO</b>: error below 0.1%.</li><li class="s">Exports <b>.cube</b>, <b>.3dl</b> and <b>ASC CDL</b>.</li></ul>
+<ul><li class="s"><b>Camera log</b> input (ARRI LogC4, Sony S-Log3, RED, Panasonic) and <b>ACES</b>.</li><li class="s">Transforms checked against <b>OpenColorIO</b>: error below 0.1%.</li><li class="s">Exports <b>.cube</b>, <b>.3dl</b> and <b>ASC CDL</b>.</li><li class="s"><b>Black and white</b> lab with lens filters, as with film, and grain.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/">Open the tool</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Code</a></p>
 
 <h2 class="s" id="projeto">The project travels with you</h2>
 <p class="s">Shots saved in Previs become references in Continuity. A frame studied in the Analyzer becomes the color reference for the LUT Generator, which saves the look back into the project. Everything lives in one <code>.lumiere</code> file that opens in any of the four.</p>
 <figure class="s larga"><div class="dia"><div class="fluxo"><span class="p" style="--i:0">shot + frame</span><i class="p" style="--i:1"></i><span class="p" style="--i:2">takes compared</span><i class="p" style="--i:3"></i><span class="p" style="--i:4">palette and light</span><i class="p" style="--i:5"></i><span class="p" style="--i:6">look as LUT and CDL</span></div></div><figcaption>What each tool saves in the project file.</figcaption></figure>
 
+<h2 class="s" id="caderno">Cinema notebook</h2>
+<p class="s">I study cinema on my own, so I needed a place to gather what I learn from each film. The notebook collects, for each film, the frames, palettes, rhythm, silences and shot sizes I saved in the tools, together with my notes. The example it comes with is Wild Strawberries, by Bergman, my favourite film.</p>
+<p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/caderno.html">Open the notebook</a></p>
+
 <h2 class="s" id="cor-cinema">cor-cinema</h2>
-<p class="s">The color science behind all four became its own library: camera log curves, ACES, .cube and .3dl LUTs, ASC CDL, ΔE2000, shot detection and palettes, validated against OpenColorIO and typed for TypeScript.</p>
+<p class="s">The color science behind all four became its own library: camera log curves, ACES, .cube and .3dl LUTs, ASC CDL, ΔE2000, shot detection, palettes, rhythm, silence and black and white, validated against OpenColorIO and typed for TypeScript.</p>
 <pre class="s larga" tabindex="0"><code><span class="l"><span class="k">$</span> npm install cor-cinema</span><span class="l"></span><span class="l"><span class="k">import</span> { imageStats, createTransfer, generateLut, toCube } <span class="k">from</span> <span class="n">'cor-cinema'</span></span><span class="l"><span class="k">const</span> look = <span class="f">createTransfer</span>(<span class="f">imageStats</span>(reference), <span class="f">imageStats</span>(frame))</span><span class="l"><span class="k">const</span> file = <span class="f">toCube</span>(<span class="f">generateLut</span>(look, <span class="n">33</span>))</span></code></pre>
 </article>
 </main>
