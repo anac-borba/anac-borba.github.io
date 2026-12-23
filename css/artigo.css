@@ -49,6 +49,12 @@ figure video{display:block;width:100%;height:auto;border-radius:14px;background:
 .voltas .cab{background:none;padding:0 2px;color:var(--suave)}
 .voltas .some{border:1px dashed var(--traco);background:none}
 .voltas .fica{background:var(--quente)}.voltas .fica small{color:var(--laranja)}
+.fichas a{flex:1 1 130px;background:var(--peca);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--tinta);font-weight:500;transition:background-color .25s}.fichas a:hover{background:var(--quente)}
+.fichas a small{display:block;font-weight:400}
+.artigo li b{color:var(--tinta);font-weight:600}
+.etapa{margin:5.2em 0 0!important;font-size:17px;color:var(--laranja)}.etapa+h2{margin-top:.15em}
+figure img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1px var(--linha)}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:1.4em}.links a:first-child{font-weight:600}
 .barra{display:grid;grid-template-columns:130px 1fr;gap:10px 18px;align-items:center}.barra div{display:flex;align-items:center;gap:12px;color:var(--tinta)}
 .barra i{display:block;height:26px;border-radius:5px;background:var(--barra);transform-origin:0 50%;flex:none}.barra .r i{background:var(--calor)}
 .logs{display:grid;grid-template-columns:auto repeat(4,1fr);gap:8px}.logs span{height:42px;display:grid;place-items:center;border-radius:8px;background:var(--peca);color:var(--tinta);font:500 14px "JetBrains Mono",monospace}
