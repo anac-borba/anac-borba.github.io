@@ -39,6 +39,15 @@ ol,ul{padding-left:22px;margin:0 0 18px}
 li{margin-bottom:6px}
 .fim{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:16px}
 </style>
+<script>
+// Erros desta página vão para o meu monitor de erros (github.com/anac-borba/monitor-de-erros).
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://monitor-de-erros.onrender.com/sdk.js'; s.async = true;
+  s.onload = function () { window.Monitor && Monitor.init({ endpoint: 'https://monitor-de-erros.onrender.com/api/portfolio-anac-borba/events', release: 'portfolio' }); };
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <main>

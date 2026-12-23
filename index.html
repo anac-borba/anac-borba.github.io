@@ -35,6 +35,15 @@ img{max-width:100%;height:auto;display:block}
 .idioma{position:fixed;top:20px;right:22px;z-index:50;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#e9e6f5;text-decoration:none;padding:9px 13px;border:1px solid rgba(233,230,245,.28);border-radius:999px;background:rgba(43,45,54,.55);backdrop-filter:blur(8px);transition:border-color .2s}
 .idioma:hover{border-color:rgba(233,230,245,.7)}
 </style>
+<script>
+// Erros desta página vão para o meu monitor de erros (github.com/anac-borba/monitor-de-erros).
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://monitor-de-erros.onrender.com/sdk.js'; s.async = true;
+  s.onload = function () { window.Monitor && Monitor.init({ endpoint: 'https://monitor-de-erros.onrender.com/api/portfolio-anac-borba/events', release: 'portfolio' }); };
+  document.head.appendChild(s);
+})();
+</script>
 </head>
 <body>
 <a class="idioma" href="en/" hreflang="en" lang="en">EN</a>
