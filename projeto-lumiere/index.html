@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O projeto Lumière · Ana Clara Alcântara</title>
+<meta name="description" content="Quatro ferramentas de cinema que rodam no navegador, em ordem de produção: Previs 3D, Continuidade, Analisador de Fotografia e Gerador de LUT.">
+<meta property="og:title" content="O projeto Lumière">
+<meta property="og:description" content="Quatro ferramentas de cinema no navegador, da pré-produção à cor final.">
+<meta property="og:image" content="https://anac-borba.github.io/img/previa/projeto-lumiere.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://anac-borba.github.io/projeto-lumiere/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anac-borba.github.io/projeto-lumiere/">
+<link rel="alternate" hreflang="pt-BR" href="https://anac-borba.github.io/projeto-lumiere/">
+<link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/projeto-lumiere/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tema.css">
+<script src="/css/tema.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+main{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:40px 28px 100px}
+.topo{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--suave)}
+.topo a{text-decoration:none}.topo a:hover{color:var(--texto)}
+.hero{padding:90px 0 40px}
+.rot{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+h1{font-family:Unbounded,Inter,sans-serif;font-weight:700;font-size:clamp(42px,7.4vw,92px);line-height:1;letter-spacing:-.02em;margin:18px 0 26px}
+h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 65%,var(--c4) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--suave);max-width:720px;margin:0}
+.fitas{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.fita{font-size:13px;padding:6px 14px;border-radius:99px;border:1px solid var(--linha);background:color-mix(in srgb,var(--fundo2) 70%,transparent);color:var(--suave)}
+.fita b{color:var(--texto);font-weight:600}
+
+/* fluxo */
+.fluxo{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:70px 0 30px}
+.fluxo:before{content:"";position:absolute;left:23px;right:12%;top:23px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4));box-shadow:0 0 22px color-mix(in srgb,var(--c2) 50%,transparent)}
+.est{position:relative;text-decoration:none;display:block}
+.bola{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;font-family:Unbounded;font-weight:700;font-size:16px;
+  background:var(--fundo);border:3px solid var(--cor);color:var(--cor);box-shadow:0 0 0 6px var(--fundo),0 0 26px color-mix(in srgb,var(--cor) 60%,transparent);transition:.3s}
+.est:hover .bola{background:var(--cor);color:var(--fundo)}
+.fase{margin-top:18px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--cor)}
+.est h3{font-family:Unbounded;font-weight:500;font-size:18px;margin:4px 0 14px}
+.mini{aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 24px 50px -24px color-mix(in srgb,var(--cor) 70%,#000);transition:.35s}
+.mini img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+.est:hover .mini{transform:translateY(-6px)}.est:hover .mini img{transform:scale(1.05)}
+.e1{--cor:var(--c1)}.e2{--cor:var(--c2)}.e3{--cor:var(--c3)}.e4{--cor:var(--c4)}
+
+/* capítulos */
+.cap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center;padding:90px 0;border-top:1px solid var(--linha)}
+.cap:nth-of-type(even) .foto{order:2}
+.foto{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--linha);
+  box-shadow:0 40px 80px -40px color-mix(in srgb,var(--cor) 80%,#000),0 0 0 1px color-mix(in srgb,var(--cor) 25%,transparent)}
+.foto img{display:block;width:100%;height:auto}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,color-mix(in srgb,var(--cor) 22%,transparent));pointer-events:none}
+.num{font-family:Unbounded;font-weight:700;font-size:15px;color:var(--cor);display:flex;align-items:center;gap:12px}
+.num:after{content:"";height:2px;width:54px;background:var(--cor);border-radius:2px}
+.cap h2{font-family:Unbounded;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:14px 0 16px;letter-spacing:-.01em}
+.cap p{color:var(--suave);margin:0 0 16px}
+.cap ul{list-style:none;padding:0;margin:0 0 26px}
+.cap li{padding-left:24px;position:relative;margin-bottom:8px;color:var(--suave)}
+.cap li:before{content:"";position:absolute;left:0;top:.72em;width:10px;height:10px;border-radius:3px;background:var(--cor);transform:rotate(45deg)}
+.cap li b{color:var(--texto);font-weight:600}
+.botoes{display:flex;gap:12px;flex-wrap:wrap}
+.bt{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;font-size:15px;font-weight:600;text-decoration:none;transition:.25s}
+.bt.cheio{background:var(--cor);color:var(--fundo)}
+.bt.cheio:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px var(--cor)}
+.bt.borda{border:1.5px solid var(--linha);color:var(--texto)}
+.bt.borda:hover{border-color:var(--cor);color:var(--cor)}
+
+/* biblioteca */
+.lib{margin-top:20px;border-radius:22px;padding:44px;position:relative;overflow:hidden;
+  background:linear-gradient(var(--fundo2),var(--fundo2)) padding-box,linear-gradient(110deg,var(--c1),var(--c2),var(--c3),var(--c4)) border-box;border:2px solid transparent;
+  display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.lib h2{font-family:Unbounded;font-size:30px;margin:10px 0 12px}
+.lib p{color:var(--suave);margin:0}
+.term{font:15px/1.9 'JetBrains Mono',monospace;background:var(--codigo);border:1px solid var(--linha);border-radius:14px;padding:20px 22px;color:#c9c5da;overflow:auto}
+.term .p{color:var(--c2)}.term .k{color:var(--c4)}.term .s{color:var(--c3)}.term .f{color:var(--c1)}
+.fim{margin-top:80px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--fraco);font-size:14px;border-top:1px solid var(--linha);padding-top:26px}
+.fim a{text-decoration:none}.fim a:hover{color:var(--texto)}
+
+@media (max-width:860px){
+  .fluxo{grid-template-columns:1fr 1fr;gap:34px 18px}.fluxo:before{display:none}
+  .cap{grid-template-columns:1fr;gap:28px;padding:60px 0}.cap:nth-of-type(even) .foto{order:0}
+  .lib{grid-template-columns:1fr;padding:28px}
+}
+</style>
+<script>
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://monitor-de-erros.onrender.com/sdk.js'; s.async = true;
+  s.onload = function () { window.Monitor && Monitor.init({ endpoint: 'https://monitor-de-erros.onrender.com/api/portfolio-anac-borba/events', release: 'portfolio' }); };
+  document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<div class="luz"></div><div class="grao"></div>
+<main>
+<nav class="topo"><a href="/">← Voltar ao portfólio</a><a href="/en/projeto-lumiere/">English</a></nav>
+
+<header class="hero">
+  <div class="rot rev">Projeto · Cinema</div>
+  <h1 class="rev">O projeto <span>Lumière</span></h1>
+  <p class="lead rev">Quatro ferramentas que acompanham a imagem de um filme, na ordem em que ele é feito: da pré-produção à cor final. Todas rodam no navegador, sem enviar nenhum arquivo para um servidor, e dividem a mesma ciência de cor por baixo.</p>
+  <div class="fitas rev"><span class="fita"><b>4</b> ferramentas</span><span class="fita"><b>1</b> biblioteca de cor</span><span class="fita">Three.js · WebGL2 · visão computacional</span></div>
+</header>
+
+<div class="fluxo rev">
+  <a class="est e1" href="#previs"><div class="bola">1</div><div class="fase">Pré-produção</div><h3>Previs 3D</h3><div class="mini"><img src="/img/previs.jpg" alt="Previs 3D" loading="lazy"></div></a>
+  <a class="est e2" href="#continuidade"><div class="bola">2</div><div class="fase">Set de filmagem</div><h3>Continuidade</h3><div class="mini"><img src="/img/continuidade.jpg" alt="Comparador de continuidade" loading="lazy"></div></a>
+  <a class="est e3" href="#analisador"><div class="bola">3</div><div class="fase">Estudo</div><h3>Analisador</h3><div class="mini"><img src="/img/analisador.jpg" alt="Analisador de fotografia" loading="lazy"></div></a>
+  <a class="est e4" href="#lut"><div class="bola">4</div><div class="fase">Pós-produção</div><h3>Gerador de LUT</h3><div class="mini"><img src="/img/lut.jpg" alt="Gerador de LUT" loading="lazy"></div></a>
+</div>
+
+<section class="cap e1" id="previs">
+  <div class="foto rev"><img src="/img/previs.jpg" width="1440" height="900" alt="Previs com a vista do set, a pirâmide de visão da câmera e o enquadramento em 2,39:1" loading="lazy"></div>
+  <div class="rev">
+    <div class="num">01 · Pré-produção</div>
+    <h2>Previs 3D</h2>
+    <p>Antes de filmar, a equipe precisa saber o que cabe no quadro. A Previs monta o set em 3D e mostra o enquadramento exato que uma lente e um sensor reais vão produzir.</p>
+    <ul><li><b>Campo de visão calculado</b> a partir da distância focal e do tamanho do sensor.</li><li>Pirâmide de visão da câmera e proporções de tela como 2,39:1.</li><li>Feito com <b>Three.js</b>.</li></ul>
+    <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Previs-3D/">Abrir a ferramenta →</a><a class="bt borda" href="https://github.com/anac-borba/Previs-3D">Código</a></div>
+  </div>
+</section>
+
+<section class="cap e2" id="continuidade">
+  <div class="foto rev"><img src="/img/continuidade.jpg" alt="Dois takes alinhados com as diferenças marcadas" loading="lazy"></div>
+  <div class="rev">
+    <div class="num">02 · Set de filmagem</div>
+    <h2>Comparador de continuidade</h2>
+    <p>Entre um take e outro, um copo muda de lugar, a manga da camisa sobe, a luz cai. O comparador alinha os dois takes e aponta o que mudou.</p>
+    <ul><li><b>Alinhamento automático</b> dos quadros antes de comparar.</li><li>Diferenças medidas em <b>ΔE</b>, a distância de cor que o olho percebe.</li><li>Separa objetos, figurino, luz e movimento de câmera.</li></ul>
+    <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Comparador-de-Continuidade/">Abrir a ferramenta →</a><a class="bt borda" href="https://github.com/anac-borba/Comparador-de-Continuidade">Código</a></div>
+  </div>
+</section>
+
+<section class="cap e3" id="analisador">
+  <div class="foto rev"><img src="/img/analisador.jpg" width="1200" height="874" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"></div>
+  <div class="rev">
+    <div class="num">03 · Estudo</div>
+    <h2>Analisador de fotografia</h2>
+    <p>Para aprender com os filmes que eu admiro: o analisador lê um quadro ou um trecho e explica as escolhas de fotografia por trás dele.</p>
+    <ul><li><b>Proporção de tela</b> detectada pelas barras pretas.</li><li>Composição pela regra dos terços e <b>paleta de cores</b> do quadro.</li><li>Estimativa da direção da luz.</li></ul>
+    <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Analisador-de-Fotografia/">Abrir a ferramenta →</a><a class="bt borda" href="https://github.com/anac-borba/Analisador-de-Fotografia">Código</a></div>
+  </div>
+</section>
+
+<section class="cap e4" id="lut">
+  <div class="foto rev"><img src="/img/lut.jpg" alt="Gerador de LUT aplicando o visual de uma referência" loading="lazy"></div>
+  <div class="rev">
+    <div class="num">04 · Pós-produção</div>
+    <h2>Gerador de LUT</h2>
+    <p>Na correção de cor, o diretor costuma chegar com uma referência: “quero este visual”. O gerador copia a cor dessa imagem e cria uma LUT pronta para o DaVinci Resolve e o Premiere.</p>
+    <ul><li>Transferência de cor no espaço <b>Lab</b>, processada na GPU com <b>WebGL2</b>.</li><li>Exporta arquivos <b>.cube</b>.</li><li>Antes e depois lado a lado.</li></ul>
+    <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Gerador-de-LUT/">Abrir a ferramenta →</a><a class="bt borda" href="https://github.com/anac-borba/Gerador-de-LUT">Código</a></div>
+  </div>
+</section>
+
+<section class="lib rev">
+  <div>
+    <div class="rot">Por baixo das quatro</div>
+    <h2>cor-cinema</h2>
+    <p>A ciência de cor que as ferramentas usam virou uma biblioteca própria: conversões sRGB ↔ Lab, estatísticas de cor, transferência de visual e leitura e escrita de LUTs .cube, com tipos para TypeScript.</p>
+  </div>
+<pre class="term"><span class="p">$</span> npm install cor-cinema
+
+<span class="k">import</span> { imageStats, createTransfer, generateLut, toCube } <span class="k">from</span> <span class="s">'cor-cinema'</span>
+<span class="k">const</span> cor = <span class="f">createTransfer</span>(<span class="f">imageStats</span>(referencia), <span class="f">imageStats</span>(quadro))
+<span class="k">const</span> arquivo = <span class="f">toCube</span>(<span class="f">generateLut</span>(cor, 33))</pre>
+</section>
+
+<footer class="fim"><span>Ana Clara Alcântara · Engenharia de Computação na UFG</span><span><a href="https://github.com/anac-borba">GitHub</a> · <a href="https://www.linkedin.com/in/anaalcantara03/">LinkedIn</a></span></footer>
+</main>
+</body>
+</html>
