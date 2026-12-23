@@ -4,4 +4,4 @@ Portfólio de Ana Clara Alcântara. Site estático (HTML, CSS e Three.js), publi
 
 ## Projetos apresentados
 
-[Lumière](https://github.com/anac-borba/Lumiere), [Vellum](https://github.com/anac-borba/Vellum), [Render farm](https://github.com/anac-borba/render-farm), [Monitor de erros](https://github.com/anac-borba/monitor-de-erros) e [Analisador de fotografia](https://github.com/anac-borba/Analisador-de-Fotografia).
+[Cora](https://github.com/anac-borba/Cora), [Vellum](https://github.com/anac-borba/Vellum), [Render farm](https://github.com/anac-borba/render-farm), [Monitor de erros](https://github.com/anac-borba/monitor-de-erros) e [Analisador de fotografia](https://github.com/anac-borba/Analisador-de-Fotografia).

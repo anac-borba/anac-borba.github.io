@@ -11,8 +11,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 TEXTOS = {
     # cabeçalho e metadados
     'Ana Clara Alcântara · Portfólio': 'Ana Clara Alcântara · Portfolio',
-    'Estudante de Engenharia de Computação em busca de estágio em desenvolvimento, IA ou TI. Projetos: Lumière, Vellum, Render farm, Monitor de erros e Analisador de fotografia.':
-        'Computer Engineering student looking for an internship in software development, AI or IT. Projects: Lumière, Vellum, Render farm, Error monitor and Photography analyzer.',
+    'Estudante de Engenharia de Computação em busca de estágio em desenvolvimento, IA ou TI. Projetos: Cora, Vellum, Render farm, Monitor de erros e Analisador de fotografia.':
+        'Computer Engineering student looking for an internship in software development, AI or IT. Projects: Cora, Vellum, Render farm, Error monitor and Photography analyzer.',
     'Engenharia de Computação. Projetos de finanças, IA, sistemas distribuídos e observabilidade, todos com testes e documentação.':
         'Computer Engineering. Projects in finance, AI, distributed systems and observability, all with tests and documentation.',
     '<span class="o">Engenharia de</span> <span class="f">Computação</span>': '<span class="o">Computer</span> <span class="f">Engineering</span>',
@@ -20,17 +20,17 @@ TEXTOS = {
         'Computer Engineering student and technical support intern. I build systems, artificial intelligence tools and image analysis applications.',
     '→ Conhecer os projetos': '→ See the projects',
     '→ Entrar em contato': '→ Get in touch',
-    # Lumière
+    # Cora
     '01 · Finanças pessoais': '01 · Personal finance',
     'Aplicação de finanças pessoais que obtém as transações bancárias por meio do Open Finance e as organiza automaticamente por categoria. Opera somente em modo de leitura e conta com autenticação biométrica (WebAuthn) implementada do zero.':
         'Personal finance application that retrieves bank transactions through Open Finance and organizes them by category automatically. It works in read-only mode and has biometric authentication (WebAuthn) implemented from scratch.',
     '60 testes e teste de ponta a ponta': '60 tests and an end-to-end test',
     '→ Abrir a demonstração': '→ Open the demo',
     '→ Ver no GitHub': '→ View on GitHub',
-    'Tela inicial do Lumière no computador, com o quanto ainda dá para gastar no mês': 'Lumière home screen on desktop, showing how much is left to spend this month',
+    'Tela inicial do Cora no computador, com o quanto ainda dá para gastar no mês': 'Cora home screen on desktop, showing how much is left to spend this month',
     # Cinema
     '02 · Cinema': '02 · Film',
-    '<h2>Ferramentas <span>para cinema</span>': '<h2>Film <span>tools</span>',
+    '<h2>O projeto <span>Lumière</span>': '<h2>The <span>Lumière</span> project',
     'Quatro ferramentas que acompanham a imagem de um filme, do estudo de referências à correção de cor. Todas funcionam no navegador, sem enviar arquivos a um servidor.':
         'Four tools that follow the image of a film, from reference study to color grading. All of them run in the browser, without uploading files to a server.',
     '>Analisador de Fotografia<': '>Photography Analyzer<',
