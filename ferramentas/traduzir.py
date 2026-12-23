@@ -64,7 +64,7 @@ TEXTOS = {
     '→ Abrir o playground': '→ Open the playground',
     '→ Ler o artigo': '→ Read the article (in Portuguese)',
     '→ Extensão para VS Code': '→ VS Code extension',
-    'Playground da Espiral com o código, a espiral do programa e a linha do tempo da execução': 'Espiral playground with the code, the program’s spiral and the execution timeline',
+    'Vídeo de apresentação da Espiral: o código gravado em uma espiral de metal, os seis planetas do programa de exemplo e o playground': 'Espiral presentation video: the code engraved on a metal spiral, the six planets of the example program and the playground',
     # Monitor
     '06 · Observabilidade': '06 · Observability',
     '<h2>Monitor <span>de erros</span>': '<h2>Error <span>monitor</span>',
@@ -101,7 +101,7 @@ def main():
             sys.exit(f'Texto não encontrado em index.html: {pt[:60]}')
         en = en.replace(pt, ing)
     # caminhos relativos passam a apontar um nível acima
-    en = re.sub(r'(src|href)="(img/|fonts/|curriculo-|resume-)', r'\1="../\2', en)
+    en = re.sub(r'(src|href|poster)="(img/|video/|fonts/|curriculo-|resume-)', r'\1="../\2', en)
     en = en.replace('url(fonts/', 'url(../fonts/')
     en = en.replace('"url": "https://anac-borba.github.io/"', '"url": "https://anac-borba.github.io/en/"')
     en = en.replace('content="https://anac-borba.github.io/"', 'content="https://anac-borba.github.io/en/"')
