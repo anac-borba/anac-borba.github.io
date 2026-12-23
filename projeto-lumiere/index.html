@@ -59,17 +59,17 @@
 <h2 class="s" id="analisador">Analisador de fotografia</h2>
 <p class="s">Para aprender com os filmes que eu admiro: o analisador lê um quadro ou um trecho e explica as escolhas de fotografia por trás dele.</p>
 <figure class="s larga"><img src="/projeto-lumiere/analisador.jpg" data-modos width="1440" height="900" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"></figure>
-<ul><li class="s"><b>Proporção de tela</b>, composição, paleta, exposição e direção da luz.</li><li class="s">Num trecho, acha os <b>cortes</b> e monta o <b>color script</b> do filme.</li><li class="s">Mede o <b>ritmo da montagem</b>, encontra os <b>silêncios</b> no áudio e estima a <b>escala de cada plano</b> pelos rostos.</li><li class="s">Acerto medido em 400 quadros com valores conhecidos.</li></ul>
+<ul><li class="s"><b>Proporção de tela</b>, composição, paleta, exposição e direção da luz, com <b>falsa cor</b> e as <b>zonas de Ansel Adams</b> sobre o quadro.</li><li class="s">Num trecho, acha os <b>cortes</b> e monta o <b>color script</b> do filme.</li><li class="s">Mede o <b>ritmo da montagem</b>, encontra os <b>silêncios</b> no áudio e estima a <b>escala de cada plano</b> pelos rostos.</li><li class="s">Acerto medido em 400 quadros com valores conhecidos.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/">Abrir a ferramenta</a><a href="https://github.com/anac-borba/Analisador-de-Fotografia">Código</a></p>
 
 <p class="etapa s">Pós-produção</p>
 <h2 class="s" id="lut">Gerador de LUT</h2>
 <p class="s">Na correção de cor, o diretor costuma chegar com uma referência: “quero este visual”. O gerador copia a cor dessa imagem e cria uma LUT pronta para o DaVinci Resolve e o Premiere.</p>
 <figure class="s larga"><img src="/projeto-lumiere/lut.jpg" data-modos width="1440" height="900" alt="Gerador de LUT aplicando o visual de uma referência" loading="lazy"></figure>
-<ul><li class="s">Entrada em <b>log de câmera</b> (ARRI LogC4, Sony S-Log3, RED, Panasonic) e <b>ACES</b>.</li><li class="s">Conversões conferidas com o <b>OpenColorIO</b>: erro abaixo de 0,1%.</li><li class="s">Exporta <b>.cube</b>, <b>.3dl</b> e <b>ASC CDL</b>.</li><li class="s">Laboratório de <b>preto e branco</b> com filtros de lente, como na película, e grão.</li></ul>
+<ul><li class="s">Entrada em <b>log de câmera</b> (ARRI LogC4, Sony S-Log3, RED, Panasonic) e <b>ACES</b>.</li><li class="s">Conversões conferidas com o <b>OpenColorIO</b>: erro abaixo de 0,1%.</li><li class="s">Exporta <b>.cube</b>, <b>.3dl</b> e <b>ASC CDL</b>.</li><li class="s">Laboratório de <b>preto e branco</b> com filtros de lente e <b>emulação de película em cor</b>, com halação, grão e tremor do quadro.</li></ul>
+<p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/">Abrir a ferramenta</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Código</a></p>
 <p class="s">Junto com o gerador fica a <b>Composição</b>, a primeira parte de efeitos visuais do projeto. Você marca um ponto no primeiro quadro e ele é procurado quadro a quadro por correlação. Com esse rastro, o fundo verde é trocado por outra imagem que se move junto com a câmera, e o resultado sai em vídeo.</p>
 <p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/composicao.html">Abrir a Composição</a></p>
-<p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/">Abrir a ferramenta</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Código</a></p>
 
 <h2 class="s" id="projeto">O projeto viaja junto</h2>
 <p class="s">Os planos salvos na Previs viram referência na Continuidade. O quadro analisado no Analisador vira a referência de cor do Gerador de LUT, que guarda o visual de volta no projeto. Tudo fica num arquivo <code>.lumiere</code>, que abre em qualquer uma das quatro.</p>
@@ -77,10 +77,11 @@
 
 <h2 class="s" id="caderno">Caderno de cinema</h2>
 <p class="s">Estudo cinema por conta própria, então precisava de um lugar para juntar o que aprendo com cada filme. O caderno reúne, por filme, os quadros, as paletas, o ritmo, os silêncios e as escalas que salvei nas ferramentas, junto com as minhas anotações. O exemplo que vem nele é Morangos Silvestres, do Bergman, o meu filme favorito.</p>
+<p class="s">Os filmes também podem ser comparados por direção de fotografia, país ou década. Assim dá para colocar lado a lado o contraste e o ritmo do cinema sueco dos anos 1950 e do alemão dos anos 1970, ou as paletas de Gunnar Fischer e de Sven Nykvist. Para começar, o caderno sugere filmes do Japão, da Alemanha, do Brasil, da Irlanda, da Suécia, da França e da Itália, de 1927 a 2022.</p>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/caderno.html">Abrir o caderno</a></p>
 
 <h2 class="s" id="cor-cinema">cor-cinema</h2>
-<p class="s">A ciência de cor das quatro virou uma biblioteca própria: curvas log de câmera, ACES, LUTs .cube e .3dl, ASC CDL, ΔE2000, cortes, paletas, ritmo, silêncio e preto e branco, validada contra o OpenColorIO e com tipos para TypeScript.</p>
+<p class="s">A ciência de cor das quatro virou uma biblioteca própria: curvas log de câmera, ACES, LUTs .cube e .3dl, ASC CDL, ΔE2000, cortes, paletas, ritmo, silêncio, preto e branco, película, falsa cor, rastreamento e fundo verde, validada contra o OpenColorIO e com tipos para TypeScript.</p>
 <pre class="s larga" tabindex="0"><code><span class="l"><span class="k">$</span> npm install cor-cinema</span><span class="l"></span><span class="l"><span class="k">import</span> { imageStats, createTransfer, generateLut, toCube } <span class="k">from</span> <span class="n">'cor-cinema'</span></span><span class="l"><span class="k">const</span> cor = <span class="f">createTransfer</span>(<span class="f">imageStats</span>(referencia), <span class="f">imageStats</span>(quadro))</span><span class="l"><span class="k">const</span> arquivo = <span class="f">toCube</span>(<span class="f">generateLut</span>(cor, <span class="n">33</span>))</span></code></pre>
 </article>
 </main>
