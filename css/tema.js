@@ -1,4 +1,3 @@
-// Modo claro/escuro, barra de leitura e textos que surgem ao rolar.
 (function () {
   var raiz = document.documentElement;
   var salvo = null; try { salvo = localStorage.getItem('modo'); } catch (e) {}
