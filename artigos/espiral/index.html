@@ -18,10 +18,11 @@
 <link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/artigos/espiral/">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tema.css">
-<script src="/css/tema.js"></script>
-<style>*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased}</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="/css/artigo.css">
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>#po{display:none}</style></noscript>
 <script>
 // Erros desta página vão para o meu monitor de erros (github.com/anac-borba/monitor-de-erros).
 (function () {
@@ -33,67 +34,67 @@
 </script>
 </head>
 <body>
-<div class="progresso"></div><div class="luz"></div><div class="grao"></div>
-<main class="artigo">
-<a class="voltar" href="../../">← Voltar ao portfólio</a>
-<div class="rot">Artigo · Espiral</div>
+<canvas id="po" data-forma="espiral" aria-hidden="true"></canvas>
+<header class="topo"><a href="/">Ana Clara Alcântara</a><a href="/en/artigos/espiral/" hreflang="en" lang="en">English</a></header>
+<main>
+<div class="abre">
 <h1>Como fiz uma linguagem de programação</h1>
-<p class="lead">Do primeiro caractere lido até uma máquina virtual que esquece tudo no fim de cada volta: o caminho para construir a Espiral do zero.</p>
-<div class="meta">Ana Clara Alcântara · dezembro de 2026 · <a href="/en/artigos/espiral/">Read in English</a></div>
+<p class="lead" style="--i:1">Do primeiro caractere lido até uma máquina virtual que esquece tudo no fim de cada volta: o caminho para construir a Espiral do zero.</p>
+<div class="meta" style="--i:2"><span>dezembro de 2026</span><span>5 min de leitura</span></div>
+</div>
+<nav class="indice" aria-label="Neste artigo"><a href="#de-texto-para-tokens">De texto para tokens</a><a href="#de-tokens-para-uma-arvore">De tokens para uma árvore</a><a href="#por-que-compilar-em-vez-de-interpretar-a-arvore">Por que compilar em vez de interpretar a árvore</a><a href="#o-loop-temporal">O loop temporal</a><a href="#valores-quanticos-e-sinais">Valores quânticos e sinais</a><a href="#o-programa-como-espiral">O programa como espiral</a><a href="#compilar-para-webassembly">Compilar para WebAssembly</a><a href="#ferramentas-em-volta">Ferramentas em volta</a><a href="#o-que-aprendi">O que aprendi</a></nav>
+<article class="artigo">
+<p class="s">Em Outer Wilds, o sol explode a cada 22 minutos e o universo recomeça. A única coisa que sobrevive é o que você aprendeu. Os nomai, uma civilização antiga do jogo, deixaram conversas escritas em espirais que se ramificam pelas paredes. Eu queria saber como seria uma linguagem de programação que funcionasse assim, e decidi construí-la sem usar nenhuma biblioteca de parsing ou interpretação.</p>
 
-<p>Em Outer Wilds, o sol explode a cada 22 minutos e o universo recomeça. A única coisa que sobrevive é o que você aprendeu. Os nomai, uma civilização antiga do jogo, deixaram conversas escritas em espirais que se ramificam pelas paredes. Eu queria saber como seria uma linguagem de programação que funcionasse assim, e decidi construí-la sem usar nenhuma biblioteca de parsing ou interpretação.</p>
+<pre class="s" tabindex="0"><code><span class="l"><span class="k">lembrar</span> descobertas = []</span><span class="l"><span class="k">ciclo</span></span><span class="l">  planeta = sistema[<span class="f">ciclo_atual</span>() - <span class="n">1</span>]</span><span class="l">  <span class="k">se</span> planeta.agua</span><span class="l">    descobertas.<span class="f">adicionar</span>(planeta.nome)</span><span class="l">  <span class="k">senao</span></span><span class="l">    <span class="k">supernova</span></span><span class="l">  <span class="k">fim</span></span><span class="l">  <span class="k">escapar</span></span><span class="l"><span class="k">fim</span></span></code></pre>
 
-<pre><code>lembrar descobertas = []
-ciclo
-  planeta = sistema[ciclo_atual() - 1]
-  se planeta.agua
-    descobertas.adicionar(planeta.nome)
-  senao
-    supernova
-  fim
-  escapar
-fim</code></pre>
+<p class="s">Nesse trecho, tudo o que é criado dentro do <code>ciclo</code> some no fim de cada volta. Só <code>descobertas</code> sobrevive, porque foi guardada com <code>lembrar</code>. Já <code>supernova</code> encerra a volta na hora, como o sol explodindo, e <code>escapar</code> sai do loop.</p>
 
-<p>Nesse trecho, tudo o que é criado dentro do <code>ciclo</code> some no fim de cada volta. Só <code>descobertas</code> sobrevive, porque foi guardada com <code>lembrar</code>. Já <code>supernova</code> encerra a volta na hora, como o sol explodindo, e <code>escapar</code> sai do loop.</p>
+<h2 class="s" id="de-texto-para-tokens">De texto para tokens</h2>
+<p class="s">O primeiro passo é o analisador léxico: ele lê o código letra por letra e agrupa em <em>tokens</em>, como palavras-chave, nomes, números e textos. Foi aqui que decidi aceitar as palavras-chave com e sem acento (<code>senão</code> e <code>senao</code>), porque exigir um ou outro só cria erros bobos para quem está começando.</p>
+<figure class="s"><div class="dia"><div class="fichas"><div class="p kw" style="--i:0"><b>se</b><small>palavra-chave</small></div><div class="p" style="--i:1"><b>planeta</b><small>nome</small></div><div class="p" style="--i:2"><b>.</b><small>símbolo</small></div><div class="p" style="--i:3"><b>agua</b><small>nome</small></div></div></div><figcaption>A linha <code>se planeta.agua</code> depois do analisador léxico.</figcaption></figure>
 
-<h2>1. De texto para tokens</h2>
-<p>O primeiro passo é o analisador léxico: ele lê o código letra por letra e agrupa em <em>tokens</em>, como palavras-chave, nomes, números e textos. Foi aqui que decidi aceitar as palavras-chave com e sem acento (<code>senão</code> e <code>senao</code>), porque exigir um ou outro só cria erros bobos para quem está começando.</p>
+<h2 class="s" id="de-tokens-para-uma-arvore">De tokens para uma árvore</h2>
+<p class="s">O parser transforma a sequência de tokens em uma árvore sintática, que representa a estrutura do programa: este <code>se</code> tem esta condição e este bloco; esta conta soma estas duas coisas. Usei descida recursiva, em que cada regra da gramática vira uma função. A precedência dos operadores fica nas funções que chamam umas às outras, do <code>ou</code> até a multiplicação.</p>
+<p class="s">Os textos com interpolação (<code>"Olá, {nome}!"</code>) foram a parte mais curiosa: o parser abre um mini-parser só para o que está entre as chaves.</p>
 
-<h2>2. De tokens para uma árvore</h2>
-<p>O parser transforma a sequência de tokens em uma árvore sintática, que representa a estrutura do programa: este <code>se</code> tem esta condição e este bloco; esta conta soma estas duas coisas. Usei descida recursiva, em que cada regra da gramática vira uma função. A precedência dos operadores fica nas funções que chamam umas às outras, do <code>ou</code> até a multiplicação.</p>
-<p>Os textos com interpolação (<code>"Olá, {nome}!"</code>) foram a parte mais curiosa: o parser abre um mini-parser só para o que está entre as chaves.</p>
+<h2 class="s" id="por-que-compilar-em-vez-de-interpretar-a-arvore">Por que compilar em vez de interpretar a árvore</h2>
+<p class="s">O jeito mais simples de rodar um programa é percorrer a árvore e executar cada nó. Mas eu precisava pausar a execução no meio, por três motivos: limitar quantos passos cada volta do ciclo pode dar, alternar entre tarefas que rodam ao mesmo tempo e gravar cada passo para um depurador que volta no tempo.</p>
+<p class="s">Por isso, o compilador transforma a árvore em <em>bytecode</em>, uma lista de instruções simples como <code>CARREGAR</code>, <code>BINARIO</code> e <code>PULAR</code>. Uma máquina virtual de pilha executa essas instruções uma a uma. Pausar vira só guardar onde parou.</p>
+<figure class="s"><div class="dia"><div class="fluxo"><span class="p" style="--i:0">Texto</span><i class="p" style="--i:1"></i><span class="p" style="--i:2">Tokens</span><i class="p" style="--i:3"></i><span class="p" style="--i:4">Árvore</span><i class="p" style="--i:5"></i><span class="p" style="--i:6">Bytecode</span><i class="p" style="--i:7"></i><span class="p" style="--i:8">Máquina virtual</span></div></div><figcaption>O caminho de um programa, do texto à execução.</figcaption></figure>
 
-<h2>3. Por que compilar em vez de interpretar a árvore</h2>
-<p>O jeito mais simples de rodar um programa é percorrer a árvore e executar cada nó. Mas eu precisava pausar a execução no meio, por três motivos: limitar quantos passos cada volta do ciclo pode dar, alternar entre tarefas que rodam ao mesmo tempo e gravar cada passo para um depurador que volta no tempo.</p>
-<p>Por isso, o compilador transforma a árvore em <em>bytecode</em>, uma lista de instruções simples como <code>CARREGAR</code>, <code>BINARIO</code> e <code>PULAR</code>. Uma máquina virtual de pilha executa essas instruções uma a uma. Pausar vira só guardar onde parou.</p>
+<h2 class="s" id="o-loop-temporal">O loop temporal</h2>
+<p class="s">Cada volta do ciclo roda em um escopo novo, que é jogado fora no fim. A instrução <code>lembrar</code> cria a variável no escopo de fora, só na primeira volta. Se uma volta passa de 220 mil passos, ela termina sozinha com a mensagem "o sol explodiu", o que também impede loops infinitos de travarem o navegador.</p>
+<figure class="s larga"><div class="dia"><div class="voltas"><div class="cab p" style="--i:0">ciclo 3</div><div class="some p apaga" style="--i:1"><small>planeta</small><b>"Mar Profundo"</b><small>some no fim da volta</small></div><div class="fica p" style="--i:2"><small>lembrar descobertas</small><b>["Mar Profundo"]</b></div><div class="cab p" style="--i:3">ciclo 4</div><div class="some p apaga" style="--i:4"><small>planeta</small><b>"Lua Quebrada"</b><small>some no fim da volta</small></div><div class="fica p" style="--i:5"><small>lembrar descobertas</small><b>["Mar Profundo"]</b></div><div class="cab p" style="--i:6">ciclo 5</div><div class="some p apaga" style="--i:7"><small>planeta</small><b>"Gigante Verde"</b><small>some no fim da volta</small></div><div class="fica p" style="--i:8"><small>lembrar descobertas</small><b>["Mar Profundo", "Gigante Verde"]</b></div></div></div><figcaption>Três voltas do programa de exemplo. Só o que foi guardado com <code>lembrar</code> atravessa o fim de cada uma.</figcaption></figure>
+<p class="s">O verificador de tipos conhece essa regra: se você usa depois do ciclo uma variável criada dentro dele, ele avisa e sugere usar <code>lembrar</code>.</p>
 
-<h2>4. O loop temporal</h2>
-<p>Cada volta do ciclo roda em um escopo novo, que é jogado fora no fim. A instrução <code>lembrar</code> cria a variável no escopo de fora, só na primeira volta. Se uma volta passa de 220 mil passos, ela termina sozinha com a mensagem "o sol explodiu", o que também impede loops infinitos de travarem o navegador.</p>
-<p>O verificador de tipos conhece essa regra: se você usa depois do ciclo uma variável criada dentro dele, ele avisa e sugere usar <code>lembrar</code>.</p>
+<h2 class="s" id="valores-quanticos-e-sinais">Valores quânticos e sinais</h2>
+<p class="s">Inspirada na Lua Quântica do jogo, a linguagem tem valores em superposição: <code>quantico ["norte", "sul"]</code> vale as duas coisas ao mesmo tempo, e as contas acontecem em todas as possibilidades. <code>observar</code> escolhe uma, com um sorteio de semente fixa para que o resultado seja sempre o mesmo nos testes.</p>
+<p class="s">Os sinais permitem que partes do programa conversem por frequências. Cada <code>transmitir</code> cria uma tarefa com a própria pilha, e a máquina virtual alterna entre elas a cada três instruções. Se todas ficarem esperando, o programa avisa: "silêncio no sistema solar".</p>
 
-<h2>5. Valores quânticos e sinais</h2>
-<p>Inspirada na Lua Quântica do jogo, a linguagem tem valores em superposição: <code>quantico ["norte", "sul"]</code> vale as duas coisas ao mesmo tempo, e as contas acontecem em todas as possibilidades. <code>observar</code> escolhe uma, com um sorteio de semente fixa para que o resultado seja sempre o mesmo nos testes.</p>
-<p>Os sinais permitem que partes do programa conversem por frequências. Cada <code>transmitir</code> cria uma tarefa com a própria pilha, e a máquina virtual alterna entre elas a cada três instruções. Se todas ficarem esperando, o programa avisa: "silêncio no sistema solar".</p>
+<h2 class="s" id="o-programa-como-espiral">O programa como espiral</h2>
+<figure class="s larga"><video src="demo.mp4" poster="demo-capa.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="O playground: a espiral de pó acende enquanto o programa roda, e a linha do tempo volta passo a passo"></video><figcaption>No playground, cada instrução vira um ponto da espiral e acende quando executa.</figcaption></figure>
+<p class="s">Cada instrução vira um ponto de uma espiral de Arquimedes que cresce do centro, e cada bloco abre uma espiral menor girando no sentido contrário, como as conversas nomai. Os pontos são desenhados como grãos de pó, e acendem na ordem em que o programa roda.</p>
 
-<h2>6. O programa como espiral</h2>
-<figure><video src="demo.mp4" poster="demo-capa.jpg" width="900" height="534" autoplay muted loop playsinline aria-label="O playground: a espiral de pó acende enquanto o programa roda, e a linha do tempo volta passo a passo"></video><figcaption>No playground, cada instrução vira um ponto da espiral e acende quando executa.</figcaption></figure>
-<p>Cada instrução vira um ponto de uma espiral de Arquimedes que cresce do centro, e cada bloco abre uma espiral menor girando no sentido contrário, como as conversas nomai. Os pontos são desenhados como grãos de pó, e acendem na ordem em que o programa roda.</p>
+<h2 class="s" id="compilar-para-webassembly">Compilar para WebAssembly</h2>
+<p class="s">A máquina virtual é ótima para pausar e gravar cada passo, mas é lenta para conta pesada. Então escrevi um segundo compilador que transforma a parte numérica da linguagem direto em WebAssembly binário, sem nenhuma biblioteca: o compilador escreve os bytes do módulo um por um, com tipos, funções, laços e uma memória para os textos de <code>mostrar</code>. Os erros que a VM detecta, como divisão por zero e laço infinito, continuam sendo detectados, com a mesma mensagem.</p>
+<p class="s">O que ainda não compila (listas, ciclos, valores quânticos) é recusado com o motivo e roda na VM. Os testes rodam cada programa nos dois e exigem a mesma saída. Medido no Node, ficou cerca de 110 vezes mais rápido; no playground, o botão "WebAssembly" roda nos dois e mostra os tempos lado a lado.</p>
+<figure class="s"><div class="dia"><div class="barra"><span>Máquina virtual</span><div><i class="p" style="width:78%"></i>157 ms</div><span>WebAssembly</span><div class="r"><i class="p" style="--i:4;width:.7%;min-width:3px"></i>1,4 ms</div></div></div><figcaption>Tempo para calcular <code>fib(25)</code> de forma recursiva, medido no Node 22.</figcaption></figure>
 
-<h2>7. Compilar para WebAssembly</h2>
-<p>A máquina virtual é ótima para pausar e gravar cada passo, mas é lenta para conta pesada. Então escrevi um segundo compilador que transforma a parte numérica da linguagem direto em WebAssembly binário, sem nenhuma biblioteca: o compilador escreve os bytes do módulo um por um, com tipos, funções, laços e uma memória para os textos de <code>mostrar</code>. Os erros que a VM detecta, como divisão por zero e laço infinito, continuam sendo detectados, com a mesma mensagem.</p>
-<p>O que ainda não compila (listas, ciclos, valores quânticos) é recusado com o motivo e roda na VM. Os testes rodam cada programa nos dois e exigem a mesma saída. Medido no Node, ficou cerca de 110 vezes mais rápido; no playground, o botão "WebAssembly" roda nos dois e mostra os tempos lado a lado.</p>
+<h2 class="s" id="ferramentas-em-volta">Ferramentas em volta</h2>
+<p class="s">Uma linguagem só é usável com ferramentas. A Espiral tem formatador, REPL, verificação de tipos, uma extensão para o VS Code (com um servidor de linguagem que dá erros, autocompletar e dicas enquanto você digita) e uma expedição em oito planetas que ensina a linguagem, cada um com verificação automática da resposta.</p>
 
-<h2>8. Ferramentas em volta</h2>
-<p>Uma linguagem só é usável com ferramentas. A Espiral tem formatador, REPL, verificação de tipos, uma extensão para o VS Code (com um servidor de linguagem que dá erros, autocompletar e dicas enquanto você digita) e uma expedição em oito planetas que ensina a linguagem, cada um com verificação automática da resposta.</p>
+<figure class="s larga"><video src="/video/espiral.mp4" poster="/video/espiral-capa.jpg" width="1920" height="1080" controls preload="none" playsinline aria-label="Vídeo de apresentação da Espiral"></video><figcaption>O vídeo de apresentação da linguagem (58 s, com som).</figcaption></figure>
 
-<h2>O que aprendi</h2>
+<h2 class="s" id="o-que-aprendi">O que aprendi</h2>
 <ul>
-<li><strong>A arquitetura certa deixa os recursos baratos.</strong> Escolher bytecode no começo fez o depurador, o limite de passos e a concorrência saírem quase de graça.</li>
-<li><strong>Testes de linguagem são exemplos.</strong> Cada recurso tem programas pequenos com a saída esperada, e todos os exemplos do repositório rodam nos testes.</li>
-<li><strong>Erros são interface.</strong> Uma mensagem que diz a linha e sugere o nome certo ("Você quis dizer <code>planeta</code>?") vale mais do que muitos recursos novos.</li>
+<li class="s"><strong>A arquitetura certa deixa os recursos baratos.</strong> Escolher bytecode no começo fez o depurador, o limite de passos e a concorrência saírem quase de graça.</li>
+<li class="s"><strong>Testes de linguagem são exemplos.</strong> Cada recurso tem programas pequenos com a saída esperada, e todos os exemplos do repositório rodam nos testes.</li>
+<li class="s"><strong>Erros são interface.</strong> Uma mensagem que diz a linha e sugere o nome certo ("Você quis dizer <code>planeta</code>?") vale mais do que muitos recursos novos.</li>
 </ul>
-
-<div class="fim">O código está no <a href="https://github.com/anac-borba/Espiral">GitHub</a>, com as <a href="https://github.com/anac-borba/Espiral/tree/main/docs/decisoes">decisões técnicas</a> registradas. Dá para testar no <a href="https://anac-borba.github.io/Espiral/">playground</a>.</div>
+</article>
 </main>
+<footer class="fecho"><p class="s">O código está no <a href="https://github.com/anac-borba/Espiral">GitHub</a>, com as <a href="https://github.com/anac-borba/Espiral/tree/main/docs/decisoes">decisões técnicas</a> registradas. Dá para testar no <a href="https://anac-borba.github.io/Espiral/">playground</a>.</p><a class="voltar s" style="--i:1" href="/">Voltar ao portfólio</a></footer>
+<script src="/css/artigo.js"></script>
 </body>
 </html>

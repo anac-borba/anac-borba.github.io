@@ -18,10 +18,11 @@
 <link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/artigos/espiral/">
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tema.css">
-<script src="/css/tema.js"></script>
-<style>*{box-sizing:border-box}body{margin:0;-webkit-font-smoothing:antialiased}</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="/css/artigo.css">
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>#po{display:none}</style></noscript>
 <script>
 // Errors on this page go to my error monitor (github.com/anac-borba/monitor-de-erros).
 (function () {
@@ -33,67 +34,67 @@
 </script>
 </head>
 <body>
-<div class="progresso"></div><div class="luz"></div><div class="grao"></div>
-<main class="artigo">
-<a class="voltar" href="../../">← Back to the portfolio</a>
-<div class="rot">Article · Espiral</div>
+<canvas id="po" data-forma="espiral" aria-hidden="true"></canvas>
+<header class="topo"><a href="/en/">Ana Clara Alcântara</a><a href="/artigos/espiral/" hreflang="pt-BR" lang="pt-BR">Português</a></header>
+<main>
+<div class="abre">
 <h1>How I built a programming language</h1>
-<p class="lead">From the first character read to a virtual machine that forgets everything at the end of each loop: building Espiral from scratch.</p>
-<div class="meta">Ana Clara Alcântara · December 2026 · <a href="/artigos/espiral/">Leia em português</a></div>
+<p class="lead" style="--i:1">From the first character read to a virtual machine that forgets everything at the end of each loop: building Espiral from scratch.</p>
+<div class="meta" style="--i:2"><span>December 2026</span><span>5 min read</span></div>
+</div>
+<nav class="indice" aria-label="In this article"><a href="#from-text-to-tokens">From text to tokens</a><a href="#from-tokens-to-a-tree">From tokens to a tree</a><a href="#why-compile-instead-of-walking-the-tree">Why compile instead of walking the tree</a><a href="#the-time-loop">The time loop</a><a href="#quantum-values-and-signals">Quantum values and signals</a><a href="#the-program-as-a-spiral">The program as a spiral</a><a href="#compiling-to-webassembly">Compiling to WebAssembly</a><a href="#tools-around-it">Tools around it</a><a href="#what-i-learned">What I learned</a></nav>
+<article class="artigo">
+<p class="s">In Outer Wilds, the sun explodes every 22 minutes and the universe starts over. The only thing that survives is what you learned. The Nomai, an ancient civilization in the game, left conversations written in spirals that branch across the walls. I wanted to know what a programming language that worked like that would look like, and I decided to build it without any parsing or interpreter library. The keywords are in Portuguese, my language.</p>
 
-<p>In Outer Wilds, the sun explodes every 22 minutes and the universe starts over. The only thing that survives is what you learned. The Nomai, an ancient civilization in the game, left conversations written in spirals that branch across the walls. I wanted to know what a programming language that worked like that would look like, and I decided to build it without any parsing or interpreter library. The keywords are in Portuguese, my language.</p>
+<pre class="s" tabindex="0"><code><span class="l"><span class="k">lembrar</span> descobertas = []</span><span class="l"><span class="k">ciclo</span></span><span class="l">  planeta = sistema[<span class="f">ciclo_atual</span>() - <span class="n">1</span>]</span><span class="l">  <span class="k">se</span> planeta.agua</span><span class="l">    descobertas.<span class="f">adicionar</span>(planeta.nome)</span><span class="l">  <span class="k">senao</span></span><span class="l">    <span class="k">supernova</span></span><span class="l">  <span class="k">fim</span></span><span class="l">  <span class="k">escapar</span></span><span class="l"><span class="k">fim</span></span></code></pre>
 
-<pre><code>lembrar descobertas = []
-ciclo
-  planeta = sistema[ciclo_atual() - 1]
-  se planeta.agua
-    descobertas.adicionar(planeta.nome)
-  senao
-    supernova
-  fim
-  escapar
-fim</code></pre>
+<p class="s">In this snippet, everything created inside the <code>ciclo</code> (loop) disappears at the end of each turn. Only <code>descobertas</code> (discoveries) survives, because it was kept with <code>lembrar</code> (remember). <code>supernova</code> ends the turn right away, like the sun exploding, and <code>escapar</code> (escape) leaves the loop.</p>
 
-<p>In this snippet, everything created inside the <code>ciclo</code> (loop) disappears at the end of each turn. Only <code>descobertas</code> (discoveries) survives, because it was kept with <code>lembrar</code> (remember). <code>supernova</code> ends the turn right away, like the sun exploding, and <code>escapar</code> (escape) leaves the loop.</p>
+<h2 class="s" id="from-text-to-tokens">From text to tokens</h2>
+<p class="s">The first step is the lexer: it reads the code character by character and groups it into <em>tokens</em> such as keywords, names, numbers and strings. This is where I decided to accept keywords with and without accents (<code>senão</code> and <code>senao</code>), because requiring one or the other only creates silly errors for beginners.</p>
+<figure class="s"><div class="dia"><div class="fichas"><div class="p kw" style="--i:0"><b>se</b><small>keyword</small></div><div class="p" style="--i:1"><b>planeta</b><small>name</small></div><div class="p" style="--i:2"><b>.</b><small>symbol</small></div><div class="p" style="--i:3"><b>agua</b><small>name</small></div></div></div><figcaption>The line <code>se planeta.agua</code> (if planet.water) after the lexer.</figcaption></figure>
 
-<h2>1. From text to tokens</h2>
-<p>The first step is the lexer: it reads the code character by character and groups it into <em>tokens</em> such as keywords, names, numbers and strings. This is where I decided to accept keywords with and without accents (<code>senão</code> and <code>senao</code>), because requiring one or the other only creates silly errors for beginners.</p>
+<h2 class="s" id="from-tokens-to-a-tree">From tokens to a tree</h2>
+<p class="s">The parser turns the token sequence into a syntax tree that represents the structure of the program: this <code>se</code> (if) has this condition and this block; this expression adds these two things. I used recursive descent, where each grammar rule becomes a function. Operator precedence lives in the functions calling each other, from <code>ou</code> (or) down to multiplication.</p>
+<p class="s">Interpolated strings (<code>"Olá, {nome}!"</code>) were the most curious part: the parser opens a mini-parser just for what is inside the braces.</p>
 
-<h2>2. From tokens to a tree</h2>
-<p>The parser turns the token sequence into a syntax tree that represents the structure of the program: this <code>se</code> (if) has this condition and this block; this expression adds these two things. I used recursive descent, where each grammar rule becomes a function. Operator precedence lives in the functions calling each other, from <code>ou</code> (or) down to multiplication.</p>
-<p>Interpolated strings (<code>"Olá, {nome}!"</code>) were the most curious part: the parser opens a mini-parser just for what is inside the braces.</p>
+<h2 class="s" id="why-compile-instead-of-walking-the-tree">Why compile instead of walking the tree</h2>
+<p class="s">The simplest way to run a program is to walk the tree and execute each node. But I needed to pause execution in the middle, for three reasons: to limit how many steps each loop turn can take, to switch between tasks running at the same time, and to record every step for a debugger that goes back in time.</p>
+<p class="s">So the compiler turns the tree into <em>bytecode</em>, a list of simple instructions such as <code>CARREGAR</code> (load), <code>BINARIO</code> (binary operation) and <code>PULAR</code> (jump). A stack-based virtual machine runs them one by one. Pausing just means saving where it stopped.</p>
+<figure class="s"><div class="dia"><div class="fluxo"><span class="p" style="--i:0">Text</span><i class="p" style="--i:1"></i><span class="p" style="--i:2">Tokens</span><i class="p" style="--i:3"></i><span class="p" style="--i:4">Tree</span><i class="p" style="--i:5"></i><span class="p" style="--i:6">Bytecode</span><i class="p" style="--i:7"></i><span class="p" style="--i:8">Virtual machine</span></div></div><figcaption>The path of a program, from text to execution.</figcaption></figure>
 
-<h2>3. Why compile instead of walking the tree</h2>
-<p>The simplest way to run a program is to walk the tree and execute each node. But I needed to pause execution in the middle, for three reasons: to limit how many steps each loop turn can take, to switch between tasks running at the same time, and to record every step for a debugger that goes back in time.</p>
-<p>So the compiler turns the tree into <em>bytecode</em>, a list of simple instructions such as <code>CARREGAR</code> (load), <code>BINARIO</code> (binary operation) and <code>PULAR</code> (jump). A stack-based virtual machine runs them one by one. Pausing just means saving where it stopped.</p>
+<h2 class="s" id="the-time-loop">The time loop</h2>
+<p class="s">Each turn of the loop runs in a new scope that is thrown away at the end. <code>lembrar</code> creates the variable in the outer scope, on the first turn only. If a turn goes over 220,000 steps, it ends on its own with the message "the sun exploded", which also keeps infinite loops from freezing the browser.</p>
+<figure class="s larga"><div class="dia"><div class="voltas"><div class="cab p" style="--i:0">turn 3</div><div class="some p apaga" style="--i:1"><small>planeta</small><b>"Mar Profundo"</b><small>gone when the turn ends</small></div><div class="fica p" style="--i:2"><small>lembrar descobertas</small><b>["Mar Profundo"]</b></div><div class="cab p" style="--i:3">turn 4</div><div class="some p apaga" style="--i:4"><small>planeta</small><b>"Lua Quebrada"</b><small>gone when the turn ends</small></div><div class="fica p" style="--i:5"><small>lembrar descobertas</small><b>["Mar Profundo"]</b></div><div class="cab p" style="--i:6">turn 5</div><div class="some p apaga" style="--i:7"><small>planeta</small><b>"Gigante Verde"</b><small>gone when the turn ends</small></div><div class="fica p" style="--i:8"><small>lembrar descobertas</small><b>["Mar Profundo", "Gigante Verde"]</b></div></div></div><figcaption>Three turns of the example program. Only what was kept with <code>lembrar</code> makes it past the end of each one.</figcaption></figure>
+<p class="s">The type checker knows this rule: if you use a variable created inside the loop after it, it warns you and suggests <code>lembrar</code>.</p>
 
-<h2>4. The time loop</h2>
-<p>Each turn of the loop runs in a new scope that is thrown away at the end. <code>lembrar</code> creates the variable in the outer scope, on the first turn only. If a turn goes over 220,000 steps, it ends on its own with the message "the sun exploded", which also keeps infinite loops from freezing the browser.</p>
-<p>The type checker knows this rule: if you use a variable created inside the loop after it, it warns you and suggests <code>lembrar</code>.</p>
+<h2 class="s" id="quantum-values-and-signals">Quantum values and signals</h2>
+<p class="s">Inspired by the game's Quantum Moon, the language has values in superposition: <code>quantico ["norte", "sul"]</code> is both at once, and arithmetic happens in every possibility. <code>observar</code> (observe) picks one, with a fixed random seed so the result is always the same in tests.</p>
+<p class="s">Signals let parts of the program talk over frequencies. Each <code>transmitir</code> (transmit) creates a task with its own stack, and the virtual machine switches between them every three instructions. If all of them end up waiting, the program says so: "silence in the solar system".</p>
 
-<h2>5. Quantum values and signals</h2>
-<p>Inspired by the game's Quantum Moon, the language has values in superposition: <code>quantico ["norte", "sul"]</code> is both at once, and arithmetic happens in every possibility. <code>observar</code> (observe) picks one, with a fixed random seed so the result is always the same in tests.</p>
-<p>Signals let parts of the program talk over frequencies. Each <code>transmitir</code> (transmit) creates a task with its own stack, and the virtual machine switches between them every three instructions. If all of them end up waiting, the program says so: "silence in the solar system".</p>
+<h2 class="s" id="the-program-as-a-spiral">The program as a spiral</h2>
+<figure class="s larga"><video src="/artigos/espiral/demo.mp4" poster="/artigos/espiral/demo-capa.jpg" width="1280" height="720" autoplay muted loop playsinline aria-label="The playground: the dust spiral lights up as the program runs, and the timeline goes back step by step"></video><figcaption>In the playground, each instruction becomes a point of the spiral and lights up when it runs.</figcaption></figure>
+<p class="s">Each instruction becomes a point on an Archimedean spiral that grows from the center, and each block opens a smaller spiral turning the other way, like the Nomai conversations. The points are drawn as grains of dust and light up in the order the program runs.</p>
 
-<h2>6. The program as a spiral</h2>
-<figure><video src="/artigos/espiral/demo.mp4" poster="/artigos/espiral/demo-capa.jpg" width="900" height="534" autoplay muted loop playsinline aria-label="The playground: the dust spiral lights up as the program runs, and the timeline goes back step by step"></video><figcaption>In the playground, each instruction becomes a point of the spiral and lights up when it runs.</figcaption></figure>
-<p>Each instruction becomes a point on an Archimedean spiral that grows from the center, and each block opens a smaller spiral turning the other way, like the Nomai conversations. The points are drawn as grains of dust and light up in the order the program runs.</p>
+<h2 class="s" id="compiling-to-webassembly">Compiling to WebAssembly</h2>
+<p class="s">The virtual machine is great for pausing and recording every step, but it is slow for heavy math. So I wrote a second compiler that turns the numeric part of the language straight into binary WebAssembly, with no libraries: the compiler writes the module bytes one by one, with types, functions, loops and a memory for the text printed by <code>mostrar</code> (show). The errors the VM detects, such as division by zero and infinite loops, are still detected, with the same message.</p>
+<p class="s">Anything that does not compile yet (lists, time loops, quantum values) is rejected with the reason and runs on the VM. The tests run every program on both and require the same output. Measured on Node, it is about 110 times faster; in the playground, the "WebAssembly" button runs both and shows the times side by side.</p>
+<figure class="s"><div class="dia"><div class="barra"><span>Virtual machine</span><div><i class="p" style="width:78%"></i>157 ms</div><span>WebAssembly</span><div class="r"><i class="p" style="--i:4;width:.7%;min-width:3px"></i>1.4 ms</div></div></div><figcaption>Time to compute <code>fib(25)</code> recursively, measured on Node 22.</figcaption></figure>
 
-<h2>7. Compiling to WebAssembly</h2>
-<p>The virtual machine is great for pausing and recording every step, but it is slow for heavy math. So I wrote a second compiler that turns the numeric part of the language straight into binary WebAssembly, with no libraries: the compiler writes the module bytes one by one, with types, functions, loops and a memory for the text printed by <code>mostrar</code> (show). The errors the VM detects, such as division by zero and infinite loops, are still detected, with the same message.</p>
-<p>Anything that does not compile yet (lists, time loops, quantum values) is rejected with the reason and runs on the VM. The tests run every program on both and require the same output. Measured on Node, it is about 110 times faster; in the playground, the "WebAssembly" button runs both and shows the times side by side.</p>
+<h2 class="s" id="tools-around-it">Tools around it</h2>
+<p class="s">A language is only usable with tools. Espiral has a formatter, a REPL, type checking, a VS Code extension (with a language server that shows errors, autocompletion and hints as you type) and an expedition across eight planets that teaches the language, each one with automatic checking of the answer.</p>
 
-<h2>8. Tools around it</h2>
-<p>A language is only usable with tools. Espiral has a formatter, a REPL, type checking, a VS Code extension (with a language server that shows errors, autocompletion and hints as you type) and an expedition across eight planets that teaches the language, each one with automatic checking of the answer.</p>
+<figure class="s larga"><video src="/video/espiral.mp4" poster="/video/espiral-capa.jpg" width="1920" height="1080" controls preload="none" playsinline aria-label="Espiral presentation video"></video><figcaption>The language presentation video (58 s, with sound, in Portuguese).</figcaption></figure>
 
-<h2>What I learned</h2>
+<h2 class="s" id="what-i-learned">What I learned</h2>
 <ul>
-<li><strong>The right architecture makes features cheap.</strong> Choosing bytecode early made the debugger, the step limit and concurrency come almost for free.</li>
-<li><strong>Language tests are examples.</strong> Each feature has small programs with the expected output, and every example in the repository runs in the tests.</li>
-<li><strong>Errors are interface.</strong> A message that gives the line and suggests the right name ("Did you mean <code>planeta</code>?") is worth more than many new features.</li>
+<li class="s"><strong>The right architecture makes features cheap.</strong> Choosing bytecode early made the debugger, the step limit and concurrency come almost for free.</li>
+<li class="s"><strong>Language tests are examples.</strong> Each feature has small programs with the expected output, and every example in the repository runs in the tests.</li>
+<li class="s"><strong>Errors are interface.</strong> A message that gives the line and suggests the right name ("Did you mean <code>planeta</code>?") is worth more than many new features.</li>
 </ul>
-
-<div class="fim">The code is on <a href="https://github.com/anac-borba/Espiral">GitHub</a>, with the <a href="https://github.com/anac-borba/Espiral/tree/main/docs/decisoes">technical decisions</a> written down. Try it in the <a href="https://anac-borba.github.io/Espiral/">playground</a>.</div>
+</article>
 </main>
+<footer class="fecho"><p class="s">The code is on <a href="https://github.com/anac-borba/Espiral">GitHub</a>, with the <a href="https://github.com/anac-borba/Espiral/tree/main/docs/decisoes">technical decisions</a> written down. Try it in the <a href="https://anac-borba.github.io/Espiral/">playground</a>.</p><a class="voltar s" style="--i:1" href="/en/">Back to the portfolio</a></footer>
+<script src="/css/artigo.js"></script>
 </body>
 </html>
