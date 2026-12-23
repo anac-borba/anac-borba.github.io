@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I built a database that survives crashes · Ana Clara Alcântara</title>
+<meta name="description" content="Leader election, log replication, snapshots, ReadIndex, a linearizability checker and live membership changes: Raft from scratch in Go.">
+<meta property="og:title" content="How I built a database that survives crashes">
+<meta property="og:description" content="Leader election, log replication, snapshots, ReadIndex, a linearizability checker and live membership changes: Raft from scratch in Go.">
+<meta property="og:image" content="https://anac-borba.github.io/img/previa/kv-raft.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anac-borba.github.io/en/artigos/kv-raft/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anac-borba.github.io/en/artigos/kv-raft/">
+<link rel="alternate" hreflang="pt-BR" href="https://anac-borba.github.io/artigos/kv-raft/">
+<link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/artigos/kv-raft/">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2B2D36;color:#e9e6f5;font:18px/1.75 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:72px 24px 96px}
+a{color:#b9bee8}
+.voltar{font-size:14px;color:#a9a6bb;text-decoration:none}
+.voltar:hover{color:#e9e6f5}
+.rot{margin-top:48px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#b9bee8;font-weight:600}
+h1{font-family:Unbounded,Inter,sans-serif;font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-.01em;margin:12px 0 18px}
+.lead{font-size:20px;color:#c9c6da}
+.meta{font-size:14px;color:#8f8ca3;margin-bottom:40px}
+h2{font-size:24px;margin:52px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 18px}
+code{font:15px 'JetBrains Mono',monospace;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px}
+pre{background:#1f2028;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 20px;overflow:auto;font:14.5px/1.7 'JetBrains Mono',monospace;margin:0 0 22px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure img,video{width:100%;height:auto;border-radius:12px;display:block}
+figcaption{font-size:14px;color:#8f8ca3;margin-top:8px}
+ol,ul{padding-left:22px;margin:0 0 18px}
+li{margin-bottom:6px}
+.fim{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:16px}
+</style>
+<script>
+// Errors on this page go to my error monitor (github.com/anac-borba/monitor-de-erros).
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://monitor-de-erros.onrender.com/sdk.js'; s.async = true;
+  s.onload = function () { window.Monitor && Monitor.init({ endpoint: 'https://monitor-de-erros.onrender.com/api/portfolio-anac-borba/events', release: 'portfolio' }); };
+  document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<main>
+<a class="voltar" href="../../">← Back to the portfolio</a>
+<div class="rot">Article · KV Raft</div>
+<h1>How I built a database that survives crashes</h1>
+<p class="lead">Five machines, any of them can go down at any moment, and no confirmed write can be lost. That is the problem the Raft algorithm solves, and I implemented it from scratch in Go.</p>
+<div class="meta">Ana Clara Alcântara · December 2026 · <a href="/artigos/kv-raft/">Leia em português</a></div>
+
+<p>A database on a single machine is simple: if it goes down, everything stops. To keep working, the data has to be copied to several machines. But copying creates a new problem: what if two machines accept different values for the same key at the same time? They have to <em>agree</em> on the order of every operation, even with crashes and a split network. That is called consensus.</p>
+<p>I chose Raft because it was designed to be understood. Ongaro and Ousterhout's paper splits the problem into three parts: electing a leader, replicating a log, and making sure nothing confirmed is ever lost.</p>
+
+<figure><video src="/artigos/kv-raft/demo.mp4" poster="/artigos/kv-raft/demo-capa.jpg" width="900" height="562" autoplay muted loop playsinline aria-label="Demo: five nodes, the leader goes down, another one is elected and the logs stay identical"></video><figcaption>In the demo, the Go code runs in the browser. You can take the leader down and watch the election.</figcaption></figure>
+
+<h2>1. Electing a leader</h2>
+<p>Each node is a follower, a candidate or the leader. The leader sends heartbeats every 50 ms. If a follower goes too long without hearing from it, a random time between 150 and 300 ms, it becomes a candidate: it increases the <em>term</em> (a number that works as a logical clock) and asks for votes. Whoever gets votes from a majority becomes the leader.</p>
+<p>The random timeout is what keeps everyone from running at once and splitting the votes forever. And a node only votes for a candidate whose log is at least as up to date as its own, which keeps a node that fell behind from becoming leader and erasing what the others already confirmed.</p>
+
+<h2>2. Replicating the log</h2>
+<p>Every write becomes an entry in the leader's log, which sends it to the followers together with the index and term of the previous entry. If a follower does not have that previous entry, it refuses, and the leader backs up until it finds the point where both agree. To avoid backing up one entry at a time, the follower answers with where the leader should start again.</p>
+<pre><code>// Simplified from raft/raft.go: an entry from the current term is committed once a majority has it.
+for i := n.ultimoIndice(); i &gt; n.commit; i-- {
+    if n.termoEm(i) != n.termo { break }
+    if quantosTem(i) &gt;= n.maioria() { n.commit = i; break }
+}</code></pre>
+<p>The subtlest detail is in that rule: the leader only counts replicas of entries from its <em>own</em> term. An entry from an old term can be on a majority and still be replaced. That is why every new leader writes an empty entry as soon as it takes over: when it is committed, the earlier ones go with it.</p>
+
+<h2>3. Testing what goes wrong</h2>
+<p>Bugs in a distributed algorithm show up during failures, and real failures are hard to repeat. So I built a simulated network, inside the process, that delivers messages with delay, crashes nodes, isolates the leader and splits the cluster in half. The tests check Raft's guarantees: at most one leader per term, identical logs on every node, and no confirmed write lost after a crash. Everything runs with Go's race detector, three times in a row, in CI.</p>
+<p>The tests found a bug I would not have seen: a one-node cluster never committed anything, because the commit index only moved forward when replies arrived from other nodes, and there were none. The fix was one line, and the test stays forever.</p>
+
+<h2>4. Reads without writing to the log</h2>
+<p>Reading looks easy, but an isolated leader can still believe it is the leader and return a stale value. The first version solved this by sending every read through the log, which is correct but writes to disk on every read.</p>
+<p>I replaced it with ReadIndex: the leader notes how far the log is committed, sends a round of heartbeats and only answers if a majority confirms it is still the leader. Then it waits for the state machine to reach that point and reads the local state. Still correct, and the log does not grow. A test isolates the leader in a minority and checks that it refuses the read.</p>
+
+<h2>5. A log that does not grow forever</h2>
+<p>Without compaction, the log grows without end, and a node that comes back after a long time has to receive everything from the beginning. Every so many entries, the state becomes a <em>snapshot</em> and the entries up to that point are dropped. The log then starts at a base index. If a follower needs something the leader already dropped, it receives the whole snapshot.</p>
+<p>The snapshot is saved in the same file as the log, atomically: write to a temporary file, force it to disk, rename it over the old one and force the folder to disk again. If the power goes out in the middle, the whole old version remains, never half of one.</p>
+
+<h2>6. Proving it is correct</h2>
+<p>Tests that check specific cases do not prove the whole guarantee. The guarantee of a database like this is called <em>linearizability</em>: everything must behave as if there were a single copy of the data and each operation happened at one instant between the request and the response. I wrote a checker for it, using the Wing and Gong algorithm (the same one behind Porcupine and Knossos): it searches for a single order of the operations that explains every response, backtracking when a choice does not work.</p>
+<p>The test runs several clients at once while it isolates the leader in a partition, crashes nodes and heals the network, then hands about 3,000 operations to the checker. To know whether the test catches real bugs, I broke the code on purpose, with reads that skip the leadership check. In the first version, the test still passed: the simulated clients always talked to the newest leader, while a real client sometimes talks to an old leader that got isolated. Once the clients behaved like real ones, the broken code failed in every run.</p>
+<p>Along the way, the checker showed me a real problem: if a client retries after a timeout and the request was already in the log, it would be applied twice. Now each request carries a client id and a sequence number, and the repeated copy is ignored.</p>
+
+<h2>7. Replacing nodes while the cluster runs</h2>
+<p>Machines get replaced all the time, and stopping the database for that is not an option. I implemented single-server membership changes from the Raft dissertation: the configuration is a log entry and takes effect as soon as it reaches each node's log. A new node starts empty, gets everything from the leader and only votes once it is part of the configuration. A removed leader keeps going until its own removal is committed, then steps down.</p>
+<p>The test replaces the whole cluster, from 1, 2 and 3 to 3, 4 and 5, without stopping writes, and sometimes the removed node is the leader itself. The checker verifies the roughly 900 operations made during the changes.</p>
+
+<h2>8. The real code in the browser</h2>
+<p>For the demo, I compiled the same Go code to WebAssembly and ran the five-node cluster on the page, with the simulated network. The interface only draws the state. What you see on screen is exactly what the tests verify.</p>
+
+<h2>What I learned</h2>
+<ul>
+<li><strong>The details are the algorithm.</strong> The rule of only committing entries from the current term looks like a footnote, and without it the database loses data.</li>
+<li><strong>Failures have to be reproducible.</strong> The simulated network turned rare scenarios into tests that run in seconds.</li>
+<li><strong>A test only counts if it catches the bug.</strong> Breaking the code on purpose showed that the first version of the consistency test did not catch what it should.</li>
+<li><strong>Correct first, fast later.</strong> Reads through the log came before ReadIndex, and the existing tests made sure the optimization broke nothing.</li>
+</ul>
+
+<div class="fim">The code is on <a href="https://github.com/anac-borba/kv-raft">GitHub</a>, with the <a href="https://github.com/anac-borba/kv-raft/tree/main/docs/decisoes">technical decisions</a> written down. You can take nodes down in the <a href="https://anac-borba.github.io/kv-raft/">demo</a>.</div>
+</main>
+</body>
+</html>

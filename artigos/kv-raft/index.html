@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Como fiz um banco de dados que sobrevive a quedas · Ana Clara Alcântara</title>
-<meta name="description" content="Eleição de líder, replicação do log, fotografias e leituras por ReadIndex: como implementei o algoritmo Raft do zero em Go.">
+<meta name="description" content="Eleição de líder, replicação, fotografias, ReadIndex, verificação de linearizabilidade e troca de nós: como implementei o Raft do zero em Go.">
 <meta property="og:title" content="Como fiz um banco de dados que sobrevive a quedas">
 <meta property="og:description" content="Eleição de líder, replicação do log, fotografias e leituras por ReadIndex: o algoritmo Raft do zero em Go.">
 <meta property="og:image" content="https://anac-borba.github.io/img/previa/kv-raft.jpg">
@@ -14,6 +14,9 @@
 <meta property="og:url" content="https://anac-borba.github.io/artigos/kv-raft/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anac-borba.github.io/artigos/kv-raft/">
+<link rel="alternate" hreflang="pt-BR" href="https://anac-borba.github.io/artigos/kv-raft/">
+<link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/artigos/kv-raft/">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +58,7 @@ li{margin-bottom:6px}
 <div class="rot">Artigo · KV Raft</div>
 <h1>Como fiz um banco de dados que sobrevive a quedas</h1>
 <p class="lead">Cinco máquinas, uma pode cair a qualquer momento, e nenhuma escrita confirmada pode se perder. É o problema que o algoritmo Raft resolve, e eu o implementei do zero em Go.</p>
-<div class="meta">Ana Clara Alcântara · dezembro de 2026</div>
+<div class="meta">Ana Clara Alcântara · dezembro de 2026 · <a href="/en/artigos/kv-raft/">Read in English</a></div>
 
 <p>Um banco de dados em uma máquina só é simples: se ela cair, tudo para. Para continuar funcionando, os dados precisam estar copiados em várias máquinas. Só que copiar cria um problema novo: e se duas máquinas aceitarem valores diferentes para a mesma chave ao mesmo tempo? Elas precisam <em>concordar</em> sobre a ordem de todas as operações, mesmo com quedas e com a rede dividida. Isso se chama consenso.</p>
 <p>Escolhi o Raft porque ele foi desenhado para ser entendido. O artigo de Ongaro e Ousterhout divide o problema em três partes: eleger um líder, replicar um log e garantir que nada confirmado se perca.</p>
@@ -87,13 +90,23 @@ for i := n.ultimoIndice(); i &gt; n.commit; i-- {
 <p>Sem compactação, o log cresce sem parar, e um nó que volta depois de muito tempo precisa receber tudo desde o começo. A cada tantas entradas, o estado vira uma <em>fotografia</em> (snapshot) e as entradas até ali são descartadas. O log passa a começar num índice de base. Se um seguidor precisa de algo que o líder já descartou, recebe a fotografia inteira.</p>
 <p>A fotografia é gravada no mesmo arquivo do log, de forma atômica: escreve num arquivo temporário, força a gravação no disco, renomeia por cima do antigo e força de novo a gravação da pasta. Se a energia cair no meio, fica a versão antiga inteira, nunca uma metade.</p>
 
-<h2>6. O código de verdade no navegador</h2>
+<h2>6. Provar que está certo</h2>
+<p>Testes que conferem casos específicos não provam a garantia inteira. A garantia de um banco como esse se chama <em>linearizabilidade</em>: tudo tem que se comportar como se houvesse uma cópia só dos dados e cada operação acontecesse num instante entre o pedido e a resposta. Escrevi um verificador para isso, com o algoritmo de Wing e Gong (o mesmo do Porcupine e do Knossos): ele procura uma ordem única das operações que explique todas as respostas, voltando atrás quando uma escolha não dá certo.</p>
+<p>O teste roda vários clientes ao mesmo tempo enquanto isola o líder numa partição, derruba nós e conserta a rede, e depois entrega cerca de 3 mil operações ao verificador. Para saber se o teste pegava erro de verdade, quebrei o código de propósito, com leituras que não confirmam a liderança. Na primeira versão, o teste passou mesmo assim: os clientes simulados sempre falavam com o líder mais novo, e um cliente real às vezes fala com um líder antigo que ficou isolado. Depois de fazer os clientes se comportarem como os reais, o código quebrado falhou em todas as rodadas.</p>
+<p>No caminho, o verificador me fez ver um problema real: se um cliente tenta de novo depois de um tempo esgotado e o pedido já tinha entrado no log, ele seria aplicado duas vezes. Agora cada pedido leva o cliente e um número de sequência, e a cópia repetida é ignorada.</p>
+
+<h2>7. Trocar os nós com o cluster rodando</h2>
+<p>Máquinas são trocadas o tempo todo, e parar o banco para isso não é uma opção. Implementei a mudança de membros de um nó por vez, da tese do Raft: a configuração é uma entrada do log e vale assim que chega ao log de cada nó. Um nó novo começa vazio, recebe tudo do líder e só passa a votar quando entra na configuração. Um líder removido continua até confirmar a própria saída e depois se afasta.</p>
+<p>O teste troca o cluster inteiro, de 1, 2 e 3 para 3, 4 e 5, sem parar de escrever, e às vezes o nó removido é o próprio líder. O verificador confere as cerca de 900 operações feitas durante as trocas.</p>
+
+<h2>8. O código de verdade no navegador</h2>
 <p>Para a demonstração, compilei o mesmo código Go para WebAssembly e rodei o cluster de cinco nós na página, com a rede simulada. A interface só desenha o estado. O que aparece na tela é exatamente o que os testes verificam.</p>
 
 <h2>O que aprendi</h2>
 <ul>
 <li><strong>Os detalhes são o algoritmo.</strong> A regra de só confirmar entradas do termo atual parece uma nota de rodapé, e sem ela o banco perde dados.</li>
 <li><strong>Falha precisa ser reproduzível.</strong> A rede simulada transformou cenários raros em testes que rodam em segundos.</li>
+<li><strong>Um teste só vale se pega o erro.</strong> Quebrar o código de propósito mostrou que a primeira versão do teste de consistência não pegava o que devia.</li>
 <li><strong>Correto primeiro, rápido depois.</strong> As leituras pelo log vieram antes do ReadIndex, e os testes que já existiam garantiram que a otimização não quebrou nada.</li>
 </ul>
 

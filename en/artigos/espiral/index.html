@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I built a programming language · Ana Clara Alcântara</title>
+<meta name="description" content="Lexer, parser, bytecode compiler, a virtual machine with time loops, and a compiler to binary WebAssembly: building Espiral from scratch.">
+<meta property="og:title" content="How I built a programming language">
+<meta property="og:description" content="Lexer, parser, bytecode compiler, a virtual machine with time loops, and a compiler to binary WebAssembly: building Espiral from scratch.">
+<meta property="og:image" content="https://anac-borba.github.io/img/previa/espiral.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://anac-borba.github.io/en/artigos/espiral/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://anac-borba.github.io/en/artigos/espiral/">
+<link rel="alternate" hreflang="pt-BR" href="https://anac-borba.github.io/artigos/espiral/">
+<link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/artigos/espiral/">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2B2D36;color:#e9e6f5;font:18px/1.75 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:72px 24px 96px}
+a{color:#b9bee8}
+.voltar{font-size:14px;color:#a9a6bb;text-decoration:none}
+.voltar:hover{color:#e9e6f5}
+.rot{margin-top:48px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#b9bee8;font-weight:600}
+h1{font-family:Unbounded,Inter,sans-serif;font-weight:600;font-size:clamp(32px,5vw,48px);line-height:1.1;letter-spacing:-.01em;margin:12px 0 18px}
+.lead{font-size:20px;color:#c9c6da}
+.meta{font-size:14px;color:#8f8ca3;margin-bottom:40px}
+h2{font-size:24px;margin:52px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 18px}
+code{font:15px 'JetBrains Mono',monospace;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px}
+pre{background:#1f2028;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 20px;overflow:auto;font:14.5px/1.7 'JetBrains Mono',monospace;margin:0 0 22px}
+pre code{background:none;padding:0}
+figure{margin:28px 0}
+figure img,video{width:100%;height:auto;border-radius:12px;display:block}
+figcaption{font-size:14px;color:#8f8ca3;margin-top:8px}
+ol,ul{padding-left:22px;margin:0 0 18px}
+li{margin-bottom:6px}
+.fim{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:16px}
+</style>
+<script>
+// Errors on this page go to my error monitor (github.com/anac-borba/monitor-de-erros).
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://monitor-de-erros.onrender.com/sdk.js'; s.async = true;
+  s.onload = function () { window.Monitor && Monitor.init({ endpoint: 'https://monitor-de-erros.onrender.com/api/portfolio-anac-borba/events', release: 'portfolio' }); };
+  document.head.appendChild(s);
+})();
+</script>
+</head>
+<body>
+<main>
+<a class="voltar" href="../../">← Back to the portfolio</a>
+<div class="rot">Article · Espiral</div>
+<h1>How I built a programming language</h1>
+<p class="lead">From the first character read to a virtual machine that forgets everything at the end of each loop: building Espiral from scratch.</p>
+<div class="meta">Ana Clara Alcântara · December 2026 · <a href="/artigos/espiral/">Leia em português</a></div>
+
+<p>In Outer Wilds, the sun explodes every 22 minutes and the universe starts over. The only thing that survives is what you learned. The Nomai, an ancient civilization in the game, left conversations written in spirals that branch across the walls. I wanted to know what a programming language that worked like that would look like, and I decided to build it without any parsing or interpreter library. The keywords are in Portuguese, my language.</p>
+
+<pre><code>lembrar descobertas = []
+ciclo
+  planeta = sistema[ciclo_atual() - 1]
+  se planeta.agua
+    descobertas.adicionar(planeta.nome)
+  senao
+    supernova
+  fim
+  escapar
+fim</code></pre>
+
+<p>In this snippet, everything created inside the <code>ciclo</code> (loop) disappears at the end of each turn. Only <code>descobertas</code> (discoveries) survives, because it was kept with <code>lembrar</code> (remember). <code>supernova</code> ends the turn right away, like the sun exploding, and <code>escapar</code> (escape) leaves the loop.</p>
+
+<h2>1. From text to tokens</h2>
+<p>The first step is the lexer: it reads the code character by character and groups it into <em>tokens</em> such as keywords, names, numbers and strings. This is where I decided to accept keywords with and without accents (<code>senão</code> and <code>senao</code>), because requiring one or the other only creates silly errors for beginners.</p>
+
+<h2>2. From tokens to a tree</h2>
+<p>The parser turns the token sequence into a syntax tree that represents the structure of the program: this <code>se</code> (if) has this condition and this block; this expression adds these two things. I used recursive descent, where each grammar rule becomes a function. Operator precedence lives in the functions calling each other, from <code>ou</code> (or) down to multiplication.</p>
+<p>Interpolated strings (<code>"Olá, {nome}!"</code>) were the most curious part: the parser opens a mini-parser just for what is inside the braces.</p>
+
+<h2>3. Why compile instead of walking the tree</h2>
+<p>The simplest way to run a program is to walk the tree and execute each node. But I needed to pause execution in the middle, for three reasons: to limit how many steps each loop turn can take, to switch between tasks running at the same time, and to record every step for a debugger that goes back in time.</p>
+<p>So the compiler turns the tree into <em>bytecode</em>, a list of simple instructions such as <code>CARREGAR</code> (load), <code>BINARIO</code> (binary operation) and <code>PULAR</code> (jump). A stack-based virtual machine runs them one by one. Pausing just means saving where it stopped.</p>
+
+<h2>4. The time loop</h2>
+<p>Each turn of the loop runs in a new scope that is thrown away at the end. <code>lembrar</code> creates the variable in the outer scope, on the first turn only. If a turn goes over 220,000 steps, it ends on its own with the message "the sun exploded", which also keeps infinite loops from freezing the browser.</p>
+<p>The type checker knows this rule: if you use a variable created inside the loop after it, it warns you and suggests <code>lembrar</code>.</p>
+
+<h2>5. Quantum values and signals</h2>
+<p>Inspired by the game's Quantum Moon, the language has values in superposition: <code>quantico ["norte", "sul"]</code> is both at once, and arithmetic happens in every possibility. <code>observar</code> (observe) picks one, with a fixed random seed so the result is always the same in tests.</p>
+<p>Signals let parts of the program talk over frequencies. Each <code>transmitir</code> (transmit) creates a task with its own stack, and the virtual machine switches between them every three instructions. If all of them end up waiting, the program says so: "silence in the solar system".</p>
+
+<h2>6. The program as a spiral</h2>
+<figure><video src="/artigos/espiral/demo.mp4" poster="/artigos/espiral/demo-capa.jpg" width="900" height="534" autoplay muted loop playsinline aria-label="The playground: the dust spiral lights up as the program runs, and the timeline goes back step by step"></video><figcaption>In the playground, each instruction becomes a point of the spiral and lights up when it runs.</figcaption></figure>
+<p>Each instruction becomes a point on an Archimedean spiral that grows from the center, and each block opens a smaller spiral turning the other way, like the Nomai conversations. The points are drawn as grains of dust and light up in the order the program runs.</p>
+
+<h2>7. Compiling to WebAssembly</h2>
+<p>The virtual machine is great for pausing and recording every step, but it is slow for heavy math. So I wrote a second compiler that turns the numeric part of the language straight into binary WebAssembly, with no libraries: the compiler writes the module bytes one by one, with types, functions, loops and a memory for the text printed by <code>mostrar</code> (show). The errors the VM detects, such as division by zero and infinite loops, are still detected, with the same message.</p>
+<p>Anything that does not compile yet (lists, time loops, quantum values) is rejected with the reason and runs on the VM. The tests run every program on both and require the same output. Measured on Node, it is about 110 times faster; in the playground, the "WebAssembly" button runs both and shows the times side by side.</p>
+
+<h2>8. Tools around it</h2>
+<p>A language is only usable with tools. Espiral has a formatter, a REPL, type checking, a VS Code extension (with a language server that shows errors, autocompletion and hints as you type) and an expedition across eight planets that teaches the language, each one with automatic checking of the answer.</p>
+
+<h2>What I learned</h2>
+<ul>
+<li><strong>The right architecture makes features cheap.</strong> Choosing bytecode early made the debugger, the step limit and concurrency come almost for free.</li>
+<li><strong>Language tests are examples.</strong> Each feature has small programs with the expected output, and every example in the repository runs in the tests.</li>
+<li><strong>Errors are interface.</strong> A message that gives the line and suggests the right name ("Did you mean <code>planeta</code>?") is worth more than many new features.</li>
+</ul>
+
+<div class="fim">The code is on <a href="https://github.com/anac-borba/Espiral">GitHub</a>, with the <a href="https://github.com/anac-borba/Espiral/tree/main/docs/decisoes">technical decisions</a> written down. Try it in the <a href="https://anac-borba.github.io/Espiral/">playground</a>.</div>
+</main>
+</body>
+</html>

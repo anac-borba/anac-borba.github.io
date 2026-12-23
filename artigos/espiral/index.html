@@ -14,6 +14,9 @@
 <meta property="og:url" content="https://anac-borba.github.io/artigos/espiral/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://anac-borba.github.io/artigos/espiral/">
+<link rel="alternate" hreflang="pt-BR" href="https://anac-borba.github.io/artigos/espiral/">
+<link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/artigos/espiral/">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -55,7 +58,7 @@ li{margin-bottom:6px}
 <div class="rot">Artigo · Espiral</div>
 <h1>Como fiz uma linguagem de programação</h1>
 <p class="lead">Do primeiro caractere lido até uma máquina virtual que esquece tudo no fim de cada volta: o caminho para construir a Espiral do zero.</p>
-<div class="meta">Ana Clara Alcântara · dezembro de 2026</div>
+<div class="meta">Ana Clara Alcântara · dezembro de 2026 · <a href="/en/artigos/espiral/">Read in English</a></div>
 
 <p>Em Outer Wilds, o sol explode a cada 22 minutos e o universo recomeça. A única coisa que sobrevive é o que você aprendeu. Os nomai, uma civilização antiga do jogo, deixaram conversas escritas em espirais que se ramificam pelas paredes. Eu queria saber como seria uma linguagem de programação que funcionasse assim, e decidi construí-la sem usar nenhuma biblioteca de parsing ou interpretação.</p>
 
@@ -95,7 +98,11 @@ fim</code></pre>
 <figure><video src="demo.mp4" poster="demo-capa.jpg" width="900" height="534" autoplay muted loop playsinline aria-label="O playground: a espiral de pó acende enquanto o programa roda, e a linha do tempo volta passo a passo"></video><figcaption>No playground, cada instrução vira um ponto da espiral e acende quando executa.</figcaption></figure>
 <p>Cada instrução vira um ponto de uma espiral de Arquimedes que cresce do centro, e cada bloco abre uma espiral menor girando no sentido contrário, como as conversas nomai. Os pontos são desenhados como grãos de pó, e acendem na ordem em que o programa roda.</p>
 
-<h2>7. Ferramentas em volta</h2>
+<h2>7. Compilar para WebAssembly</h2>
+<p>A máquina virtual é ótima para pausar e gravar cada passo, mas é lenta para conta pesada. Então escrevi um segundo compilador que transforma a parte numérica da linguagem direto em WebAssembly binário, sem nenhuma biblioteca: o compilador escreve os bytes do módulo um por um, com tipos, funções, laços e uma memória para os textos de <code>mostrar</code>. Os erros que a VM detecta, como divisão por zero e laço infinito, continuam sendo detectados, com a mesma mensagem.</p>
+<p>O que ainda não compila (listas, ciclos, valores quânticos) é recusado com o motivo e roda na VM. Os testes rodam cada programa nos dois e exigem a mesma saída. Medido no Node, ficou cerca de 110 vezes mais rápido; no playground, o botão "WebAssembly" roda nos dois e mostra os tempos lado a lado.</p>
+
+<h2>8. Ferramentas em volta</h2>
 <p>Uma linguagem só é usável com ferramentas. A Espiral tem formatador, REPL, verificação de tipos, uma extensão para o VS Code (com um servidor de linguagem que dá erros, autocompletar e dicas enquanto você digita) e uma expedição em oito planetas que ensina a linguagem, cada um com verificação automática da resposta.</p>
 
 <h2>O que aprendi</h2>
