@@ -17,7 +17,7 @@ const entrar = () => {
 entrar();
 
 const tela = document.getElementById('po'), gl = tela && tela.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
-if (!gl) return;
+if (!tela) return;
 let semente = 11; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647, gs = () => (rnd() + rnd() + rnd() + rnd() - 2);
 // Cada grão: x, y, tamanho, brilho | ordem em que a luz passa, cor (0 pó, 1 ponto, 2 destaque) | três sorteios
 const G = [], grao = (x, y, r, a, o, c) => G.push(x, y, r, a, o, c, rnd(), rnd(), rnd());
@@ -39,6 +39,18 @@ if (tela.dataset.forma === 'espiral') {
     grao(P[a][0] + (P[b][0] - P[a][0]) * f + gs() * s, P[a][1] + (P[b][1] - P[a][1]) * f + gs() * s, .7 + rnd() * .8, (a ? .1 : .3) + rnd() * (a ? .16 : .4), a ? -9 : .1 + f * .75, 0); } }
   P.forEach(([x, y], i) => { for (let q = 0; q < 1500; q++) { const anel = rnd() < .62, t = rnd() * 6.2832, r = anel ? .15 + gs() * .007 : .15 * Math.sqrt(rnd()), g = rnd() < .03;
     grao(x + Math.cos(t) * r, y + Math.sin(t) * r, g ? 2 : .7 + rnd() * .8, g ? .9 : (anel ? .4 : .12) + rnd() * .4, i ? .93 : .02, i ? 0 : 2); } });
+}
+if (!gl) { // sem WebGL: a mesma forma, parada, em canvas 2D
+  const g = tela.getContext('2d'), h1 = document.querySelector('h1'), fe = document.querySelector('.fecho'), pf = fe.querySelector('p'), cor = ['#f2f2f7', '#c9cff7', '#8f9eff'];
+  let foto, W, H, d;
+  const desenhar = () => { const ft = fe.getBoundingClientRect().top, no = Math.max(0, Math.min(1, 1 - ft / H * 1.15)), co = Math.max(0, 1 - scrollY / H * 1.3), fim = no > co;
+    const base = fim ? pf.offsetTop : h1.getBoundingClientRect().top + scrollY, l = Math.max(200, Math.min(base, H * .8) - 78), e = Math.min(l / 2 * .97, W * .44);
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); g.globalAlpha = Math.max(no, co); if (g.globalAlpha < .01) return;
+    g.drawImage(foto, W / 2 - e * 1.15, 62 + l / 2 - e * 1.15 + (fim ? ft : -scrollY), e * 2.3, e * 2.3); };
+  const montar = () => { d = Math.min(devicePixelRatio || 1, 2); W = tela.clientWidth; H = tela.clientHeight; tela.width = W * d; tela.height = H * d;
+    foto = document.createElement('canvas'); foto.width = foto.height = 1400; const q = foto.getContext('2d'); q.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < G.length; i += 9) { q.globalAlpha = G[i + 3]; q.fillStyle = G[i + 5] > 1.5 ? '#ff9a62' : cor[Math.min(2, G[i + 8] * 3 | 0)]; q.beginPath(); q.arc(700 + G[i] * 608, 700 - G[i + 1] * 608, G[i + 2] * 1.5, 0, 7); q.fill(); } desenhar(); };
+  montar(); addEventListener('resize', montar); addEventListener('scroll', desenhar, { passive: true }); return;
 }
 const compilar = (t, s) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); return h; };
 const pr = gl.createProgram();
