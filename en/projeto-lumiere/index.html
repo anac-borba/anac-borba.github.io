@@ -73,6 +73,13 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
 .bt.borda:hover{border-color:var(--cor);color:var(--cor)}
 
 /* biblioteca */
+.projeto{padding:70px 0;border-top:1px solid var(--linha);text-align:center}
+.projeto h2{font-family:Unbounded;font-size:clamp(26px,3vw,36px);margin:12px 0 14px}
+.projeto p{color:var(--suave);max-width:680px;margin:0 auto 28px}
+.projeto code{font-family:'JetBrains Mono',monospace;color:var(--c3)}
+.passos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.passos span{padding:9px 16px;border-radius:99px;border:1.5px solid var(--cor);color:var(--cor);font-weight:600;font-size:14px;background:color-mix(in srgb,var(--cor) 10%,transparent)}
+.passos i{color:var(--fraco);font-style:normal}
 .lib{margin-top:20px;border-radius:22px;padding:44px;position:relative;overflow:hidden;
   background:linear-gradient(var(--fundo2),var(--fundo2)) padding-box,linear-gradient(110deg,var(--c1),var(--c2),var(--c3),var(--c4)) border-box;border:2px solid transparent;
   display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
@@ -123,7 +130,7 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
     <div class="num">01 · Pre-production</div>
     <h2>3D Previs</h2>
     <p>Before shooting, the crew needs to know what fits in the frame. Previs builds the set in 3D and shows the exact framing a real lens and sensor will produce.</p>
-    <ul><li><b>Field of view computed</b> from the focal length and the sensor size.</li><li>Camera frustum and aspect ratios such as 2.39:1.</li><li>Built with <b>Three.js</b>.</li></ul>
+    <ul><li><b>Real cameras and lenses:</b> Alexa 35, Venice 2, V-Raptor, Signature and Cooke sets and 2x anamorphics.</li><li><b>Sunlight</b> by date, time and place, with golden and blue hour.</li><li>Camera moves between two marks and a <b>PDF storyboard</b>.</li></ul>
     <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Previs-3D/">Open the tool →</a><a class="bt borda" href="https://github.com/anac-borba/Previs-3D">Code</a></div>
   </div>
 </section>
@@ -134,7 +141,7 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
     <div class="num">02 · On set</div>
     <h2>Continuity checker</h2>
     <p>Between takes, a glass moves, a sleeve rides up, the light drops. The checker aligns both takes and points out what changed.</p>
-    <ul><li><b>Automatic alignment</b> of the frames before comparing.</li><li>Differences measured in <b>ΔE</b>, the color distance the eye perceives.</li><li>Separates props, wardrobe, lighting and camera movement.</li></ul>
+    <ul><li><b>Automatic alignment</b> and differences measured in <b>ΔE</b>, the color distance the eye perceives.</li><li>Compares <b>video takes</b> and scans both at 8 points.</li><li>On a test with 300 pairs of known changes, it finds <b>94%</b> of them.</li></ul>
     <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Comparador-de-Continuidade/">Open the tool →</a><a class="bt borda" href="https://github.com/anac-borba/Comparador-de-Continuidade">Code</a></div>
   </div>
 </section>
@@ -145,7 +152,7 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
     <div class="num">03 · Study</div>
     <h2>Cinematography analyzer</h2>
     <p>To learn from the films I admire: the analyzer reads a frame or a clip and explains the cinematography choices behind it.</p>
-    <ul><li><b>Aspect ratio</b> detected from the black bars.</li><li>Rule-of-thirds composition and the frame&#39;s <b>color palette</b>.</li><li>Estimated light direction.</li></ul>
+    <ul><li><b>Aspect ratio</b>, composition, palette, exposure and light direction.</li><li>On a clip, it finds the <b>cuts</b> and builds the film’s <b>color script</b>.</li><li>Accuracy measured on 400 frames with known values.</li></ul>
     <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Analisador-de-Fotografia/">Open the tool →</a><a class="bt borda" href="https://github.com/anac-borba/Analisador-de-Fotografia">Code</a></div>
   </div>
 </section>
@@ -156,16 +163,23 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
     <div class="num">04 · Post-production</div>
     <h2>LUT Generator</h2>
     <p>In grading, the director often brings a reference: “I want this look”. The generator copies that image&#39;s color and creates a LUT ready for DaVinci Resolve and Premiere.</p>
-    <ul><li>Color transfer in <b>Lab</b> space, processed on the GPU with <b>WebGL2</b>.</li><li>Exports <b>.cube</b> files.</li><li>Before and after side by side.</li></ul>
+    <ul><li><b>Camera log</b> input (ARRI LogC4, Sony S-Log3, RED, Panasonic) and <b>ACES</b>.</li><li>Transforms checked against <b>OpenColorIO</b>: error below 0.1%.</li><li>Exports <b>.cube</b>, <b>.3dl</b> and <b>ASC CDL</b>.</li></ul>
     <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Gerador-de-LUT/">Open the tool →</a><a class="bt borda" href="https://github.com/anac-borba/Gerador-de-LUT">Code</a></div>
   </div>
+</section>
+
+<section class="projeto rev">
+  <div class="rot">One file, four tools</div>
+  <h2>The project travels with you</h2>
+  <p>Shots saved in Previs become references in Continuity. A frame studied in the Analyzer becomes the color reference for the LUT Generator, which saves the look back into the project. Everything lives in one <code>.lumiere</code> file that opens in any of the four.</p>
+  <div class="passos"><span style="--cor:var(--c1)">shot + frame</span><i>→</i><span style="--cor:var(--c2)">takes compared</span><i>→</i><span style="--cor:var(--c3)">palette and light</span><i>→</i><span style="--cor:var(--c4)">look as LUT and CDL</span></div>
 </section>
 
 <section class="lib rev">
   <div>
     <div class="rot">Under all four</div>
     <h2>cor-cinema</h2>
-    <p>The color science the tools use became its own library: sRGB ↔ Lab conversion, color statistics, look transfer and reading and writing .cube LUTs, with TypeScript types.</p>
+    <p>The color science behind all four became its own library: camera log curves, ACES, .cube and .3dl LUTs, ASC CDL, ΔE2000, shot detection and palettes, validated against OpenColorIO and typed for TypeScript.</p>
   </div>
 <pre class="term"><span class="p">$</span> npm install cor-cinema
 

@@ -73,6 +73,13 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
 .bt.borda:hover{border-color:var(--cor);color:var(--cor)}
 
 /* biblioteca */
+.projeto{padding:70px 0;border-top:1px solid var(--linha);text-align:center}
+.projeto h2{font-family:Unbounded;font-size:clamp(26px,3vw,36px);margin:12px 0 14px}
+.projeto p{color:var(--suave);max-width:680px;margin:0 auto 28px}
+.projeto code{font-family:'JetBrains Mono',monospace;color:var(--c3)}
+.passos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.passos span{padding:9px 16px;border-radius:99px;border:1.5px solid var(--cor);color:var(--cor);font-weight:600;font-size:14px;background:color-mix(in srgb,var(--cor) 10%,transparent)}
+.passos i{color:var(--fraco);font-style:normal}
 .lib{margin-top:20px;border-radius:22px;padding:44px;position:relative;overflow:hidden;
   background:linear-gradient(var(--fundo2),var(--fundo2)) padding-box,linear-gradient(110deg,var(--c1),var(--c2),var(--c3),var(--c4)) border-box;border:2px solid transparent;
   display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
@@ -123,7 +130,7 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
     <div class="num">01 · Pré-produção</div>
     <h2>Previs 3D</h2>
     <p>Antes de filmar, a equipe precisa saber o que cabe no quadro. A Previs monta o set em 3D e mostra o enquadramento exato que uma lente e um sensor reais vão produzir.</p>
-    <ul><li><b>Campo de visão calculado</b> a partir da distância focal e do tamanho do sensor.</li><li>Pirâmide de visão da câmera e proporções de tela como 2,39:1.</li><li>Feito com <b>Three.js</b>.</li></ul>
+    <ul><li><b>Câmeras e lentes reais:</b> Alexa 35, Venice 2, V-Raptor, jogos Signature, Cooke e anamórficas 2x.</li><li><b>Luz do sol</b> pela data, hora e lugar, com hora dourada e hora azul.</li><li>Movimento de câmera entre dois pontos e <b>storyboard em PDF</b>.</li></ul>
     <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Previs-3D/">Abrir a ferramenta →</a><a class="bt borda" href="https://github.com/anac-borba/Previs-3D">Código</a></div>
   </div>
 </section>
@@ -134,7 +141,7 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
     <div class="num">02 · Set de filmagem</div>
     <h2>Comparador de continuidade</h2>
     <p>Entre um take e outro, um copo muda de lugar, a manga da camisa sobe, a luz cai. O comparador alinha os dois takes e aponta o que mudou.</p>
-    <ul><li><b>Alinhamento automático</b> dos quadros antes de comparar.</li><li>Diferenças medidas em <b>ΔE</b>, a distância de cor que o olho percebe.</li><li>Separa objetos, figurino, luz e movimento de câmera.</li></ul>
+    <ul><li><b>Alinhamento automático</b> e diferenças medidas em <b>ΔE</b>, a distância de cor que o olho percebe.</li><li>Compara <b>takes em vídeo</b> e varre os dois em 8 pontos.</li><li>Num teste com 300 pares de mudanças conhecidas, encontra <b>94%</b> delas.</li></ul>
     <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Comparador-de-Continuidade/">Abrir a ferramenta →</a><a class="bt borda" href="https://github.com/anac-borba/Comparador-de-Continuidade">Código</a></div>
   </div>
 </section>
@@ -145,7 +152,7 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
     <div class="num">03 · Estudo</div>
     <h2>Analisador de fotografia</h2>
     <p>Para aprender com os filmes que eu admiro: o analisador lê um quadro ou um trecho e explica as escolhas de fotografia por trás dele.</p>
-    <ul><li><b>Proporção de tela</b> detectada pelas barras pretas.</li><li>Composição pela regra dos terços e <b>paleta de cores</b> do quadro.</li><li>Estimativa da direção da luz.</li></ul>
+    <ul><li><b>Proporção de tela</b>, composição, paleta, exposição e direção da luz.</li><li>Num trecho, acha os <b>cortes</b> e monta o <b>color script</b> do filme.</li><li>Acerto medido em 400 quadros com valores conhecidos.</li></ul>
     <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Analisador-de-Fotografia/">Abrir a ferramenta →</a><a class="bt borda" href="https://github.com/anac-borba/Analisador-de-Fotografia">Código</a></div>
   </div>
 </section>
@@ -156,16 +163,23 @@ h1 span{background:linear-gradient(100deg,var(--c1) 0%,var(--c2) 35%,var(--c3) 6
     <div class="num">04 · Pós-produção</div>
     <h2>Gerador de LUT</h2>
     <p>Na correção de cor, o diretor costuma chegar com uma referência: “quero este visual”. O gerador copia a cor dessa imagem e cria uma LUT pronta para o DaVinci Resolve e o Premiere.</p>
-    <ul><li>Transferência de cor no espaço <b>Lab</b>, processada na GPU com <b>WebGL2</b>.</li><li>Exporta arquivos <b>.cube</b>.</li><li>Antes e depois lado a lado.</li></ul>
+    <ul><li>Entrada em <b>log de câmera</b> (ARRI LogC4, Sony S-Log3, RED, Panasonic) e <b>ACES</b>.</li><li>Conversões conferidas com o <b>OpenColorIO</b>: erro abaixo de 0,1%.</li><li>Exporta <b>.cube</b>, <b>.3dl</b> e <b>ASC CDL</b>.</li></ul>
     <div class="botoes"><a class="bt cheio" href="https://anac-borba.github.io/Gerador-de-LUT/">Abrir a ferramenta →</a><a class="bt borda" href="https://github.com/anac-borba/Gerador-de-LUT">Código</a></div>
   </div>
+</section>
+
+<section class="projeto rev">
+  <div class="rot">Um arquivo, quatro ferramentas</div>
+  <h2>O projeto viaja junto</h2>
+  <p>Os planos salvos na Previs viram referência na Continuidade. O quadro analisado no Analisador vira a referência de cor do Gerador de LUT, que guarda o visual de volta no projeto. Tudo fica num arquivo <code>.lumiere</code>, que abre em qualquer uma das quatro.</p>
+  <div class="passos"><span style="--cor:var(--c1)">plano + quadro</span><i>→</i><span style="--cor:var(--c2)">takes comparados</span><i>→</i><span style="--cor:var(--c3)">paleta e luz</span><i>→</i><span style="--cor:var(--c4)">visual em LUT e CDL</span></div>
 </section>
 
 <section class="lib rev">
   <div>
     <div class="rot">Por baixo das quatro</div>
     <h2>cor-cinema</h2>
-    <p>A ciência de cor que as ferramentas usam virou uma biblioteca própria: conversões sRGB ↔ Lab, estatísticas de cor, transferência de visual e leitura e escrita de LUTs .cube, com tipos para TypeScript.</p>
+    <p>A ciência de cor das quatro virou uma biblioteca própria: curvas log de câmera, ACES, LUTs .cube e .3dl, ASC CDL, ΔE2000, cortes e paletas, validada contra o OpenColorIO e com tipos para TypeScript.</p>
   </div>
 <pre class="term"><span class="p">$</span> npm install cor-cinema
 
