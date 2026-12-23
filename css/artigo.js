@@ -16,6 +16,25 @@ const entrar = () => {
 };
 entrar();
 
+// Modo claro e escuro: troca as cores, o pó e a gravação da demonstração
+const raiz = document.documentElement, claro = () => raiz.dataset.modo === 'claro', aoTrocar = [];
+const aplicar = () => {
+  document.querySelector('meta[name=theme-color]').content = claro() ? '#ffffff' : '#000000';
+  document.querySelectorAll('video[data-modos]').forEach((v) => {
+    const pasta = v.getAttribute('src').replace(/[^/]*$/, ''), novo = pasta + (claro() ? 'demo-claro.mp4' : 'demo.mp4');
+    if (v.getAttribute('src') === novo) return;
+    const t = v.currentTime; v.poster = pasta + (claro() ? 'demo-claro-capa.jpg' : 'demo-capa.jpg'); v.src = novo;
+    v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(t, v.duration || 0); v.play().catch(() => {}); }, { once: true });
+  });
+  aoTrocar.forEach((f) => f());
+};
+document.querySelector('.modo').addEventListener('click', () => {
+  if (claro()) delete raiz.dataset.modo; else raiz.dataset.modo = 'claro';
+  try { localStorage.setItem('modo', claro() ? 'claro' : 'escuro'); } catch { /* sem armazenamento */ }
+  aplicar();
+});
+if (claro()) aplicar();
+
 const tela = document.getElementById('po'), gl = tela && tela.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true });
 if (!tela) return;
 let semente = 11; const rnd = () => (semente = (semente * 16807) % 2147483647) / 2147483647, gs = () => (rnd() + rnd() + rnd() + rnd() - 2);
@@ -41,34 +60,34 @@ if (tela.dataset.forma === 'espiral') {
     grao(x + Math.cos(t) * r, y + Math.sin(t) * r, g ? 2 : .7 + rnd() * .8, g ? .9 : (anel ? .4 : .12) + rnd() * .4, i ? .93 : .02, i ? 0 : 2); } });
 }
 if (!gl) { // sem WebGL: a mesma forma, parada, em canvas 2D
-  const g = tela.getContext('2d'), h1 = document.querySelector('h1'), fe = document.querySelector('.fecho'), pf = fe.querySelector('p'), cor = ['#f2f2f7', '#c9cff7', '#8f9eff'];
+  const g = tela.getContext('2d'), h1 = document.querySelector('h1'), fe = document.querySelector('.fecho'), pf = fe.querySelector('p');
   let foto, W, H, d;
   const desenhar = () => { const ft = fe.getBoundingClientRect().top, no = Math.max(0, Math.min(1, 1 - ft / H * 1.15)), co = Math.max(0, 1 - scrollY / H * 1.3), fim = no > co;
     const base = fim ? pf.offsetTop : h1.getBoundingClientRect().top + scrollY, l = Math.max(200, Math.min(base, H * .8) - 78), e = Math.min(l / 2 * .97, W * .44);
     g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); g.globalAlpha = Math.max(no, co); if (g.globalAlpha < .01) return;
     g.drawImage(foto, W / 2 - e * 1.15, 62 + l / 2 - e * 1.15 + (fim ? ft : -scrollY), e * 2.3, e * 2.3); };
   const montar = () => { d = Math.min(devicePixelRatio || 1, 2); W = tela.clientWidth; H = tela.clientHeight; tela.width = W * d; tela.height = H * d;
-    foto = document.createElement('canvas'); foto.width = foto.height = 1400; const q = foto.getContext('2d'); q.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < G.length; i += 9) { q.globalAlpha = G[i + 3]; q.fillStyle = G[i + 5] > 1.5 ? '#ff9a62' : cor[Math.min(2, G[i + 8] * 3 | 0)]; q.beginPath(); q.arc(700 + G[i] * 608, 700 - G[i + 1] * 608, G[i + 2] * 1.5, 0, 7); q.fill(); } desenhar(); };
-  montar(); addEventListener('resize', montar); addEventListener('scroll', desenhar, { passive: true }); return;
+    foto = document.createElement('canvas'); foto.width = foto.height = 1400; const q = foto.getContext('2d'); const cor = claro() ? ['#1b1d33', '#1b1d33', '#5b6bd6'] : ['#f2f2f7', '#c9cff7', '#8f9eff']; q.globalCompositeOperation = claro() ? 'source-over' : 'lighter';
+    for (let i = 0; i < G.length; i += 9) { q.globalAlpha = G[i + 3]; q.fillStyle = G[i + 5] > 1.5 ? (claro() ? '#e8692a' : '#ff9a62') : cor[Math.min(2, G[i + 8] * 3 | 0)]; q.beginPath(); q.arc(700 + G[i] * 608, 700 - G[i + 1] * 608, G[i + 2] * 1.5, 0, 7); q.fill(); } desenhar(); };
+  montar(); aoTrocar.push(montar); addEventListener('resize', montar); addEventListener('scroll', desenhar, { passive: true }); return;
 }
 const compilar = (t, s) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); return h; };
 const pr = gl.createProgram();
-gl.attachShader(pr, compilar(gl.VERTEX_SHADER, `attribute vec4 a;attribute vec2 b;attribute vec3 r;uniform vec2 u,c,m;uniform float e,f,t,d,al,pu,ro;varying vec4 v;
+gl.attachShader(pr, compilar(gl.VERTEX_SHADER, `attribute vec4 a;attribute vec2 b;attribute vec3 r;uniform vec2 u,c,m;uniform float e,f,t,d,al,pu,ro,cl;varying vec4 v;
 void main(){float k=clamp(f*1.6-r.x*.42-abs(b.x)*.16,0.,1.);k=1.-pow(1.-k,3.);float w=1.-k;
  vec2 q=a.xy;q+=.0035*vec2(sin(t*.8+r.x*40.),cos(t*.7+r.y*50.));float an=w*(1.2+r.z*1.6);q=mat2(cos(an),sin(an),-sin(an),cos(an))*q;
  vec2 casa=c+q*e*(1.+w*.8),solto=vec2((r.x*2.-1.)*u.x*.56,(fract(r.y+ro*(.12+r.z*.3)+t*.0035*(r.z+.3))*2.-1.)*u.y*.56);
  vec2 p=mix(solto,casa,k);vec2 g=p-m;float l=length(g);p+=g/max(l,1.)*34.*exp(-l*l/9000.)*k;
  float luz=b.x<-1.?0.:exp(-pow((b.x-pu)*17.,2.))*k;
- float br=a.w*mix(.34,1.,k)*(1.+1.5*luz);vec3 cor=r.z<.34?vec3(.95,.95,.97):r.z<.7?vec3(.79,.81,.97):vec3(.56,.62,1.);if(b.y>1.5)cor=vec3(1.,.62,.4);
- cor=mix(cor,vec3(1.,.58,.32),min(1.,luz*1.15));v=vec4(cor,min(1.,br)*al);
+ float br=a.w*mix(.34,1.,k)*(1.+1.5*luz);vec3 cor=r.z<.34?vec3(.95,.95,.97):r.z<.7?vec3(.79,.81,.97):vec3(.56,.62,1.);if(b.y>1.5)cor=vec3(1.,.62,.4);if(cl>.5){cor=r.z<.7?vec3(.106,.114,.2):vec3(.357,.42,.84);if(b.y>1.5)cor=vec3(.91,.41,.165);br*=1.3;}
+ cor=mix(cor,cl>.5?vec3(.91,.38,.12):vec3(1.,.58,.32),min(1.,luz*1.15));v=vec4(cor,min(1.,br)*al);
  gl_PointSize=(a.z*mix(1.,1.18,k)+luz*(b.y==1.?7.:1.2))*2.*d;gl_Position=vec4(p/(u*.5),0.,1.);}`));
 gl.attachShader(pr, compilar(gl.FRAGMENT_SHADER, 'precision mediump float;varying vec4 v;void main(){float l=length(gl_PointCoord-.5)*2.;float s=(1.-smoothstep(.55,1.,l))*v.a;gl_FragColor=vec4(v.rgb*s,s);}'));
 gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; gl.useProgram(pr);
 gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(G), gl.STATIC_DRAW);
 [['a', 4, 0], ['b', 2, 16], ['r', 3, 24]].forEach(([n, q, o]) => { const l = gl.getAttribLocation(pr, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, q, gl.FLOAT, false, 36, o); });
 gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-const U = {}; ['u', 'c', 'm', 'e', 'f', 't', 'd', 'al', 'pu', 'ro'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
+const U = {}; ['u', 'c', 'm', 'e', 'f', 't', 'd', 'al', 'pu', 'ro', 'cl'].forEach((n) => { U[n] = gl.getUniformLocation(pr, n); });
 let W = 0, H = 0, dpr = 1, mx = 1e5, my = 1e5, vx = 1e5, vy = 1e5, forma = quieto ? 1 : 0, antes = 0;
 const medir = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = tela.clientWidth; H = tela.clientHeight; tela.width = W * dpr; tela.height = H * dpr; gl.viewport(0, 0, tela.width, tela.height); };
 addEventListener('resize', medir); medir();
@@ -86,6 +105,7 @@ function pintar(agora) {
   const livre = Math.max(200, Math.min(base, H * .8) - 78), esc = Math.min(livre / 2 * .97, W * .44);
   vx += (mx - vx) * .14; vy += (my - vy) * .14;
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  const c = claro(); gl.blendFunc(gl.ONE, c ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE); gl.uniform1f(U.cl, c ? 1 : 0);
   gl.uniform2f(U.u, W, H); gl.uniform2f(U.c, 0, H / 2 - 62 - livre / 2 + (noFim > noComeco ? -ft : y * .92)); gl.uniform2f(U.m, vx, vy);
   gl.uniform1f(U.e, esc); gl.uniform1f(U.f, forma); gl.uniform1f(U.t, quieto ? 0 : t); gl.uniform1f(U.d, dpr); gl.uniform1f(U.al, .3 + .7 * forma); gl.uniform1f(U.ro, quieto ? 0 : y / H);
   gl.uniform1f(U.pu, quieto || t < 2.6 ? -3 : ((t - 2.6) / 5.2 % 1) * 1.35 - .12);
