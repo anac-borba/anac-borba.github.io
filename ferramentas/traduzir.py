@@ -10,8 +10,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 TEXTOS = {
     'Ana Clara Alcântara · Portfólio': 'Ana Clara Alcântara · Portfolio',
-    'Estudante de Engenharia de Computação em busca de estágio em desenvolvimento, IA ou TI. Projetos: Cora, Vellum, Render farm, Monitor de erros e Analisador de fotografia.':
-        'Computer Engineering student looking for an internship in software development, AI or IT. Projects: Cora, Vellum, Render farm, Error monitor and Photography analyzer.',
+    'Estudante de Engenharia de Computação em busca de estágio em desenvolvimento, IA ou TI. Projetos: Cora, Corpora, Render farm, Monitor de erros e Analisador de fotografia.':
+        'Computer Engineering student looking for an internship in software development, AI or IT. Projects: Cora, Corpora, Render farm, Error monitor and Photography analyzer.',
     'Engenharia de Computação. Projetos de finanças, IA, sistemas distribuídos e observabilidade, todos com testes e documentação.':
         'Computer Engineering. Projects in finance, AI, distributed systems and observability, all with tests and documentation.',
     '<span class="o">Engenharia de</span> <span class="f">Computação</span>': '<span class="o">Computer</span> <span class="f">Engineering</span>',
@@ -70,7 +70,7 @@ TEXTOS = {
         'Knowledge base with an artificial intelligence assistant, inspired by the routine of a technical support team. It brings together guides, hybrid search that explains its results, reply drafts and search quality metrics. The public version uses fictional data only.',
     '>Busca híbrida<': '>Hybrid search<',
     '>Acessibilidade WCAG AA<': '>WCAG AA accessibility<',
-    'Tela inicial do Vellum com perguntas de exemplo e busca': 'Vellum home screen with sample questions and search',
+    'Tela inicial do Corpora com perguntas de exemplo e busca': 'Corpora home screen with sample questions and search',
     '>Contato<': '>Contact<',
     'Busco oportunidades de estágio em desenvolvimento, inteligência artificial ou tecnologia da informação.': 'I am looking for internship opportunities in software development, artificial intelligence or information technology.',
     '>Currículo<': '>Résumé (PT)<',
