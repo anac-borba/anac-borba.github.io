@@ -36,7 +36,7 @@
 <h1>The Lumière project</h1>
 <p class="lead" style="--i:1">Four tools that follow the image of a film in the order it is made: from pre-production to the final grade. All of them run in the browser without uploading any file to a server, and they share the same color science underneath.</p>
 </div>
-<nav class="indice" aria-label="On this page"><a href="#previs">3D Previs</a><a href="#continuidade">Continuity checker</a><a href="#analisador">Cinematography analyzer</a><a href="#lut">LUT Generator</a><a href="#projeto">The project travels with you</a><a href="#caderno">Cinema notebook</a><a href="#cor-cinema">cor-cinema</a></nav>
+<nav class="indice" aria-label="On this page"><a href="#previs">3D Previs</a><a href="#continuidade">Continuity checker</a><a href="#analisador">Cinematography analyzer</a><a href="#lut">LUT Generator</a><a href="#projeto">The project travels with you</a><a href="#caderno">Cinema notebook</a><a href="#padroes">Studio tools</a><a href="#cor-cinema">cor-cinema</a></nav>
 <article class="artigo">
 <figure class="s"><nav class="dia" aria-label="The four tools"><div class="fichas"><a class="p" style="--i:0" href="#previs"><small>Pre-production</small>3D Previs</a><a class="p" style="--i:1" href="#continuidade"><small>On set</small>Continuity checker</a><a class="p" style="--i:2" href="#analisador"><small>Study</small>Cinematography analyzer</a><a class="p" style="--i:3" href="#lut"><small>Post-production</small>LUT Generator</a></div></nav></figure>
 
@@ -78,6 +78,10 @@
 <p class="s">I study cinema on my own, so I needed a place to gather what I learn from each film. The notebook collects, for each film, the frames, palettes, rhythm, silences and shot sizes I saved in the tools, together with my notes. The example it comes with is Wild Strawberries, by Bergman, my favourite film.</p>
 <p class="s">Films can also be compared by cinematographer, country or decade. That puts side by side the contrast and rhythm of 1950s Swedish cinema and 1970s German cinema, or the palettes of Gunnar Fischer and Sven Nykvist. To get started, the notebook suggests films from Japan, Germany, Brazil, Ireland, Sweden, France and Italy, from 1927 to 2022.</p>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/caderno.html">Open the notebook</a></p>
+
+<h2 class="s" id="padroes">Speaking to studio tools</h2>
+<p class="s">The tools now read and write the formats the industry uses. The Analyzer's cuts and the Previs shot list export as an <b>OpenTimelineIO</b> timeline and as an EDL, which open in editing software such as DaVinci Resolve. The LUT Generator opens an <b>OpenColorIO</b> config and uses its color spaces, opens <b>OpenEXR</b> images and also saves the CDL as .ccc.</p>
+<p class="s">Each format is checked against the official library in the automated tests. OpenTimelineIO reads the generated timeline and EDL, the OpenEXR library writes the files the reader must open identically, and OpenColorIO applies the CDLs and every conversion in the ACES studio config. cor-cinema covers 82% of those conversions with a maximum difference of 0.16%; what it does not implement, such as the ACES output transforms, shows a warning instead of a wrong result.</p>
 
 <h2 class="s" id="cor-cinema">cor-cinema</h2>
 <p class="s">The color science behind all four became its own library: camera log curves, ACES, .cube and .3dl LUTs, ASC CDL, ΔE2000, shot detection, palettes, rhythm, silence, black and white, film emulation, false color, tracking and green screen, validated against OpenColorIO and typed for TypeScript.</p>

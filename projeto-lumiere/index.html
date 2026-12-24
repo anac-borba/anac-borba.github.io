@@ -36,7 +36,7 @@
 <h1>O projeto Lumière</h1>
 <p class="lead" style="--i:1">Quatro ferramentas que acompanham a imagem de um filme, na ordem em que ele é feito: da pré-produção à cor final. Todas rodam no navegador, sem enviar nenhum arquivo para um servidor, e dividem a mesma ciência de cor por baixo.</p>
 </div>
-<nav class="indice" aria-label="Nesta página"><a href="#previs">Previs 3D</a><a href="#continuidade">Comparador de continuidade</a><a href="#analisador">Analisador de fotografia</a><a href="#lut">Gerador de LUT</a><a href="#projeto">O projeto viaja junto</a><a href="#caderno">Caderno de cinema</a><a href="#cor-cinema">cor-cinema</a></nav>
+<nav class="indice" aria-label="Nesta página"><a href="#previs">Previs 3D</a><a href="#continuidade">Comparador de continuidade</a><a href="#analisador">Analisador de fotografia</a><a href="#lut">Gerador de LUT</a><a href="#projeto">O projeto viaja junto</a><a href="#caderno">Caderno de cinema</a><a href="#padroes">Ferramentas de estúdio</a><a href="#cor-cinema">cor-cinema</a></nav>
 <article class="artigo">
 <figure class="s"><nav class="dia" aria-label="As quatro ferramentas"><div class="fichas"><a class="p" style="--i:0" href="#previs"><small>Pré-produção</small>Previs 3D</a><a class="p" style="--i:1" href="#continuidade"><small>Set de filmagem</small>Comparador de continuidade</a><a class="p" style="--i:2" href="#analisador"><small>Estudo</small>Analisador de fotografia</a><a class="p" style="--i:3" href="#lut"><small>Pós-produção</small>Gerador de LUT</a></div></nav></figure>
 
@@ -78,6 +78,10 @@
 <p class="s">Estudo cinema por conta própria, então precisava de um lugar para juntar o que aprendo com cada filme. O caderno reúne, por filme, os quadros, as paletas, o ritmo, os silêncios e as escalas que salvei nas ferramentas, junto com as minhas anotações. O exemplo que vem nele é Morangos Silvestres, do Bergman, o meu filme favorito.</p>
 <p class="s">Os filmes também podem ser comparados por direção de fotografia, país ou década. Assim dá para colocar lado a lado o contraste e o ritmo do cinema sueco dos anos 1950 e do alemão dos anos 1970, ou as paletas de Gunnar Fischer e de Sven Nykvist. Para começar, o caderno sugere filmes do Japão, da Alemanha, do Brasil, da Irlanda, da Suécia, da França e da Itália, de 1927 a 2022.</p>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/caderno.html">Abrir o caderno</a></p>
+
+<h2 class="s" id="padroes">Conversa com as ferramentas de estúdio</h2>
+<p class="s">As ferramentas agora leem e escrevem os formatos que a indústria usa. Os cortes do Analisador e a lista de planos da Previs saem como linha do tempo do <b>OpenTimelineIO</b> e como EDL, que abrem em programas de edição como o DaVinci Resolve. O Gerador de LUT abre uma configuração do <b>OpenColorIO</b> e usa os espaços de cor dela, abre imagens <b>OpenEXR</b> e salva o CDL também como .ccc.</p>
+<p class="s">Cada formato é conferido com a biblioteca oficial nos testes automáticos. O OpenTimelineIO lê a linha do tempo e a EDL geradas, a biblioteca OpenEXR gera os arquivos que o leitor precisa abrir igual, e o OpenColorIO aplica os CDLs e todas as conversões da configuração de estúdio do ACES. A cor-cinema cobre 82% dessas conversões com diferença máxima de 0,16%; o que ela não implementa, como as transformações de saída do ACES, aparece com um aviso em vez de um resultado errado.</p>
 
 <h2 class="s" id="cor-cinema">cor-cinema</h2>
 <p class="s">A ciência de cor das quatro virou uma biblioteca própria: curvas log de câmera, ACES, LUTs .cube e .3dl, ASC CDL, ΔE2000, cortes, paletas, ritmo, silêncio, preto e branco, película, falsa cor, rastreamento e fundo verde, validada contra o OpenColorIO e com tipos para TypeScript.</p>
