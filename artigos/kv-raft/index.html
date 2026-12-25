@@ -45,7 +45,7 @@
 <p class="s">Quando um banco de dados roda em uma máquina só, qualquer queda deixa tudo fora do ar. A saída é copiar os dados para várias máquinas, mas isso traz outro problema: se duas delas aceitarem valores diferentes para a mesma chave, o banco fica inconsistente. Elas precisam concordar sobre a ordem de todas as operações, mesmo quando alguma cai ou a rede se divide. Esse acordo se chama consenso.</p>
 <p class="s">Escolhi o Raft porque ele foi pensado para ser fácil de entender. O artigo de Diego Ongaro e John Ousterhout separa o problema em partes menores (eleição do líder, replicação do log e segurança), e segui essa mesma divisão para escrever o código.</p>
 
-<figure class="s larga"><video src="demo.mp4" poster="demo-capa.jpg" data-modos width="1280" height="720" autoplay muted loop playsinline aria-label="Demonstração: cinco nós, o líder cai, outro é eleito e os logs continuam iguais"></video><figcaption>Na demonstração, o código Go roda no navegador. Dá para derrubar o líder e ver a eleição.</figcaption></figure>
+<figure class="s larga"><video src="demo.mp4" poster="demo-capa.jpg" data-modos width="1280" height="720" autoplay muted loop playsinline aria-label="Demonstração: cinco nós, o líder cai, outro é eleito e os logs continuam iguais"></video><figcaption>Na demonstração, o código Go roda no navegador. É possível derrubar o líder e acompanhar a eleição.</figcaption></figure>
 
 <h2 class="s" id="eleger-um-lider">Eleger um líder</h2>
 <p class="s">Cada nó pode estar em um de três estados: seguidor, candidato ou líder. O líder envia um batimento a cada 50 ms. Se um seguidor fica sem notícias do líder por um tempo sorteado entre 150 e 300 ms, ele se candidata: aumenta o <em>termo</em>, um contador que funciona como relógio lógico, e pede votos aos outros. Quem consegue a maioria passa a ser o líder.</p>
@@ -79,7 +79,7 @@
 <h2 class="s" id="trocar-os-nos-com-o-cluster-rodando">Trocar nós com o cluster funcionando</h2>
 <p class="s">Em produção, máquinas são trocadas com frequência, e parar o banco para isso não é aceitável. Implementei a mudança de membros de um nó por vez, descrita na tese do Raft. A configuração do cluster é uma entrada do log e passa a valer assim que chega ao log de cada nó. Um nó novo começa vazio, recebe tudo do líder e só passa a votar depois de entrar na configuração. Se o líder for removido, ele continua no cargo até confirmar a própria saída e então se afasta.</p>
 <p class="s">O teste troca o cluster inteiro, dos nós 1, 2 e 3 para os nós 3, 4 e 5, sem interromper as escritas, e em algumas execuções o nó removido é justamente o líder. O verificador confere as cerca de 900 operações feitas durante as trocas.</p>
-<p class="s">Faltava levar isso para o servidor de verdade, em que cada nó é um processo com o próprio endereço. A primeira ideia foi guardar os endereços como dados comuns do banco, mas ela trava: num cluster que passou de um para dois nós, quem reinicia precisa do voto do outro para confirmar qualquer coisa, e ainda não sabe onde ele está. A solução foi colocar os endereços na própria entrada do log que muda a configuração. No teste, um nó novo entra sem lista nenhuma, o líder sai, dois nós reiniciam e nada se perde.</p>
+<p class="s">Faltava levar isso para o servidor de verdade, em que cada nó é um processo com o próprio endereço. A primeira ideia foi guardar os endereços como dados comuns do banco, mas ela trava: em um cluster que passou de um para dois nós, quem reinicia precisa do voto do outro para confirmar qualquer coisa, e ainda não sabe onde ele está. A solução foi colocar os endereços na própria entrada do log que muda a configuração. No teste, um nó novo entra sem lista nenhuma, o líder sai, dois nós reiniciam e nada se perde.</p>
 
 <h2 class="s" id="o-codigo-de-verdade-no-navegador">O mesmo código no navegador</h2>
 <p class="s">Para a demonstração, compilei o mesmo código em Go para WebAssembly e coloquei o cluster de cinco nós para rodar na página, com a rede simulada. A interface apenas desenha o estado de cada nó, então o que aparece na tela é o mesmo código que os testes verificam.</p>
@@ -87,13 +87,13 @@
 <h2 class="s" id="o-que-aprendi">O que aprendi</h2>
 <ul>
 <li class="s">Detalhes que parecem pequenos fazem parte do algoritmo. A regra de confirmar apenas entradas do termo atual parece uma observação de rodapé, mas sem ela o banco perde dados.</li>
-<li class="s">Conseguir reproduzir uma falha faz toda a diferença. Com a rede simulada, situações raras viraram testes que rodam em poucos segundos.</li>
+<li class="s">Só é possível corrigir uma falha que se consegue reproduzir. Com a rede simulada, situações raras viraram testes que rodam em poucos segundos.</li>
 <li class="s">Um teste só tem valor se ele encontra o erro. Foi quebrando o código de propósito que descobri que a primeira versão do teste de consistência não pegava o que deveria.</li>
-<li class="s">Primeiro deixei o código correto e só depois mais rápido. As leituras pelo log vieram antes do ReadIndex, e os testes que eu já tinha garantiram que a otimização não quebrou nada.</li>
+<li class="s">Primeiro busquei a correção, depois o desempenho. As leituras pelo log vieram antes do ReadIndex, e os testes que eu já tinha garantiram que a otimização não quebrou nada.</li>
 </ul>
 </article>
 </main>
-<footer class="fecho"><p class="s">O código está no <a href="https://github.com/anac-borba/kv-raft">GitHub</a>, com as <a href="https://github.com/anac-borba/kv-raft/tree/main/docs/decisoes">decisões técnicas</a> registradas. Dá para derrubar nós na <a href="https://anac-borba.github.io/kv-raft/">demonstração</a>.</p><a class="voltar s" style="--i:1" href="/">Voltar ao portfólio</a></footer>
+<footer class="fecho"><p class="s">O código está no <a href="https://github.com/anac-borba/kv-raft">GitHub</a>, com as <a href="https://github.com/anac-borba/kv-raft/tree/main/docs/decisoes">decisões técnicas</a> registradas. Você pode derrubar nós na <a href="https://anac-borba.github.io/kv-raft/">demonstração</a>.</p><a class="voltar s" style="--i:1" href="/">Voltar ao portfólio</a></footer>
 <script src="/css/artigo.js?v=4"></script>
 </body>
 </html>

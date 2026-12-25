@@ -87,9 +87,9 @@
 <h2 class="s" id="what-i-learned">What I learned</h2>
 <ul>
 <li class="s">Details that look small are part of the algorithm. The rule of only committing entries from the current term reads like a footnote, but without it the database loses data.</li>
-<li class="s">Being able to reproduce a failure makes all the difference. With the simulated network, rare situations became tests that run in a few seconds.</li>
+<li class="s">You can only fix a failure you can reproduce. With the simulated network, rare situations became tests that run in a few seconds.</li>
 <li class="s">A test is only worth something if it catches the bug. Breaking the code on purpose is how I found out the first version of the consistency test did not catch what it should.</li>
-<li class="s">I made the code correct first and faster later. Reads through the log came before ReadIndex, and the tests I already had made sure the optimization did not break anything.</li>
+<li class="s">I aimed for correctness first and performance later. Reads through the log came before ReadIndex, and the tests I already had made sure the optimization did not break anything.</li>
 </ul>
 </article>
 </main>
