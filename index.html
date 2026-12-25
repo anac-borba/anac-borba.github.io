@@ -38,8 +38,8 @@ img{max-width:100%;height:auto;display:block}
 </style>
 <script>(function () {
   var s = document.createElement('script');
-  s.src = 'https://monitor-de-erros.onrender.com/sdk.js'; s.async = true;
-  s.onload = function () { window.Monitor && Monitor.init({ endpoint: 'https://monitor-de-erros.onrender.com/api/portfolio-anac-borba/events', release: 'portfolio' }); };
+  s.src = '/js/monitor.js'; s.async = true;
+  s.onload = function () { window.Monitor && Monitor.init({ endpoint: 'https://81a0hhino9.execute-api.us-east-2.amazonaws.com/api/portfolio-anac-borba/events', release: 'portfolio' }); };
   document.head.appendChild(s);
 })();
 </script>
