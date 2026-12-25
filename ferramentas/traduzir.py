@@ -62,7 +62,7 @@ TEXTOS = {
     '>Abrir o playground': '>Open the playground',
     '>Ler o artigo': '>Read the article',
     '>Extensão para VS Code': '>VS Code extension',
-    'Vídeo de apresentação da Espiral: o código gravado em uma espiral de metal, os seis planetas do programa de exemplo e o playground': 'Espiral presentation video: the code engraved on a metal spiral, the six planets of the example program and the playground',
+    'Vídeo de apresentação da Espiral: uma espiral de linhas finas se escreve sozinha, os seis planetas do programa de exemplo e o playground': 'Espiral presentation video: a spiral of thin lines writes itself, the six planets of the example program and the playground',
     '06 · Observabilidade': '06 · Observability',
     '<h2>Monitor <span>de erros</span>': '<h2>Error <span>monitor</span>',
     'Plataforma que captura os erros ocorridos no navegador dos usuários, agrupa os que têm a mesma causa e envia um alerta quando surge uma falha nova ou quando uma antiga volta. Dados pessoais, como e-mail e CPF, são removidos antes do armazenamento. Este portfólio usa a versão sem servidor, publicada na AWS.':
