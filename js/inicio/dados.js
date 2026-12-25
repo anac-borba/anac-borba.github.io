@@ -1,0 +1,6 @@
+import { PROJETOS as CORES } from './formas.js'
+
+export const PROJETOS = CORES.map(p => {
+  const s = document.querySelector(`.cena[data-id="${p.id}"]`), t = c => s.querySelector(c).textContent
+  return { ...p, nome: t('h2'), area: t('.area'), texto: t('.frase'), feito: t('.feito'), links: [...s.querySelectorAll('.links a')] }
+})

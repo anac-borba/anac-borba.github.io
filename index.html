@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ana Clara Alcântara · Portfólio</title>
 <meta name="description" content="Projetos de Ana Clara Alcântara em cinema, sistemas distribuídos, linguagens de programação e inteligência artificial: Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.">
-<meta name="theme-color" content="#2B2D36">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="canonical" href="https://anac-borba.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://anac-borba.github.io/">
 <link rel="alternate" hreflang="en" href="https://anac-borba.github.io/en/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B2D36'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9BEE8'%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='sans-serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23ffb21f'%3EAC%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ana Clara Alcântara · Portfólio">
 <meta property="og:description" content="Engenharia de Computação. Projetos de finanças, cinema, sistemas distribuídos, linguagens de programação e IA, todos com testes e documentação.">
@@ -21,21 +21,10 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ana Clara Alcântara", "url": "https://anac-borba.github.io/", "jobTitle": "Estudante de Engenharia de Computação", "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidade Federal de Goiás"}, "sameAs": ["https://github.com/anac-borba", "https://www.linkedin.com/in/anaalcantara03/"]}</script>
-<meta name="claude:search" content="Portfólio de uma estudante de Engenharia de Computação, com formas 3D brilhantes flutuando sobre cinza azulado e tipografia larga vazada. No topo, prints de três projetos em leque 3D; os prints entram inclinados e se endireitam conforme a página desce. Parecido com portfólios de designers e desenvolvedores front-end.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-<style>
-:root{color-scheme:dark;--bg:#2B2D36;--ink:#ECEDF3;--muted:#A6A9BB;--acc:#B9BEE8;--line:rgba(255,255,255,.1)}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;transition:background .5s}
-img{max-width:100%;height:auto;display:block}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.idioma{position:fixed;top:20px;right:22px;z-index:50;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;color:#e9e6f5;text-decoration:none;padding:9px 13px;border:1px solid rgba(233,230,245,.28);border-radius:999px;background:rgba(43,45,54,.55);backdrop-filter:blur(8px);transition:border-color .2s}
-.idioma:hover{border-color:rgba(233,230,245,.7)}
-</style>
+<link rel="preload" href="/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/inicio.css?v=1">
+<script type="importmap">{"imports":{"three":"/js/vendor/three.module.js","three/addons/environments/RoomEnvironment.js":"/js/vendor/RoomEnvironment.js","three/addons/geometries/RoundedBoxGeometry.js":"/js/vendor/RoundedBoxGeometry.js"}}</script>
+<script>document.documentElement.classList.add('carrega');setTimeout(function () { if (!window.inicioPronto) document.documentElement.classList.remove('carrega') }, 9000)</script>
 <script>(function () {
   var s = document.createElement('script');
   s.src = '/js/monitor.js'; s.async = true;
@@ -45,174 +34,46 @@ img{max-width:100%;height:auto;display:block}
 </script>
 </head>
 <body>
-<nav aria-label="Idioma"><a class="idioma" href="en/" hreflang="en" lang="en">EN</a></nav>
-<canvas id="gl" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0"></canvas>
-<div id="grain" aria-hidden="true"></div>
+<header class="topo">
+  <a class="onda" data-onda href="./">Ana Clara Alcântara</a>
+  <div class="troca" role="group" aria-label="Forma de ver os projetos"><button type="button" id="b-faixa">Faixa</button><button type="button" id="b-formas">Formas</button></div>
+  <nav aria-label="Contato"><a class="onda" data-onda href="mailto:anaclaraborbaa@gmail.com">E-mail</a><a class="onda" data-onda href="https://github.com/anac-borba">GitHub</a><a class="onda" data-onda href="https://www.linkedin.com/in/anaalcantara03/">LinkedIn</a><a class="onda" data-onda href="curriculo-ana-clara-alcantara.pdf">Currículo</a><a class="onda" href="en/" hreflang="en" lang="en">EN</a></nav>
+</header>
 
-
-<style>
-#grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#gl{transition:opacity .6s}
-</style>
-
-
-<style>
-main{position:relative;z-index:2}
-.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center;padding:110px 6vw 60px;max-width:1360px;margin:0 auto}
-.hero h1 span{white-space:nowrap}
-@font-face{font-family:'Unbounded Contorno';font-weight:700;font-display:swap;src:url(fonts/unbounded-700-contorno.woff2) format('woff2')}
-.hero h1{margin:0;font:700 clamp(26px,3.6vw,54px)/1.12 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
-.hero h1 .o{color:transparent;-webkit-text-stroke:1.5px var(--acc)}
-.hero h1 .f{color:var(--acc)}
-.squig{display:block;width:min(420px,80%);height:16px;margin:6px 0 0;color:var(--acc);opacity:.7}
-.hero p{max-width:500px;margin:22px 0 0;font-size:18px;color:var(--ink)}
-.cta{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
-.cta a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;font-weight:500;font-size:17px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
-.cta a:hover{color:var(--acc)}
-.cta a:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
-.stack{position:relative;height:460px;perspective:1400px;width:100%}
-.stack img{position:absolute;width:76%;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
-.stack img:nth-child(1){left:0;top:30px;transform:rotateY(18deg) rotateX(6deg) translateZ(-80px)}
-.stack img:nth-child(2){right:0;top:110px;transform:rotateY(-14deg) rotateX(4deg)}
-.stack img:nth-child(3){left:14%;top:230px;width:58%;transform:rotateY(10deg) translateZ(60px)}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.stack{height:300px}}
-</style>
-<main>
-  <section class="hero" id="top">
-    <div>
-      <h1><span class="o">Ana Clara</span> <span class="f">Alcântara</span></h1>
-      <svg class="squig" viewBox="0 0 420 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 17.5 0 35 8 T 70 8 T 105 8 T 140 8 T 175 8 T 210 8 T 245 8 T 280 8 T 315 8 T 350 8 T 385 8 T 420 8" fill="none" stroke="currentColor" stroke-width="3"/></svg>
-      <p>Desenvolvo ferramentas para cinema, sistemas que continuam funcionando quando uma máquina falha e uma linguagem de programação que roda em um loop temporal.</p>
-      <div class="cta"><a href="#projetos">Conhecer os projetos</a><a href="#contato">Entrar em contato</a></div>
-    </div>
-    <div class="stack" aria-hidden="true"><img fetchpriority="high" srcset="img/renderfarm-800.webp 800w, img/renderfarm.webp 1200w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="882" src="img/renderfarm.jpg" alt=""><img srcset="img/analisador-800.webp 800w, img/analisador.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="874" src="img/analisador.jpg" alt=""><img srcset="img/cora-inicio-800.webp 800w, img/cora-inicio.webp 1200w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="750" src="img/cora-inicio.jpg?v=2" alt=""></div>
-  </section>
-
-  <style>
-  .proj{min-height:100vh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5vw;align-items:center;padding:80px 6vw;max-width:1320px;margin:0 auto}
-  .proj:nth-of-type(odd){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
-  .proj:nth-of-type(odd) .txt{order:2}
-  @media(max-width:860px){.proj,.proj:nth-of-type(odd){grid-template-columns:minmax(0,1fr)}.proj:nth-of-type(odd) .txt{order:0}}
-  .num{font:700 15px Unbounded,sans-serif;color:var(--acc);letter-spacing:.04em}
-  .proj h2{margin:18px 0 14px;font:700 clamp(32px,4.2vw,56px)/1.05 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase}
-  .proj h2 span{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
-  .proj p{color:var(--muted);margin:0 0 16px;font-size:17px;max-width:46ch}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-  .tags span{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
-  .proj .link{margin-right:18px;color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;font-weight:500}
-  .shot{perspective:1600px}
-  .frame video{display:block;width:100%;height:auto;background:#000}
-  .frame{border-radius:14px;overflow:hidden;transform-origin:50% 100%;will-change:transform;background:#1c1d24;border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.45)}
-  
-  .txt{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
-  .txt.in{opacity:1;transform:none}
-  .lumon{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:32px;background:linear-gradient(160deg,#343744,#23252e)}
-  .lumon b{font:400 64px 'Instrument Serif',serif;color:var(--acc);display:block}
-  .lumon small{color:var(--muted)}
-  </style>
-  <div id="projetos">
-    <section class="proj"><div class="txt"><div class="num">01 · Finanças pessoais</div><h2>Co<span>ra</span></h2><p>Aplicação que reúne as transações bancárias por meio do Open Finance e as classifica automaticamente por categoria. O acesso às contas é somente de leitura, e a autenticação biométrica (WebAuthn) foi implementada do zero.</p><div class="tags"><span>TypeScript</span><span>WebAuthn</span><span>118 testes, ponta a ponta e acessibilidade</span></div><a class="link" href="https://anac-borba.github.io/Cora/">Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/Cora">Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img srcset="img/cora-inicio-800.webp 800w, img/cora-inicio.webp 1200w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="750" src="img/cora-inicio.jpg?v=2" alt="Tela inicial do Cora no computador, com o quanto ainda dá para gastar no mês" loading="lazy"></div></div></section>
-<style>
-  .cine{max-width:1320px;margin:0 auto;padding:100px 6vw}
-  .cine h2{margin:8px 0 14px;font:700 clamp(28px,4.2vw,56px)/1.05 'Unbounded Contorno',Unbounded,sans-serif;text-transform:uppercase}
-  .cine h2 span{color:transparent;-webkit-text-stroke:1.2px var(--ink)}
-  .cine p{color:var(--muted);margin:0 0 16px;font-size:17px;max-width:56ch}
-  .cine .link{margin-right:18px;color:var(--acc);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;font-weight:500}
-  .cine h3{margin:0 0 6px;font:700 19px/1.3 Unbounded,sans-serif}
-  .cine img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.4)}
-  .cine .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 4vw;margin-top:44px}
-  .cine .grade img{aspect-ratio:16/10;object-fit:cover;object-position:top;margin-bottom:20px;transition:transform .4s ease}
-  .cine article:hover img{transform:translateY(-6px)}
-  @media(max-width:860px){.cine .grade{grid-template-columns:minmax(0,1fr)}}
-  </style>
-    <section class="cine"><div class="txt"><div class="num">02 · Cinema</div><h2>O projeto <span>Lumière</span></h2><p>Quatro ferramentas que acompanham a imagem de um filme, da pré-produção à correção de cor. Elas compartilham o mesmo arquivo de projeto e uma biblioteca de cor validada com o OpenColorIO. Todo o processamento ocorre no navegador, sem envio de arquivos a um servidor.</p><a class="link" href="/projeto-lumiere/">Ver o projeto completo</a></div><div class="grade">
-      <article><img srcset="img/analisador-800.webp 800w, img/analisador.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="874" src="img/analisador.jpg" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"><h3>Analisador de Fotografia</h3><p>Mede proporção de tela, composição, paleta e luz de um quadro ou trecho, identifica os cortes e monta o color script do filme.</p><a class="link" href="https://anac-borba.github.io/Analisador-de-Fotografia/">Abrir</a> <a class="link" href="https://github.com/anac-borba/Analisador-de-Fotografia">Ver no GitHub</a></article>
-      <article><img srcset="img/previs-800.webp 800w, img/previs.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="1440" height="900" src="img/previs.jpg" alt="Previs com a vista do set, a pirâmide de visão da câmera e o enquadramento em 2,39:1" loading="lazy"><h3>Previs 3D</h3><p>Monta a cena em 3D com câmeras e lentes reais, calcula a luz do sol por data, hora e lugar e exporta o storyboard em PDF.</p><a class="link" href="https://anac-borba.github.io/Previs-3D/">Abrir</a> <a class="link" href="https://github.com/anac-borba/Previs-3D">Ver no GitHub</a></article>
-      <article><img srcset="img/continuidade-800.webp 800w, img/continuidade.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="1440" height="900" src="img/continuidade.jpg" alt="Comparador com dois takes sobrepostos por cortina e três diferenças numeradas" loading="lazy"><h3>Continuidade</h3><p>Compara dois takes, em imagem ou vídeo, e aponta o que mudou. Em um teste com 300 pares, encontrou 94% das mudanças.</p><a class="link" href="https://anac-borba.github.io/Comparador-de-Continuidade/">Abrir</a> <a class="link" href="https://github.com/anac-borba/Comparador-de-Continuidade">Ver no GitHub</a></article>
-      <article><img srcset="img/lut-800.webp 800w, img/lut.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="1440" height="900" src="img/lut.jpg" alt="Gerador de LUT comparando antes e depois de um visual teal and orange" loading="lazy"><h3>Gerador de LUT</h3><p>Converte imagens em log (ARRI, Sony, RED) e ACES, reproduz as cores de uma referência e exporta .cube, .3dl e CDL.</p><a class="link" href="https://anac-borba.github.io/Gerador-de-LUT/">Abrir</a> <a class="link" href="https://github.com/anac-borba/Gerador-de-LUT">Ver no GitHub</a></article>
-    </div></section>
-    <section class="proj"><div class="txt"><div class="num">03 · Sistemas distribuídos</div><h2>Render <span>farm</span></h2><p>Sistema que divide a renderização de animações do Blender entre vários computadores. Se uma máquina falha, as demais assumem as tarefas pendentes, sem perder nem duplicar quadros.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>SQLite</span></div><a class="link" href="https://anac-borba.github.io/render-farm/">Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/render-farm">Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img srcset="img/renderfarm-800.webp 800w, img/renderfarm.webp 1200w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="882" src="img/renderfarm.jpg" alt="Painel da render farm com três máquinas e a grade de quadros" loading="lazy"></div></div></section>
-    <section class="proj"><div class="txt"><div class="num">04 · Bancos de dados</div><h2>KV <span>Raft</span></h2><p>Banco de dados chave-valor replicado em várias máquinas, com o algoritmo de consenso Raft escrito em Go, sem bibliotecas prontas. Se a minoria delas cai, as restantes elegem um novo líder e nenhuma escrita confirmada se perde. A demonstração executa o cluster inteiro no navegador.</p><div class="tags"><span>Go</span><span>Raft</span><span>WebAssembly</span></div><a class="link" href="https://anac-borba.github.io/kv-raft/">Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/kv-raft">Ver no GitHub</a> <a class="link" href="artigos/kv-raft/">Ler o artigo</a></div>
-      <div class="shot"><div class="frame"><img srcset="img/kvraft-800.webp 800w, img/kvraft.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="1440" height="940" src="img/kvraft.jpg" alt="Demonstração do KV Raft com cinco nós, um fora do ar, o novo líder e os logs de cada nó" loading="lazy"></div></div></section>
-    <section class="proj"><div class="txt"><div class="num">05 · Linguagens de programação</div><h2>Espi<span>ral</span></h2><p>Linguagem em português, inspirada no jogo Outer Wilds, com compilador e máquina virtual próprios. Os programas podem rodar em um loop temporal, em que só permanece o que foi guardado com o comando lembrar. O código também é desenhado como uma espiral, e o depurador permite voltar no tempo, passo a passo.</p><div class="tags"><span>TypeScript</span><span>Compiladores</span><span>Máquina virtual</span></div><a class="link" href="https://anac-borba.github.io/Espiral/">Abrir o playground</a> <a class="link" href="https://github.com/anac-borba/Espiral">Ver no GitHub</a> <a class="link" href="artigos/espiral/">Ler o artigo</a> <a class="link" href="https://marketplace.visualstudio.com/items?itemName=anac-borba.espiral-linguagem">Extensão para VS Code</a></div>
-      <div class="shot"><div class="frame"><video src="video/espiral.mp4" poster="video/espiral-capa.jpg" width="1920" height="1080" controls preload="none" playsinline aria-label="Vídeo de apresentação da Espiral: uma espiral de linhas finas se escreve sozinha, os seis planetas do programa de exemplo e o playground"></video></div></div></section>
-    <section class="proj"><div class="txt"><div class="num">06 · Observabilidade</div><h2>Monitor <span>de erros</span></h2><p>Plataforma que captura os erros ocorridos no navegador dos usuários, agrupa os que têm a mesma causa e envia um alerta quando surge uma falha nova ou quando uma antiga volta. Dados pessoais, como e-mail e CPF, são removidos antes do armazenamento. Este portfólio usa a versão sem servidor, publicada na AWS.</p><div class="tags"><span>Node</span><span>TypeScript</span><span>AWS</span><span>LGPD</span></div><a class="link" href="https://anac-borba.github.io/monitor-de-erros/">Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/monitor-de-erros">Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img srcset="img/monitor-800.webp 800w, img/monitor.webp 1200w" sizes="(max-width: 900px) 92vw, 640px" width="1200" height="800" src="img/monitor.jpg" alt="Painel do monitor com erros agrupados e detalhe de um erro" loading="lazy"></div></div></section>
-    <section class="proj"><div class="txt"><div class="num">07 · Inteligência artificial</div><h2>Cor<span>pora</span></h2><p>Base de conhecimento com assistente de inteligência artificial para equipes de suporte técnico. A busca combina palavras e significado, explica por que cada guia apareceu e serve de base para o rascunho da resposta. Todos os dados da demonstração são fictícios.</p><div class="tags"><span>React</span><span>Busca híbrida</span><span>Acessibilidade WCAG AA</span></div><a class="link" href="https://anac-borba.github.io/Corpora/">Abrir a demonstração</a> <a class="link" href="https://github.com/anac-borba/Corpora">Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img srcset="img/corpora-800.webp 800w, img/corpora.webp 1280w" sizes="(max-width: 900px) 92vw, 640px" width="1280" height="820" src="img/corpora.jpg" alt="Tela inicial do Corpora com perguntas de exemplo e busca" loading="lazy"></div></div></section>
-    <section class="proj"><div class="txt"><div class="num">08 · Segurança</div><h2>Defesas <span>web</span></h2><p>Aplicação web sem framework, com dez defesas contra falhas comuns, como injeção de SQL, roubo de sessão e acesso a dados de outra pessoa. Um comando remove uma proteção por vez e verifica se algum teste falha, para que nenhuma delas desapareça sem aviso.</p><div class="tags"><span>TypeScript</span><span>Segurança</span><span>Teste de mutação</span></div><a class="link" href="https://github.com/anac-borba/defesas-web">Ver no GitHub</a></div>
-      <div class="shot"><div class="frame"><img srcset="img/defesas-800.webp 800w, img/defesas.webp 1440w" sizes="(max-width: 900px) 92vw, 640px" width="1440" height="940" src="img/defesas.jpg" alt="Saída do comando que retira uma proteção por vez e mostra qual teste percebeu cada uma" loading="lazy"></div></div></section>
+<main id="palco">
+  <canvas aria-hidden="true"></canvas>
+  <div class="vaga"><div class="abre"><h1 class="gigante">Ana Clara<em>Alcântara</em></h1></div></div>
+  <div class="cenas">
+    <section class="cena esq" data-id="lumiere" style="--f:#ff4f2e;--t:#170400"><img class="figura" src="/img/capas/lumiere-forma.webp" alt="" loading="lazy"><div class="fixo"><div class="bloco"><p class="area">Cinema</p><h2>Lumière</h2><p class="frase">Quatro ferramentas que acompanham a imagem de um filme, da pré-produção à correção de cor.</p><p class="feito">JavaScript, Python, OpenColorIO</p><p class="links"><a href="/projeto-lumiere/">Conhecer as ferramentas</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Código</a></p></div></div></section>
+    <section class="cena dir" data-id="espiral" style="--f:#ffb21f;--t:#1b0b00"><img class="figura" src="/img/capas/espiral-forma.webp" alt="" loading="lazy"><div class="fixo"><div class="bloco"><p class="area">Linguagem de programação</p><h2>Espiral</h2><p class="frase">Uma linguagem em português que roda em um loop temporal, inspirada em Outer Wilds.</p><p class="feito">TypeScript, WebAssembly</p><p class="links"><a href="https://anac-borba.github.io/Espiral/">Abrir</a><a href="https://github.com/anac-borba/Espiral">Código</a><a href="artigos/espiral/">Artigo</a><a href="https://marketplace.visualstudio.com/items?itemName=anac-borba.espiral-linguagem">VS Code</a></p></div></div></section>
+    <section class="cena esq" data-id="kvraft" style="--f:#bfaeff;--t:#0c0530"><img class="figura" src="/img/capas/kvraft-forma.webp" alt="" loading="lazy"><div class="fixo"><div class="bloco"><p class="area">Banco de dados</p><h2>KV Raft</h2><p class="frase">Um banco de dados que continua funcionando quando uma máquina cai.</p><p class="feito">Go, WebAssembly</p><p class="links"><a href="https://anac-borba.github.io/kv-raft/">Abrir</a><a href="https://github.com/anac-borba/kv-raft">Código</a><a href="artigos/kv-raft/">Artigo</a></p></div></div></section>
+    <section class="cena dir" data-id="cora" style="--f:#7cc8ff;--t:#001a2e"><img class="figura" src="/img/capas/cora-forma.webp" alt="" loading="lazy"><div class="fixo"><div class="bloco"><p class="area">Finanças pessoais</p><h2>Cora</h2><p class="frase">Reúne as transações do banco e organiza tudo por categoria.</p><p class="feito">TypeScript, WebAuthn, Open Finance</p><p class="links"><a href="https://anac-borba.github.io/Cora/">Abrir</a><a href="https://github.com/anac-borba/Cora">Código</a></p></div></div></section>
+    <section class="cena esq" data-id="renderfarm" style="--f:#1d2cf0;--t:#ffffff"><img class="figura" src="/img/capas/renderfarm-forma.webp" alt="" loading="lazy"><div class="fixo"><div class="bloco"><p class="area">Sistemas distribuídos</p><h2>Render Farm</h2><p class="frase">Vários computadores renderizam a mesma animação. Se um falha, os outros assumem.</p><p class="feito">Python, FastAPI, SQLite</p><p class="links"><a href="https://anac-borba.github.io/render-farm/">Abrir</a><a href="https://github.com/anac-borba/render-farm">Código</a></p></div></div></section>
+    <section class="cena dir" data-id="monitor" style="--f:#ff94bd;--t:#2b0012"><img class="figura" src="/img/capas/monitor-forma.webp" alt="" loading="lazy"><div class="fixo"><div class="bloco"><p class="area">Observabilidade</p><h2>Monitor de Erros</h2><p class="frase">Percebe quando um site quebra, agrupa os erros iguais e envia um aviso.</p><p class="feito">Node, TypeScript, AWS</p><p class="links"><a href="https://anac-borba.github.io/monitor-de-erros/">Abrir</a><a href="https://github.com/anac-borba/monitor-de-erros">Código</a></p></div></div></section>
+    <section class="cena esq" data-id="corpora" style="--f:#0b9668;--t:#00150d"><img class="figura" src="/img/capas/corpora-forma.webp" alt="" loading="lazy"><div class="fixo"><div class="bloco"><p class="area">Inteligência artificial</p><h2>Corpora</h2><p class="frase">Uma busca que entende a pergunta e explica cada resultado.</p><p class="feito">React, busca híbrida, dados fictícios</p><p class="links"><a href="https://anac-borba.github.io/Corpora/">Abrir</a><a href="https://github.com/anac-borba/Corpora">Código</a></p></div></div></section>
+    <section class="cena dir" data-id="defesas" style="--f:#5a22d6;--t:#ffffff"><img class="figura" src="/img/capas/defesas-forma.webp" alt="" loading="lazy"><div class="fixo"><div class="bloco"><p class="area">Segurança</p><h2>Defesas Web</h2><p class="frase">Dez defesas contra ataques comuns, testadas uma a uma.</p><p class="feito">TypeScript, teste de mutação</p><p class="links"><a href="https://github.com/anac-borba/defesas-web">Código</a></p></div></div></section>
   </div>
-
-  <style>
-  #contato{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 6vw}
-  #contato h2{margin:0 0 16px;font:700 clamp(30px,5vw,64px)/1.05 Unbounded,sans-serif;text-transform:uppercase}
-  #contato a{color:var(--acc);font-size:18px}
-  footer{position:relative;z-index:2;text-align:center;font-size:13px;color:var(--muted);padding:24px}
-  </style>
-  <section id="contato"><div><h2>Contato</h2><a href="https://github.com/anac-borba">GitHub</a> <span style="color:var(--muted);margin:0 10px">·</span> <a href="https://www.linkedin.com/in/anaalcantara03/">LinkedIn</a> <span style="color:var(--muted);margin:0 10px">·</span> <a href="mailto:anaclaraborbaa@gmail.com">E-mail</a> <span style="color:var(--muted);margin:0 10px">·</span> <a href="curriculo-ana-clara-alcantara.pdf" target="_blank" rel="noopener">Currículo</a> <span style="color:var(--muted);margin:0 10px">·</span> <a href="resume-ana-clara-alcantara.pdf" target="_blank" rel="noopener">Currículo em inglês</a></div></section>
+  <div class="fim" id="contato"><a class="onda" data-onda href="mailto:anaclaraborbaa@gmail.com">E-mail</a><a class="onda" data-onda href="https://github.com/anac-borba">GitHub</a><a class="onda" data-onda href="https://www.linkedin.com/in/anaalcantara03/">LinkedIn</a><a class="onda" data-onda href="curriculo-ana-clara-alcantara.pdf">Currículo</a></div>
 </main>
-<footer>Desenvolvido por Ana Clara Alcântara · 2026</footer>
 
-<script src="/js/three.min.js"></script>
-<script>{
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const body = document.body;
+<div id="faixa" role="main" hidden>
+  <h1 class="so-leitor">Ana Clara Alcântara</h1>
+  <canvas aria-hidden="true"></canvas>
+  <div class="pe">
+    <h2 class="nome"></h2>
+    <div class="lado"><p class="texto" aria-live="polite"></p><div class="botoes"><button type="button" class="ver" data-ver="Ver"></button><button type="button" class="ant">Anterior</button><button type="button" class="prox">Próximo</button></div></div>
+  </div>
+</div>
 
-const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('in')), { threshold: 0.3 });
-document.querySelectorAll('.txt').forEach((t) => io.observe(t));
+<dialog id="detalhe" aria-labelledby="d-nome">
+  <button type="button">Fechar</button>
+  <div class="dentro">
+    <div><p class="d-area"></p><h2 id="d-nome"></h2><p class="d-texto"></p><p class="d-feito"></p><p class="d-links"></p></div>
+    <img alt="">
+  </div>
+</dialog>
 
-const frames = [...document.querySelectorAll('.proj .frame')];
-function tilt() {
-  const h = innerHeight;
-  frames.forEach((f, i) => {
-    const r = f.getBoundingClientRect(), p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
-    const side = i % 2 ? -1 : 1;
-    f.style.transform = reduce ? 'none' : `rotateX(${p * 22}deg) rotateY(${p * 16 * side}deg) translateY(${p * 60}px) scale(${1 - Math.abs(p) * 0.08})`;
-  });
-}
-
-const canvas = document.getElementById('gl');
-let renderer = null;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { canvas.remove(); }
-const scene = renderer && new THREE.Scene(), camera = renderer && new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-if (camera) camera.position.set(0, 0, 18);
-const blobs = [];
-if (renderer) {
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-  scene.add(new THREE.AmbientLight('#8a8fb0', 0.35));
-  const key = new THREE.DirectionalLight('#ffffff', 0.9); key.position.set(-5, 8, 10); scene.add(key);
-  [['#ffffff', 6, 6, 8], ['#c7ccff', -8, -4, 6], ['#ffffff', 0, 10, 4]].forEach(([c, x, y, z]) => { const l = new THREE.PointLight(c, 0.9, 40); l.position.set(x, y, z); scene.add(l); });
-  const mat = new THREE.MeshPhysicalMaterial({ color: '#2f313b', roughness: 0.32, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.08 });
-  let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const spots = [[-10.5, 5.5], [10.5, 5], [-10.5, -5], [10, -5.8], [1, 9.5], [-3, -9.8]];
-  spots.forEach(([x, y], k) => {
-    const pts = []; for (let i = 0; i < 5; i++) pts.push(new THREE.Vector3((rnd() - 0.5) * 6, (rnd() - 0.5) * 5, (rnd() - 0.5) * 3));
-    const radius = 0.9 + rnd() * 0.5;
-    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, radius, 32, false), mat);
-    [pts[0], pts[4]].forEach((p) => { const c = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 16), mat); c.position.copy(p); m.add(c); });
-    m.position.set(x, y, -2 - rnd() * 3); m.userData = { x, y, r: rnd() * 6, sp: 0.15 + rnd() * 0.2 };
-    scene.add(m); blobs.push(m);
-  });
-}
-const mouse = { x: 0, y: 0 };
-addEventListener('pointermove', (e) => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
-function resize() { if (!renderer) return; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.position.z = innerWidth < 700 ? 26 : 18; camera.updateProjectionMatrix(); }
-function frame(ms) {
-  const t = ms / 1000, sc = scrollY / innerHeight;
-  if (renderer) {
-    blobs.forEach((b, i) => { const u = b.userData, k = reduce ? 0 : t * u.sp;
-      b.rotation.set(u.r + k * 0.6 + sc * 0.15, u.r * 0.7 + k * 0.4 + mouse.x * 0.4, k * 0.3);
-      b.position.set(u.x + Math.sin(k + i) * 0.4 + mouse.x * (1 + i % 3), u.y + Math.cos(k * 0.8 + i) * 0.4 - mouse.y * (1 + i % 2) + sc * (i % 2 ? 0.35 : 0.2), b.position.z); });
-    renderer.render(scene, camera);
-  }
-  tilt();
-  requestAnimationFrame(frame);
-}
-addEventListener('resize', resize); resize(); requestAnimationFrame(frame);
-}
-</script>
+<div id="entrada" aria-hidden="true"><span>Ana Clara</span><div></div><span>Alcântara</span></div>
+<script type="module" src="/js/inicio/inicio.js"></script>
 </body>
 </html>
