@@ -15,8 +15,8 @@ TEXTOS = {
     'Engenharia de Computação. Projetos de finanças, IA, sistemas distribuídos e observabilidade, todos com testes e documentação.':
         'Computer Engineering. Projects in finance, AI, distributed systems and observability, all with tests and documentation.',
     '<span class="o">Engenharia de</span> <span class="f">Computação</span>': '<span class="o">Computer</span> <span class="f">Engineering</span>',
-    'Estudo na UFG e trabalho com suporte técnico. Nos meus projetos, há sistemas distribuídos, aplicações em nuvem, ferramentas para cinema e uma linguagem de programação própria.':
-        'I study at the Federal University of Goiás and work in technical support. My projects include distributed systems, cloud applications, filmmaking tools and a programming language of my own.',
+    'Estudo na UFG e trabalho com suporte técnico. Desenvolvo sistemas distribuídos, aplicações em nuvem, ferramentas para cinema e a minha própria linguagem de programação.':
+        'I study at UFG, in Brazil, and work in technical support. I build distributed systems, cloud applications, filmmaking tools and my own programming language.',
     '→ Ver o projeto completo': '→ See the full project',
     '→ Conhecer os projetos': '→ See the projects',
     '→ Entrar em contato': '→ Get in touch',
