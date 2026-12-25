@@ -10,22 +10,21 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 TEXTOS = {
     'Ana Clara Alcântara · Portfólio': 'Ana Clara Alcântara · Portfolio',
-    'Estudante de Engenharia de Computação em busca de estágio em desenvolvimento, IA ou TI. Projetos: Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.':
-        'Computer Engineering student looking for an internship in software development, AI or IT. Projects: Cora, Lumière, Render Farm, KV Raft, Espiral, Error Monitor and Corpora.',
+    'Projetos de Ana Clara Alcântara em cinema, sistemas distribuídos, linguagens de programação e inteligência artificial: Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.':
+        'Projects by Ana Clara Alcântara in film, distributed systems, programming languages and artificial intelligence: Cora, Lumière, Render Farm, KV Raft, Espiral, Error Monitor and Corpora.',
     'Engenharia de Computação. Projetos de finanças, cinema, sistemas distribuídos, linguagens de programação e IA, todos com testes e documentação.':
         'Computer Engineering. Projects in finance, film, distributed systems, programming languages and AI, all with tests and documentation.',
-    '<span class="o">Engenharia de</span> <span class="f">Computação</span>': '<span class="o">Computer</span> <span class="f">Engineering</span>',
-    'Estudo na UFG e trabalho com suporte técnico. Desenvolvo sistemas distribuídos, aplicações em nuvem, ferramentas para cinema e a minha própria linguagem de programação.':
-        'I study at UFG, in Brazil, and work in technical support. I build distributed systems, cloud applications, filmmaking tools and my own programming language.',
-    '→ Ver o projeto completo': '→ See the full project',
-    '→ Conhecer os projetos': '→ See the projects',
-    '→ Entrar em contato': '→ Get in touch',
+    'Desenvolvo ferramentas para cinema, sistemas que continuam funcionando quando uma máquina falha e uma linguagem de programação que roda em um loop temporal.':
+        'I build filmmaking tools, systems that keep working when a machine fails and a programming language that runs inside a time loop.',
+    '>Ver o projeto completo': '>See the full project',
+    '>Conhecer os projetos': '>See the projects',
+    '>Entrar em contato': '>Get in touch',
     '01 · Finanças pessoais': '01 · Personal finance',
     'Aplicação que reúne as transações bancárias por meio do Open Finance e as classifica automaticamente por categoria. O acesso às contas é somente de leitura, e a autenticação biométrica (WebAuthn) foi implementada do zero.':
         'Application that gathers bank transactions through Open Finance and sorts them by category automatically. Access to the accounts is read-only, and the biometric authentication (WebAuthn) was implemented from scratch.',
     '118 testes, ponta a ponta e acessibilidade': '118 tests, end-to-end and accessibility',
-    '→ Abrir a demonstração': '→ Open the demo',
-    '→ Ver no GitHub': '→ View on GitHub',
+    '>Abrir a demonstração': '>Open the demo',
+    '>Ver no GitHub': '>View on GitHub',
     'Tela inicial do Cora no computador, com o quanto ainda dá para gastar no mês': 'Cora home screen on desktop, showing how much is left to spend this month',
     '02 · Cinema': '02 · Film',
     '<h2>O projeto <span>Lumière</span>': '<h2>The <span>Lumière</span> project',
@@ -34,7 +33,7 @@ TEXTOS = {
     '>Analisador de Fotografia<': '>Photography Analyzer<',
     'Mede proporção de tela, composição, paleta e luz de um quadro ou trecho, identifica os cortes e monta o color script do filme.':
         'Measures the aspect ratio, composition, palette and light of a frame or clip, detects the cuts and builds the film’s color script.',
-    '→ Abrir<': '→ Open<',
+    '>Abrir<': '>Open<',
     'Monta a cena em 3D com câmeras e lentes reais, calcula a luz do sol por data, hora e lugar e exporta o storyboard em PDF.':
         'Builds the scene in 3D with real cameras and lenses, computes sunlight by date, time and place, and exports a PDF storyboard.',
     '>Continuidade<': '>Continuity<',
@@ -60,9 +59,9 @@ TEXTOS = {
         'Language with Portuguese keywords, inspired by the game Outer Wilds, with its own compiler and virtual machine. Programs can run inside a time loop, where only what is stored with the lembrar (remember) command remains. The code is also drawn as a spiral, and the debugger can go back in time, step by step.',
     '>Compiladores<': '>Compilers<',
     '>Máquina virtual<': '>Virtual machine<',
-    '→ Abrir o playground': '→ Open the playground',
-    '→ Ler o artigo': '→ Read the article',
-    '→ Extensão para VS Code': '→ VS Code extension',
+    '>Abrir o playground': '>Open the playground',
+    '>Ler o artigo': '>Read the article',
+    '>Extensão para VS Code': '>VS Code extension',
     'Vídeo de apresentação da Espiral: o código gravado em uma espiral de metal, os seis planetas do programa de exemplo e o playground': 'Espiral presentation video: the code engraved on a metal spiral, the six planets of the example program and the playground',
     '06 · Observabilidade': '06 · Observability',
     '<h2>Monitor <span>de erros</span>': '<h2>Error <span>monitor</span>',
@@ -84,7 +83,6 @@ TEXTOS = {
     '>Acessibilidade WCAG AA<': '>WCAG AA accessibility<',
     'Tela inicial do Corpora com perguntas de exemplo e busca': 'Corpora home screen with sample questions and search',
     '>Contato<': '>Contact<',
-    'Busco estágio em desenvolvimento, inteligência artificial ou tecnologia da informação.': 'I am looking for an internship in software development, artificial intelligence or information technology.',
     '>Currículo<': '>Résumé (PT)<',
     '>Currículo em inglês<': '>Résumé (EN)<',
     'img/previa/portfolio.jpg': 'img/previa/portfolio-en.jpg',
