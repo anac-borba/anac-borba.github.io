@@ -15,8 +15,8 @@ TEXTOS = {
     'Engenharia de Computação. Projetos de finanças, IA, sistemas distribuídos e observabilidade, todos com testes e documentação.':
         'Computer Engineering. Projects in finance, AI, distributed systems and observability, all with tests and documentation.',
     '<span class="o">Engenharia de</span> <span class="f">Computação</span>': '<span class="o">Computer</span> <span class="f">Engineering</span>',
-    'Estudante de Engenharia de Computação e estagiária de suporte técnico. Desenvolvo sistemas, ferramentas de inteligência artificial e aplicações voltadas à análise de imagem.':
-        'Computer Engineering student and technical support intern. I build systems, artificial intelligence tools and image analysis applications.',
+    'Estudo na UFG e trabalho com suporte técnico. Nos meus projetos, há sistemas distribuídos, aplicações em nuvem, ferramentas para cinema e uma linguagem de programação própria.':
+        'I study at the Federal University of Goiás and work in technical support. My projects include distributed systems, cloud applications, filmmaking tools and a programming language of my own.',
     '→ Ver o projeto completo': '→ See the full project',
     '→ Conhecer os projetos': '→ See the projects',
     '→ Entrar em contato': '→ Get in touch',
