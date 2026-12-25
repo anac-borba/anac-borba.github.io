@@ -23,7 +23,7 @@ TEXTOS = {
     '01 · Finanças pessoais': '01 · Personal finance',
     'Aplicação de finanças pessoais que obtém as transações bancárias por meio do Open Finance e as organiza automaticamente por categoria. Opera somente em modo de leitura e conta com autenticação biométrica (WebAuthn) implementada do zero.':
         'Personal finance application that retrieves bank transactions through Open Finance and organizes them by category automatically. It works in read-only mode and has biometric authentication (WebAuthn) implemented from scratch.',
-    '88 testes, ponta a ponta e acessibilidade': '88 tests, end-to-end and accessibility',
+    '104 testes, ponta a ponta e acessibilidade': '104 tests, end-to-end and accessibility',
     '→ Abrir a demonstração': '→ Open the demo',
     '→ Ver no GitHub': '→ View on GitHub',
     'Tela inicial do Cora no computador, com o quanto ainda dá para gastar no mês': 'Cora home screen on desktop, showing how much is left to spend this month',
