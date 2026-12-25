@@ -22,6 +22,11 @@ class Tubo extends THREE.Curve {
 
 const cap = (g, m, c, r) => { for (const t of [0, 1]) { const e = malha(new THREE.SphereGeometry(r, 32, 24), m); e.position.copy(c.getPoint(t)); g.add(e) } }
 
+const bloco = (g, w, h, d, cor, r = 0.12) => { const b = malha(new RoundedBoxGeometry(w, h, d, 8, Math.min(r, w / 2.05, h / 2.05, d / 2.05)), mat(cor)); g.add(b); return b }
+const placa = (forma, prof, chanfro) => { const x = new THREE.ExtrudeGeometry(forma, { depth: prof, bevelEnabled: true, bevelSize: chanfro, bevelThickness: chanfro, bevelSegments: 10, curveSegments: 64 }); x.translate(0, 0, -prof / 2); return x }
+const torno = pontos => new THREE.LatheGeometry(pontos.map(p => new THREE.Vector2(...p)), 96)
+const disco = (r, h, b = 0.1) => { const p = [[0, -h / 2], [r - b, -h / 2]]; for (let i = 0; i <= 10; i++) { const a = -Math.PI / 2 + i / 10 * Math.PI / 2; p.push([r - b + Math.cos(a) * b, -h / 2 + b + Math.sin(a) * b]) } for (let i = 0; i <= 10; i++) { const a = i / 10 * Math.PI / 2; p.push([r - b + Math.cos(a) * b, h / 2 - b + Math.sin(a) * b]) } p.push([0, h / 2]); return torno(p) }
+
 const fazer = {
   lumiere(g) {
     const r = new THREE.Shape(); r.absarc(0, 0, 1.32, 0, Math.PI * 2)
@@ -73,27 +78,22 @@ const fazer = {
     g.rotation.set(0.72, 0.72, 0, 'XYZ')
   },
   monitor(g) {
-    const pontos = [[-2.5, 0], [-1.35, 0], [-1.0, 0.42], [-0.62, 0], [-0.32, -0.38], [0.18, 1.72], [0.68, -1.32], [1.02, 0], [1.4, 0], [1.72, 0.34], [2.02, 0], [2.7, 0]].map(p => new THREE.Vector3(p[0], p[1], 0))
-    const c = new THREE.CatmullRomCurve3(pontos, false, 'centripetal'), m = mat('#1d2cf0')
-    g.add(malha(new THREE.TubeGeometry(c, 420, 0.24, 36), m)); cap(g, m, c, 0.24)
-    const e = malha(new THREE.SphereGeometry(0.62, 72, 48), mat('#f0243a')); e.position.set(1.42, 1.32, 0.25); g.add(e)
-    ;[[-1.7, 1.15, 0.36, '#ffffff'], [-0.75, 1.5, 0.22, '#ffc93c'], [-1.5, -1.1, 0.26, '#ffc93c'], [1.9, -0.95, 0.34, '#ffffff']].forEach(([x, y, r, k]) => { const b = malha(new THREE.SphereGeometry(r, 48, 32), mat(k)); b.position.set(x, y, 0.1); g.add(b) })
+    const n = [['#ffffff', 1.75, 0.5, -0.9], ['#1d2cf0', 1.45, 0.42, -0.45], ['#ffc93c', 1.2, 0.3, -0.12]]
+    n.forEach(([c, r, h, y]) => { const m = malha(disco(r, h, 0.13), mat(c)); m.position.y = y; g.add(m) })
+    const d = malha(new THREE.SphereGeometry(1, 96, 64, 0, Math.PI * 2, 0, Math.PI / 2), mat('#f0243a')); d.scale.y = 0.92; d.position.y = 0.02; g.add(d)
+    g.rotation.set(0.55, 0.35, 0)
   },
   corpora(g) {
-    const lupa = new THREE.Group()
-    lupa.add(malha(new THREE.TorusGeometry(1.08, 0.23, 36, 128), mat('#ffc93c')))
-    const cabo = malha(new THREE.CapsuleGeometry(0.27, 1.15, 16, 40), mat('#ff4f2e')); cabo.position.set(1.5, -1.5, 0); cabo.rotation.z = Math.PI / 4; lupa.add(cabo)
-    const achado = malha(new THREE.SphereGeometry(0.62, 72, 48), mat('#ff94bd')); lupa.add(achado)
-    lupa.position.set(-0.3, 0.35, 0.5); g.add(lupa)
-    ;[[-2.0, 1.45], [-2.1, -0.35], [-1.35, -1.45], [-0.1, -1.6], [1.55, 1.35], [1.9, 0.1], [0.1, 1.95]].forEach(([x, y], i) => { const b = malha(new THREE.SphereGeometry(i % 3 ? 0.32 : 0.4, 48, 32), mat('#eafff6')); b.position.set(x, y, -0.2); g.add(b) })
+    const cores = ['#eafff6', '#bfaeff', '#7cc8ff', '#eafff6', '#ffc93c', '#ff94bd', '#bfaeff', '#eafff6', '#7cc8ff']
+    const f = new THREE.Shape(); f.moveTo(-1.15, -0.85); f.lineTo(1.15, -0.85); f.lineTo(1.15, 0.6); f.lineTo(-0.1, 0.6); f.lineTo(-0.28, 0.88); f.lineTo(-1.15, 0.88); f.closePath()
+    const geo = placa(f, 0.1, 0.07)
+    for (let i = 0; i < 9; i++) { const m = malha(geo, mat(i === 4 ? '#ff4f2e' : cores[i])); m.position.set(0, i === 4 ? 0.85 : -0.35, (i - 4) * 0.42); m.rotation.x = -0.1; g.add(m) }
+    g.rotation.set(0.4, -0.62, 0)
   },
   defesas(g) {
-    const corpo = malha(new RoundedBoxGeometry(2.3, 1.75, 0.95, 12, 0.36), mat('#ffc93c')); corpo.position.y = -0.62; g.add(corpo)
-    const c = new Tubo(t => { if (t < 0.22) return [-0.72, 0.05 + t / 0.22 * 0.72, 0]; if (t > 0.78) return [0.72, 0.05 + (1 - t) / 0.22 * 0.72, 0]; const a = Math.PI - (t - 0.22) / 0.56 * Math.PI; return [Math.cos(a) * 0.72, 0.77 + Math.sin(a) * 0.72, 0] })
-    g.add(malha(new THREE.TubeGeometry(c, 220, 0.21, 36), mat('#f4efff')))
-    const furo = malha(new THREE.SphereGeometry(0.25, 48, 32), mat('#1d2cf0')); furo.position.set(0, -0.45, 0.45); furo.scale.z = 0.5; g.add(furo)
-    const risco = malha(new THREE.CapsuleGeometry(0.1, 0.4, 12, 28), mat('#1d2cf0')); risco.position.set(0, -0.82, 0.45); risco.scale.z = 0.6; g.add(risco)
-    ;[[-1.75, 1.0, 0.36, '#ff4f2e'], [1.75, 0.8, 0.5, '#ff4f2e'], [1.85, -1.2, 0.27, '#ff94bd'], [-1.8, -1.35, 0.42, '#ff94bd'], [-1.1, 1.75, 0.2, '#7cc8ff']].forEach(([x, y, r, k]) => { const b = malha(new THREE.SphereGeometry(r, 48, 32), mat(k)); b.position.set(x, y, 0.3); g.add(b) })
+    const cores = ['#ffc93c', '#ff4f2e', '#ff94bd', '#7cc8ff', '#ffffff', '#bfaeff']
+    for (let a = 0; a < 6; a++) for (let i = 0; i < 7; i++) { if (a === 5 && (i < 1 || i > 5)) continue; const q = (i - 3 + (a % 2 ? 0.5 : 0)) * 0.34, b = bloco(g, 1.02, 0.5, 0.62, cores[(a * 3 + i * 2) % 6], 0.13); b.position.set(Math.sin(q) * 3.2, -1.45 + a * 0.55, Math.cos(q) * 3.2 - 3); b.rotation.y = q }
+    g.rotation.set(0.36, 0.1, 0)
   }
 }
 
