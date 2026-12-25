@@ -14,7 +14,7 @@ import traduzir
 
 RAIZ = traduzir.RAIZ
 SITE = 'anac-borba.github.io'
-OUTROS_REPOSITORIOS = ('Cora', 'Corpora', 'kv-raft', 'Espiral', 'render-farm', 'monitor-de-erros', 'Previs-3D', 'Comparador-de-Continuidade', 'Analisador-de-Fotografia', 'Gerador-de-LUT')
+OUTROS_REPOSITORIOS = ('defesas-web', 'Cora', 'Corpora', 'kv-raft', 'Espiral', 'render-farm', 'monitor-de-erros', 'Previs-3D', 'Comparador-de-Continuidade', 'Analisador-de-Fotografia', 'Gerador-de-LUT')
 
 
 class Pagina(HTMLParser):

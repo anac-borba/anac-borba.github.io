@@ -23,7 +23,7 @@ TEXTOS = {
     '01 · Finanças pessoais': '01 · Personal finance',
     'Aplicação de finanças pessoais que obtém as transações bancárias por meio do Open Finance e as organiza automaticamente por categoria. Opera somente em modo de leitura e conta com autenticação biométrica (WebAuthn) implementada do zero.':
         'Personal finance application that retrieves bank transactions through Open Finance and organizes them by category automatically. It works in read-only mode and has biometric authentication (WebAuthn) implemented from scratch.',
-    '104 testes, ponta a ponta e acessibilidade': '104 tests, end-to-end and accessibility',
+    '118 testes, ponta a ponta e acessibilidade': '118 tests, end-to-end and accessibility',
     '→ Abrir a demonstração': '→ Open the demo',
     '→ Ver no GitHub': '→ View on GitHub',
     'Tela inicial do Cora no computador, com o quanto ainda dá para gastar no mês': 'Cora home screen on desktop, showing how much is left to spend this month',
@@ -70,6 +70,13 @@ TEXTOS = {
         'Platform that captures errors in users’ browsers, groups occurrences with the same cause and sends alerts for new or recurring failures. Personal data, such as e-mail addresses and Brazilian ID numbers, is removed before storage.',
     '>LGPD<': '>Privacy (LGPD)<',
     'Painel do monitor com erros agrupados e detalhe de um erro': 'Monitor dashboard with grouped errors and the detail of one error',
+    '08 · Segurança': '08 · Security',
+    '<h2>Defesas <span>web</span>': '<h2>Web <span>defenses</span>',
+    'Aplicação web pequena, sem framework, com dez defesas contra falhas comuns, como injeção de SQL, roubo de sessão e acesso a dados de outra pessoa. Um comando retira cada proteção do código e confere que algum teste falha, para provar que nenhuma pode sumir sem aviso.':
+        'Small web application, built without a framework, with ten defenses against common flaws such as SQL injection, session theft and access to someone else’s data. One command removes each protection from the code and checks that some test fails, to prove that none can disappear unnoticed.',
+    '>Segurança<': '>Security<',
+    '>Teste de mutação<': '>Mutation testing<',
+    'Saída do comando que retira uma proteção por vez e mostra qual teste percebeu cada uma': 'Output of the command that removes one protection at a time and shows which test noticed each one',
     '07 · Inteligência artificial': '07 · Artificial intelligence',
     'Base de conhecimento com assistente de inteligência artificial, inspirada na rotina de uma equipe de suporte técnico. Reúne guias, busca híbrida que explica o resultado, rascunho de resposta e métricas da qualidade da busca. A versão pública usa apenas dados fictícios.':
         'Knowledge base with an artificial intelligence assistant, inspired by the routine of a technical support team. It brings together guides, hybrid search that explains its results, reply drafts and search quality metrics. The public version uses fictional data only.',

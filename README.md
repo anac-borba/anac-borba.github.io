@@ -13,6 +13,7 @@ Portfólio de Ana Clara Alcântara, em [português](https://anac-borba.github.io
 - [Espiral](https://github.com/anac-borba/Espiral), linguagem de programação em português
 - [Monitor de erros](https://github.com/anac-borba/monitor-de-erros), captura de erros em sites
 - [Corpora](https://github.com/anac-borba/Corpora), base de conhecimento com busca híbrida
+- [Defesas web](https://github.com/anac-borba/defesas-web), dez defesas de um app web com a prova de cada uma
 
 ## Como mexer
 
