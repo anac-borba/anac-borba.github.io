@@ -66,8 +66,8 @@ TEXTOS = {
     'Vídeo de apresentação da Espiral: o código gravado em uma espiral de metal, os seis planetas do programa de exemplo e o playground': 'Espiral presentation video: the code engraved on a metal spiral, the six planets of the example program and the playground',
     '06 · Observabilidade': '06 · Observability',
     '<h2>Monitor <span>de erros</span>': '<h2>Error <span>monitor</span>',
-    'Plataforma que captura os erros ocorridos no navegador dos usuários, agrupa ocorrências de mesma causa e emite alertas em caso de falhas novas ou recorrentes. Dados pessoais, como e-mail e CPF, são removidos antes do armazenamento.':
-        'Platform that captures errors in users’ browsers, groups occurrences with the same cause and sends alerts for new or recurring failures. Personal data, such as e-mail addresses and Brazilian ID numbers, is removed before storage.',
+    'Plataforma que captura os erros ocorridos no navegador dos usuários, agrupa ocorrências de mesma causa e emite alertas em caso de falhas novas ou recorrentes. Dados pessoais, como e-mail e CPF, são removidos antes do armazenamento. Há também uma versão sem servidor, publicada na AWS.':
+        'Platform that captures errors in users’ browsers, groups occurrences with the same cause and sends alerts for new or recurring failures. Personal data, such as e-mail addresses and Brazilian ID numbers, is removed before storage. There is also a serverless version, deployed to AWS.',
     '>LGPD<': '>Privacy (LGPD)<',
     'Painel do monitor com erros agrupados e detalhe de um erro': 'Monitor dashboard with grouped errors and the detail of one error',
     '08 · Segurança': '08 · Security',
