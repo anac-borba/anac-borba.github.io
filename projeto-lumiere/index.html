@@ -64,14 +64,14 @@
 <p class="etapa s">Estudo</p>
 <h2 class="s" id="analisador">Analisador de fotografia</h2>
 <p class="s">Criei o analisador para aprender com os filmes que admiro. Ele lê um quadro ou um trecho e explica as escolhas de fotografia por trás dele.</p>
-<figure class="s larga"><img src="/projeto-lumiere/analisador.jpg" data-modos width="1440" height="900" alt="Analisador mostrando letterbox 2,39:1, sujeito no terço esquerdo e paleta" loading="lazy"></figure>
+<figure class="s larga"><img src="/projeto-lumiere/analisador.jpg" data-modos width="1440" height="900" alt="Analisador com um quadro de A Carruagem Fantasma: terços, sujeito à esquerda e direção da luz" loading="lazy"><figcaption>Quadros de <em>A Carruagem Fantasma</em> (1921), de Victor Sjöström, com fotografia de Julius Jaenzon.</figcaption></figure>
 <ul><li class="s"><b>Proporção de tela</b>, composição, paleta, exposição e direção da luz, com <b>falsa cor</b> e as <b>zonas de Ansel Adams</b> sobre o quadro.</li><li class="s">Em um trecho, identifica os <b>cortes</b> e monta o <b>color script</b> do filme.</li><li class="s">Mede o <b>ritmo da montagem</b>, encontra os <b>silêncios</b> no áudio e estima a <b>escala de cada plano</b> pelos rostos.</li><li class="s">Foi avaliado com 400 quadros de valores conhecidos e 51 quadros de 17 filmes. Nos filmes, acertou o tom em 71% e a chave em 75% dos quadros de teste. A direção da luz ainda é apenas uma estimativa.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/">Abrir a ferramenta</a><a href="https://github.com/anac-borba/Analisador-de-Fotografia">Código</a></p>
 
 <p class="etapa s">Pós-produção</p>
 <h2 class="s" id="lut">Gerador de LUT</h2>
 <p class="s">Na correção de cor, é comum partir de uma imagem de referência. O gerador reproduz as cores dela e cria uma LUT pronta para o DaVinci Resolve e o Premiere.</p>
-<figure class="s larga"><img src="/projeto-lumiere/lut.jpg" data-modos width="1440" height="900" alt="Gerador de LUT aplicando o visual de uma referência" loading="lazy"></figure>
+<figure class="s larga"><img src="/projeto-lumiere/lut.jpg" data-modos width="1440" height="900" alt="Gerador de LUT aplicando o tingimento azul noturno de um plano de 1921 em outro plano do mesmo filme, em preto e branco" loading="lazy"><figcaption>Quadros de <em>A Carruagem Fantasma</em> (1921), de Victor Sjöström, com fotografia de Julius Jaenzon.</figcaption></figure>
 <ul><li class="s">Entrada em <b>log de câmera</b> (ARRI LogC4, Sony S-Log3, RED, Panasonic) e <b>ACES</b>.</li><li class="s">Conversões conferidas com o <b>OpenColorIO</b>: erro abaixo de 0,1%.</li><li class="s">Exporta <b>.cube</b>, <b>.3dl</b> e <b>ASC CDL</b>.</li><li class="s">Laboratório de <b>preto e branco</b> com filtros de lente e <b>emulação de película em cor</b>, com halação, grão e tremor do quadro.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/">Abrir a ferramenta</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Código</a></p>
 <p class="s">O gerador inclui a <b>Composição</b>, a parte de efeitos visuais do projeto. Você marca um ponto no primeiro quadro, e a ferramenta acompanha esse ponto ao longo do vídeo. Com o movimento registrado, ela troca o fundo verde por outra imagem, que se move junto com a câmera, e exporta o resultado em vídeo.</p>

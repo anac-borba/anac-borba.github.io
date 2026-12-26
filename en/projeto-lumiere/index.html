@@ -64,14 +64,14 @@
 <p class="etapa s">Study</p>
 <h2 class="s" id="analisador">Cinematography analyzer</h2>
 <p class="s">I built the analyzer to learn from the films I admire. It reads a frame or a clip and explains the cinematography choices behind it.</p>
-<figure class="s larga"><img src="/projeto-lumiere/analisador.jpg" data-modos width="1440" height="900" alt="Analyzer showing a 2.39:1 letterbox, the subject on the left third and the palette" loading="lazy"></figure>
+<figure class="s larga"><img src="/projeto-lumiere/analisador.jpg" data-modos width="1440" height="900" alt="Analyzer with a frame from The Phantom Carriage: thirds, subject on the left and light direction" loading="lazy"><figcaption>Frames from <em>The Phantom Carriage</em> (1921), by Victor Sjöström, cinematography by Julius Jaenzon.</figcaption></figure>
 <ul><li class="s"><b>Aspect ratio</b>, composition, palette, exposure and light direction, with <b>false color</b> and <b>Ansel Adams zones</b> over the frame.</li><li class="s">In a clip, it detects the <b>cuts</b> and builds the film’s <b>color script</b>.</li><li class="s">Measures the <b>editing rhythm</b>, finds the <b>silences</b> in the audio and estimates each <b>shot size</b> from the faces.</li><li class="s">It was evaluated on 400 frames with known values and 51 frames from 17 films. On the films, it got the tone right in 71% and the key in 75% of the test frames. Light direction is still only an estimate.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/">Open the tool</a><a href="https://github.com/anac-borba/Analisador-de-Fotografia">Code</a></p>
 
 <p class="etapa s">Post-production</p>
 <h2 class="s" id="lut">LUT Generator</h2>
 <p class="s">Color grading often starts from a reference image. The generator reproduces its colors and creates a LUT ready for DaVinci Resolve and Premiere.</p>
-<figure class="s larga"><img src="/projeto-lumiere/lut.jpg" data-modos width="1440" height="900" alt="LUT generator applying the look of a reference" loading="lazy"></figure>
+<figure class="s larga"><img src="/projeto-lumiere/lut.jpg" data-modos width="1440" height="900" alt="LUT Generator applying the night-blue tint of a 1921 shot to another shot of the same film, in black and white" loading="lazy"><figcaption>Frames from <em>The Phantom Carriage</em> (1921), by Victor Sjöström, cinematography by Julius Jaenzon.</figcaption></figure>
 <ul><li class="s"><b>Camera log</b> input (ARRI LogC4, Sony S-Log3, RED, Panasonic) and <b>ACES</b>.</li><li class="s">Transforms checked against <b>OpenColorIO</b>: error below 0.1%.</li><li class="s">Exports <b>.cube</b>, <b>.3dl</b> and <b>ASC CDL</b>.</li><li class="s"><b>Black and white</b> lab with lens filters and <b>color film emulation</b>, with halation, grain and gate weave.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/">Open the tool</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Code</a></p>
 <p class="s">The generator includes <b>Compositing</b>, the visual effects part of the project. You mark a point on the first frame, and the tool follows it through the video. With that movement recorded, it replaces the green screen with another image, which moves with the camera, and exports the result as video.</p>
