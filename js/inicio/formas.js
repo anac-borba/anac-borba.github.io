@@ -5,6 +5,7 @@ export const PROJETOS = [
   { id: 'lumiere', fundo: '#ff4f2e', tinta: '#170400' },
   { id: 'espiral', fundo: '#ffb21f', tinta: '#1b0b00' },
   { id: 'armazem', fundo: '#c3ee3c', tinta: '#141c00' },
+  { id: 'cinema', fundo: '#7d1238', tinta: '#ffe9ee' },
   { id: 'kvraft', fundo: '#bfaeff', tinta: '#0c0530' },
   { id: 'cora', fundo: '#7cc8ff', tinta: '#001a2e' },
   { id: 'renderfarm', fundo: '#1d2cf0', tinta: '#ffffff' },
@@ -99,6 +100,24 @@ const fazer = {
       const fita = bloco(g, 0.16, h + 0.02, 0.97, '#ffc93c', 0.04); fita.position.set(x, -1.47 + k * 1.25 + h / 2, sai)
     }))
     g.rotation.set(0.3, -0.5, 0)
+  },
+  cinema(g) {
+    const vira = (m, eixo) => { m.rotation[eixo] = Math.PI / 2; return m }
+    bloco(g, 2.05, 1.2, 1, '#7cc8ff', 0.2).position.set(0.1, -0.05, 0)
+    bloco(g, 1.5, 0.2, 1.06, '#fff1dc', 0.08).position.set(0.1, -0.3, 0)
+    for (const [x, y, r, c, m] of [[-0.52, 1.18, 0.62, '#ffc93c', '#1d2cf0'], [0.86, 1.32, 0.78, '#ff94bd', '#fff1dc']]) {
+      const d = vira(malha(disco(r, 0.52, 0.12), mat(c)), 'x'); d.position.set(x, y, 0); g.add(d)
+      const n = vira(malha(disco(r * 0.46, 0.66, 0.08), mat(m)), 'x'); n.position.set(x, y, 0); g.add(n)
+    }
+    for (const [x, r, h, c] of [[-1.12, 0.36, 0.5, '#fff1dc'], [-1.5, 0.45, 0.42, '#1d2cf0'], [-1.84, 0.54, 0.26, '#ffc93c']]) { const t = vira(malha(disco(r, h, 0.08), mat(c)), 'z'); t.position.set(x, -0.05, 0); g.add(t) }
+    const vidro = malha(new THREE.SphereGeometry(0.4, 48, 32), mat('#1a0a2e', { roughness: 0.08 })); vidro.scale.x = 0.35; vidro.position.set(-1.95, -0.05, 0); g.add(vidro)
+    bloco(g, 0.62, 0.34, 0.4, '#ff4f2e', 0.12).position.set(1.35, 0.2, 0.2)
+    const base = malha(disco(0.42, 0.26, 0.08), mat('#ff4f2e')); base.position.set(0.1, -0.76, 0); g.add(base)
+    for (let i = 0; i < 3; i++) {
+      const w = 0.5 + i / 3 * Math.PI * 2, c = new Tubo(t => [0.1 + Math.cos(w) * (0.16 + t * 0.95), -0.85 - t * 1.25, Math.sin(w) * (0.16 + t * 0.95)]), m = mat('#fff1dc')
+      g.add(malha(new THREE.TubeGeometry(c, 40, 0.1, 24), m)); cap(g, m, c, 0.1)
+    }
+    g.rotation.set(0.16, 0.62, 0); g.position.x = 0.28
   },
   corpora(g) {
     const cores = ['#eafff6', '#bfaeff', '#7cc8ff', '#eafff6', '#ffc93c', '#ff94bd', '#bfaeff', '#eafff6', '#7cc8ff']

@@ -10,8 +10,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 TEXTOS = {
     'Ana Clara Alcântara · Portfólio': 'Ana Clara Alcântara · Portfolio',
-    'Projetos de Ana Clara Alcântara em cinema, arquitetura de dados, sistemas distribuídos, linguagens de programação e inteligência artificial: Armazém de Dados, Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.':
-        'Projects by Ana Clara Alcântara in film, data architecture, distributed systems, programming languages and artificial intelligence: Data Warehouse, Cora, Lumière, Render Farm, KV Raft, Espiral, Error Monitor and Corpora.',
+    'Projetos de Ana Clara Alcântara em cinema, arquitetura de dados, sistemas distribuídos, linguagens de programação e inteligência artificial: Armazém de Dados, Cinema em Dados, Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.':
+        'Projects by Ana Clara Alcântara in film, data architecture, distributed systems, programming languages and artificial intelligence: Data Warehouse, Cinema in Data, Cora, Lumière, Render Farm, KV Raft, Espiral, Error Monitor and Corpora.',
     'Engenharia de Computação. Projetos de cinema, dados, finanças, sistemas distribuídos, linguagens de programação e IA, todos com testes e documentação.':
         'Computer Engineering. Projects in film, data, finance, distributed systems, programming languages and AI, all with tests and documentation.',
     'img/previa/portfolio.jpg': 'img/previa/portfolio-en.jpg',
@@ -24,6 +24,9 @@ TEXTOS = {
     '>Arquitetura de dados<': '>Data architecture<',
     '>Armazém de Dados<': '>Data Warehouse<',
     'Junta os dados de quatro projetos e mostra em painéis o que nenhum responde sozinho.': 'Brings together data from four projects and shows in dashboards what none can answer alone.',
+    '>Dados de cinema<': '>Film data<',
+    '>Cinema em Dados<': '>Cinema in Data<',
+    'Mostra com quem cada diretor mais filmou, em 8.488 filmes do mundo todo.': 'Shows who each director filmed with most, across 8,488 films from around the world.',
     '>Finanças pessoais<': '>Personal finance<',
     '>Sistemas distribuídos<': '>Distributed systems<',
     '>Observabilidade<': '>Observability<',
