@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="/css/artigo.css?v=4">
-<link rel="stylesheet" href="/css/lumiere.css?v=3">
+<link rel="stylesheet" href="/css/lumiere.css?v=4">
 <script>(function(d){d.classList.add("js");try{if(localStorage.getItem("modo")==="claro")d.dataset.modo="claro"}catch(e){}})(document.documentElement)</script>
 <script>
 (function () {
@@ -36,21 +36,22 @@
 <h1>The Lumière project</h1>
 <p class="lead" style="--i:1">Four tools that follow the image of a film in the order it is made: from pre-production to color grading. All of them run in the browser, without uploading files to a server, and use the same color library.</p>
 </div>
-<nav class="indice" aria-label="On this page"><a href="#central">Project hub</a><a href="#previs">3D Previs</a><a href="#continuidade">Continuity checker</a><a href="#analisador">Cinematography analyzer</a><a href="#lut">LUT Generator</a><a href="#projeto">One file for the whole project</a><a href="#caderno">Cinema notebook</a><a href="#padroes">Studio tools</a><a href="#cor-cinema">Cor Cinema</a></nav>
+<nav class="indice" aria-label="On this page"><a href="#central">Project hub</a><a href="#previs">3D Previs</a><a href="#continuidade">Continuity checker</a><a href="#analisador">Cinematography analyzer</a><a href="#lut">LUT Generator</a><a href="#projeto">One file for the whole project</a><a href="#caderno">Cinema notebook</a><a href="#padroes">Studio tools</a><a href="#cor-cinema">Cor Cinema</a><a href="#referencias">References</a></nav>
 <article class="artigo">
 <figure class="s"><nav class="dia" aria-label="The four tools"><div class="fichas"><a class="p" style="--i:0" href="#previs"><small>Pre-production</small>3D Previs</a><a class="p" style="--i:1" href="#continuidade"><small>On set</small>Continuity checker</a><a class="p" style="--i:2" href="#analisador"><small>Study</small>Cinematography analyzer</a><a class="p" style="--i:3" href="#lut"><small>Post-production</small>LUT Generator</a></div></nav></figure>
 
 <p class="etapa s">Start to finish</p>
 <h2 class="s" id="central">Project hub</h2>
 <p class="s">The hub is the starting point of Lumière. It gathers what was saved in the four tools and shows, shot by shot, what has been planned, checked, analyzed and graded.</p>
-<figure class="s larga"><img src="/projeto-lumiere/central.jpg" data-modos width="1440" height="900" alt="Hub with the shot board of the sample project: frame, continuity, palette and color of each shot"></figure>
+<figure class="s larga"><img src="/projeto-lumiere/central.jpg" data-modos width="1440" height="900" alt="Hub with the shot board of the sample project: frame, continuity, palette and color of each shot"><figcaption>Frames from <em>Metropolis</em> (1927), directed by Fritz Lang, with cinematography by Karl Freund and Günther Rittau.</figcaption></figure>
 <ul><li class="s"><b>Shot board</b> with the continuity, cinematography and color of each shot, and the look previewed on the Previs frame.</li><li class="s"><b>PDF production dossier</b>, with one page per shot to take to set.</li><li class="s"><b>Multiple projects</b> kept in the browser, with no account, and a sample project ready to explore.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/projetos.html">Open Lumière</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Code</a></p>
 
 <p class="etapa s">Pre-production</p>
 <h2 class="s" id="previs">3D Previs</h2>
 <p class="s">Before shooting, the crew needs to know what fits in the frame. Previs builds the set in 3D and shows the framing that a real lens and sensor produce.</p>
-<figure class="s larga"><img src="/projeto-lumiere/previs.jpg" data-modos width="1440" height="900" alt="Previs with the set view, the camera frustum and the 2.39:1 framing"></figure>
+<figure class="s larga"><img src="/projeto-lumiere/previs.jpg" data-modos width="1440" height="900" alt="Previs with a frame from Metropolis on the left and the same scene rebuilt in 3D on the right"><figcaption>Left, a frame from <em>Metropolis</em> (1927), directed by Fritz Lang. Right, the same scene rebuilt in Previs.</figcaption></figure>
+<p class="s">A scene can also start from a film. The <b>reference frame</b> sits next to the set, or on top of it, while the camera is adjusted. A 2026 study with ten participants, most of them filmmakers and creative professionals, found that simple 3D motion is often enough to test the pacing of a scene (<a href="#ref-1">Hu et al., 2026</a>).</p>
 <ul><li class="s"><b>Real cameras and lenses:</b> Alexa 35, Venice 2, V-Raptor, Signature and Cooke sets and 2x anamorphics.</li><li class="s"><b>Sunlight</b> by date, time and place, with golden and blue hour, including the Nordic summer, when the night barely gets dark.</li><li class="s"><b>Lighting plan:</b> setups such as three-point, Rembrandt and side window, the contrast ratio on the actor's face and a lighting diagram for the crew.</li><li class="s">Camera moves, a <b>PDF storyboard</b>, a shot list and a <b>shooting order</b> grouped by camera and lighting setup.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Previs-3D/">Open the tool</a><a href="https://github.com/anac-borba/Previs-3D">Code</a></p>
 
@@ -58,6 +59,7 @@
 <h2 class="s" id="continuidade">Continuity checker</h2>
 <p class="s">Between takes, a glass moves, a sleeve rides up, the light drops. The checker aligns both takes and points out what changed.</p>
 <figure class="s larga"><img src="/projeto-lumiere/continuidade.jpg" data-modos width="1440" height="900" alt="Two aligned takes with the differences marked" loading="lazy"></figure>
+<p class="s">In 2009, a study from Oxford compared the shots of finished films and found continuity errors that audiences had not listed yet (<a href="#ref-2">Pickup and Zisserman, 2009</a>). That method recognizes the people on screen and discounts their movement. The checker does not do this yet: if an actor moves between takes, the change is also listed.</p>
 <ul><li class="s"><b>Automatic alignment</b> and differences measured in <b>ΔE</b>, the color distance the eye perceives.</li><li class="s">It also compares <b>video takes</b>, at eight points in each one.</li><li class="s">In a test with 300 pairs of known changes, it found <b>94%</b> of them.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Comparador-de-Continuidade/">Open the tool</a><a href="https://github.com/anac-borba/Comparador-de-Continuidade">Code</a></p>
 
@@ -65,6 +67,7 @@
 <h2 class="s" id="analisador">Cinematography analyzer</h2>
 <p class="s">I built the analyzer to learn from the films I admire. It reads a frame or a clip and explains the cinematography choices behind it.</p>
 <figure class="s larga"><img src="/projeto-lumiere/analisador.jpg" data-modos width="1440" height="900" alt="Analyzer with a frame from The Phantom Carriage: thirds, subject on the left and light direction" loading="lazy"><figcaption>Frames from <em>The Phantom Carriage</em> (1921), by Victor Sjöström, cinematography by Julius Jaenzon.</figcaption></figure>
+<p class="s">Rhythm and scale say a lot about a film. In English-language films, the average shot lasted about 10 seconds in the 1930s and 1940s and less than 4 after 2000 (<a href="#ref-3">Cutting et al., 2011</a>). Another study, of six directors including Bergman, showed that shot length and scale help identify who directed a film (<a href="#ref-4">Svanera et al., 2018</a>). These numbers show tendencies, though, and do not replace the eye of the viewer (<a href="#ref-5">Flueckiger and Halter, 2020</a>).</p>
 <ul><li class="s"><b>Aspect ratio</b>, composition, palette, exposure and light direction, with <b>false color</b> and <b>Ansel Adams zones</b> over the frame.</li><li class="s">In a clip, it detects the <b>cuts</b> and builds the film’s <b>color script</b>.</li><li class="s">Measures the <b>editing rhythm</b>, finds the <b>silences</b> in the audio and estimates each <b>shot size</b> from the faces.</li><li class="s">It was evaluated on 400 frames with known values and 51 frames from 17 films. On the films, it got the tone right in 71% and the key in 75% of the test frames. Light direction is still only an estimate.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Analisador-de-Fotografia/">Open the tool</a><a href="https://github.com/anac-borba/Analisador-de-Fotografia">Code</a></p>
 
@@ -72,6 +75,7 @@
 <h2 class="s" id="lut">LUT Generator</h2>
 <p class="s">Color grading often starts from a reference image. The generator reproduces its colors and creates a LUT ready for DaVinci Resolve and Premiere.</p>
 <figure class="s larga"><img src="/projeto-lumiere/lut.jpg" data-modos width="1440" height="900" alt="LUT Generator applying the night-blue tint of a 1921 shot to another shot of the same film, in black and white" loading="lazy"><figcaption>Frames from <em>The Phantom Carriage</em> (1921), by Victor Sjöström, cinematography by Julius Jaenzon.</figcaption></figure>
+<p class="s">To copy the color of a reference, the generator uses the Monge-Kantorovitch transform, which changes colors as little as possible and treats both color axes together (<a href="#ref-6">Pitié and Kokaram, 2007</a>). Across 90 image pairs, it cut the error in the relation between colors by 29% and came closer to the reference in 63 of them, compared with the previous method of the project. The color differences in the library are checked against the ΔE2000 test data (<a href="#ref-7">Sharma et al., 2005</a>).</p>
 <ul><li class="s"><b>Camera log</b> input (ARRI LogC4, Sony S-Log3, RED, Panasonic) and <b>ACES</b>.</li><li class="s">Transforms checked against <b>OpenColorIO</b>: error below 0.1%.</li><li class="s">Exports <b>.cube</b>, <b>.3dl</b> and <b>ASC CDL</b>.</li><li class="s"><b>Black and white</b> lab with lens filters and <b>color film emulation</b>, with halation, grain and gate weave.</li></ul>
 <p class="links s"><a href="https://anac-borba.github.io/Gerador-de-LUT/">Open the tool</a><a href="https://github.com/anac-borba/Gerador-de-LUT">Code</a></p>
 <p class="s">The generator includes <b>Compositing</b>, the visual effects part of the project. You mark a point on the first frame, and the tool follows it through the video. With that movement recorded, it replaces the green screen with another image, which moves with the camera, and exports the result as video.</p>
@@ -97,6 +101,9 @@
 <h2 class="s" id="cor-cinema">Cor Cinema</h2>
 <p class="s">The color part of the four tools is a library of its own, published on npm and PyPI. It brings together camera log curves, ACES, LUTs, ASC CDL and ΔE2000, along with cut detection, palettes, film emulation, tracking and green screen.</p>
 <pre class="s larga" tabindex="0"><code><span class="l"><span class="k">$</span> npm install cor-cinema</span><span class="l"></span><span class="l"><span class="k">import</span> { imageStats, createTransfer, generateLut, toCube } <span class="k">from</span> <span class="n">'cor-cinema'</span></span><span class="l"><span class="k">const</span> look = <span class="f">createTransfer</span>(<span class="f">imageStats</span>(reference), <span class="f">imageStats</span>(frame))</span><span class="l"><span class="k">const</span> file = <span class="f">toCube</span>(<span class="f">generateLut</span>(look, <span class="n">33</span>))</span></code></pre>
+<h2 class="s" id="referencias">References</h2>
+<p class="s">Research that guided the tools and the limits described here.</p>
+<ol class="refs s"><li id="ref-1">Hu, E., Brudy, F., Ledo, D., Fitzmaurice, G. and Anderson, F. (2026). PrevizWhiz: Combining Rough 3D Scenes and 2D Video to Guide Generative Video Previsualization. CHI 2026. <a href="https://doi.org/10.1145/3772318.3790534">Read</a></li><li id="ref-2">Pickup, L. and Zisserman, A. (2009). Automatic retrieval of visual continuity errors in movies. CIVR 2009. <a href="https://doi.org/10.1145/1646396.1646406">Read</a></li><li id="ref-3">Cutting, J., Brunick, K., DeLong, J., Iricinschi, C. and Candan, A. (2011). Quicker, faster, darker: Changes in Hollywood film over 75 years. i-Perception, 2. <a href="https://doi.org/10.1068/i0441aap">Read</a></li><li id="ref-4">Svanera, M., Savardi, M., Signoroni, A., Kovács, A. B. and Benini, S. (2018). Who is the director of this movie? Automatic style recognition based on shot features. <a href="https://arxiv.org/abs/1807.09560">Read</a></li><li id="ref-5">Flueckiger, B. and Halter, G. (2020). Methods and Advanced Tools for the Analysis of Film Colors in Digital Humanities. Digital Humanities Quarterly, 14(4). <a href="https://digitalhumanities.org/dhq/vol/14/4/000500/000500.html">Read</a></li><li id="ref-6">Pitié, F. and Kokaram, A. (2007). The Linear Monge-Kantorovitch Linear Colour Mapping for Example-Based Colour Transfer. <a href="https://www.tara.tcd.ie/bitstreams/ee98044d-2ef3-46cf-9e56-ee567085cd24/download">Read</a></li><li id="ref-7">Sharma, G., Wu, W. and Dalal, E. (2005). The CIEDE2000 color-difference formula: Implementation notes, supplementary test data, and mathematical observations. Color Research &amp; Application, 30(1). <a href="https://doi.org/10.1002/col.20071">Read</a></li></ol>
 </article>
 </main>
 <footer class="fecho"><p class="s">The code for all four tools is on <a href="https://github.com/anac-borba">GitHub</a>.</p><a class="voltar s" style="--i:1" href="/en/">Back to the portfolio</a></footer>

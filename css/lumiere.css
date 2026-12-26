@@ -21,6 +21,7 @@ h2{font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1.1;letter-spaci
 .artigo ul{margin:0 0 1.6em}
 .artigo li{border:0;padding:0 0 14px 24px;position:relative}
 .artigo li:before{content:"";position:absolute;left:0;top:.78em;width:10px;height:1px;background:var(--tinta)}
+.refs{max-width:720px;margin:0;padding-left:1.4em;font-size:18px;line-height:1.5}.refs li{padding:0 0 14px 6px}.refs li:before{display:none}.refs li:target{color:var(--tinta)}
 .larga,.js .larga.s,.js .larga.s.v{width:100%;margin-left:0}
 .js .larga.s{transform:translateY(34px)}.js .larga.s.v{transform:none}
 figure img,.dia,pre,.fichas a,.fluxo span,code{border-radius:0}
