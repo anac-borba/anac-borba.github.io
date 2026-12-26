@@ -1,14 +1,16 @@
 :root{--fundo:#121315;--tinta:#eceef0;--texto:#d3d6d9;--suave:#adb1b6;--linha:#34373b;--placa:#1b1d20;--laranja:#eceef0;--azul:#adb1b6;--peca:#272a2e;--traco:#63676c;--traco2:#44474c;--quente:#34373b;--apagado:#93989e;--sublinha:#63676c}
 :root[data-modo=claro]{--fundo:#e4e6e8;--tinta:#121315;--texto:#24262a;--suave:#44474c;--linha:#c3c7cb;--placa:#f4f5f6;--laranja:#121315;--azul:#44474c;--peca:#d3d6d9;--traco:#83878c;--traco2:#a4a8ad;--quente:#cfd2d5;--apagado:#54575c;--sublinha:#83878c}
-body{font-family:Literata,Georgia,serif;font-size:20px;line-height:1.65}
-.topo,.meta,.indice,.etapa,figcaption,.links,.fecho,.dia,h1,h2{font-family:Jost,system-ui,sans-serif}
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/fonts/instrument-sans-italica.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+body{font-family:"Instrument Sans",system-ui,sans-serif;font-size:20px;line-height:1.65}
+.topo,.meta,.indice,.etapa,figcaption,.links,.fecho,.dia,h1,h2{font-family:inherit}
 .topo{position:static;font-size:16px;padding-block:24px}
 main{display:grid;grid-template-columns:minmax(0,1fr);gap:0 64px;max-width:1400px;margin:0 auto;padding:0 clamp(22px,4vw,56px)}
 .abertura{margin:0;background:#08090a}
 .abertura img{display:block;margin:0 auto;max-width:100%;max-height:78vh;width:auto;height:auto}
 .abre{min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 64px;align-items:end;text-align:left;padding:clamp(56px,11vh,120px) 0 clamp(48px,8vh,88px)}
-h1{font-weight:400;font-size:clamp(46px,7.4vw,104px);line-height:1;letter-spacing:-.03em}
-h2{font-weight:400;font-size:clamp(32px,3.4vw,46px);line-height:1.1;letter-spacing:-.015em;margin-top:2.6em}
+h1{font-weight:500;font-size:clamp(46px,7.4vw,104px);line-height:1;letter-spacing:-.045em}
+h2{font-weight:500;font-size:clamp(32px,3.4vw,46px);line-height:1.1;letter-spacing:-.03em;margin-top:2.6em}
 .lead{margin:0;font-size:clamp(20px,1.8vw,24px);line-height:1.45;color:var(--texto);text-wrap:pretty}
 .artigo{width:100%;margin:0;padding:0}
 .artigo>p,.artigo>ul{max-width:720px}
