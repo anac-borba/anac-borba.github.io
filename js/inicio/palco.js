@@ -7,7 +7,7 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)')
 const liso = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 const mistura = (a, b, t) => a + (b - a) * t
 const N = PROJETOS.length
-const TAMANHO = { monitor: 1.05, defesas: 0.7 }
+const TAMANHO = { monitor: 1.05, armazem: 0.84, defesas: 0.7 }
 const PRETO = new THREE.Color('#0a0a0a')
 
 export function palco() {

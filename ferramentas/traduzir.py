@@ -10,10 +10,10 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 TEXTOS = {
     'Ana Clara Alcântara · Portfólio': 'Ana Clara Alcântara · Portfolio',
-    'Projetos de Ana Clara Alcântara em cinema, sistemas distribuídos, linguagens de programação e inteligência artificial: Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.':
-        'Projects by Ana Clara Alcântara in film, distributed systems, programming languages and artificial intelligence: Cora, Lumière, Render Farm, KV Raft, Espiral, Error Monitor and Corpora.',
-    'Engenharia de Computação. Projetos de finanças, cinema, sistemas distribuídos, linguagens de programação e IA, todos com testes e documentação.':
-        'Computer Engineering. Projects in finance, film, distributed systems, programming languages and AI, all with tests and documentation.',
+    'Projetos de Ana Clara Alcântara em cinema, arquitetura de dados, sistemas distribuídos, linguagens de programação e inteligência artificial: Armazém de Dados, Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.':
+        'Projects by Ana Clara Alcântara in film, data architecture, distributed systems, programming languages and artificial intelligence: Data Warehouse, Cora, Lumière, Render Farm, KV Raft, Espiral, Error Monitor and Corpora.',
+    'Engenharia de Computação. Projetos de cinema, dados, finanças, sistemas distribuídos, linguagens de programação e IA, todos com testes e documentação.':
+        'Computer Engineering. Projects in film, data, finance, distributed systems, programming languages and AI, all with tests and documentation.',
     'img/previa/portfolio.jpg': 'img/previa/portfolio-en.jpg',
     'content="Ana Clara Alcântara, portfólio de Engenharia de Computação"': 'content="Ana Clara Alcântara, Computer Engineering portfolio"',
     '<meta property="og:locale" content="pt_BR">': '<meta property="og:locale" content="en_US">',
@@ -21,6 +21,9 @@ TEXTOS = {
     '>Cinema<': '>Film<',
     '>Linguagem de programação<': '>Programming language<',
     '>Banco de dados<': '>Database<',
+    '>Arquitetura de dados<': '>Data architecture<',
+    '>Armazém de Dados<': '>Data Warehouse<',
+    'Junta os dados de quatro projetos e mostra em painéis o que nenhum responde sozinho.': 'Brings together data from four projects and shows in dashboards what none can answer alone.',
     '>Finanças pessoais<': '>Personal finance<',
     '>Sistemas distribuídos<': '>Distributed systems<',
     '>Observabilidade<': '>Observability<',

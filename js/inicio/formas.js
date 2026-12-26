@@ -4,6 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export const PROJETOS = [
   { id: 'lumiere', fundo: '#ff4f2e', tinta: '#170400' },
   { id: 'espiral', fundo: '#ffb21f', tinta: '#1b0b00' },
+  { id: 'armazem', fundo: '#c3ee3c', tinta: '#141c00' },
   { id: 'kvraft', fundo: '#bfaeff', tinta: '#0c0530' },
   { id: 'cora', fundo: '#7cc8ff', tinta: '#001a2e' },
   { id: 'renderfarm', fundo: '#1d2cf0', tinta: '#ffffff' },
@@ -82,6 +83,22 @@ const fazer = {
     n.forEach(([c, r, h, y]) => { const m = malha(disco(r, h, 0.13), mat(c)); m.position.y = y; g.add(m) })
     const d = malha(new THREE.SphereGeometry(1, 96, 64, 0, Math.PI * 2, 0, Math.PI / 2), mat('#f0243a')); d.scale.y = 0.92; d.position.y = 0.02; g.add(d)
     g.rotation.set(0.55, 0.35, 0)
+  },
+  armazem(g) {
+    const ferro = '#1d2cf0', larg = 3.3, fundo = 1.15
+    for (const x of [-1, 1]) for (const z of [-1, 1]) { const p = bloco(g, 0.2, 3.7, 0.2, ferro, 0.07); p.position.set(x * larg / 2, 0, z * fundo / 2) }
+    ;[-1.55, -0.3, 0.95].forEach(y => { bloco(g, larg + 0.36, 0.16, fundo + 0.3, ferro, 0.07).position.y = y })
+    const andares = [
+      [[-1.05, 0.85, 0.72, '#ff94bd'], [-0.05, 0.92, 0.95, '#ffffff'], [1.0, 0.9, 0.62, '#5a22d6']],
+      [[-0.95, 1.05, 0.88, '#7cc8ff'], [0.2, 0.86, 0.66, '#ff4f2e'], [1.12, 0.7, 0.96, '#ffffff']],
+      [[-1.1, 0.72, 0.6, '#ffffff'], [-0.18, 0.86, 0.86, '#ff94bd'], [0.95, 1.05, 0.7, '#7cc8ff']]
+    ]
+    andares.forEach((caixas, k) => caixas.forEach(([x, w, h, c]) => {
+      const sai = c === '#ff4f2e' ? 0.75 : 0
+      bloco(g, w, h, 0.95, c, 0.12).position.set(x, -1.47 + k * 1.25 + h / 2, sai)
+      const fita = bloco(g, 0.16, h + 0.02, 0.97, '#ffc93c', 0.04); fita.position.set(x, -1.47 + k * 1.25 + h / 2, sai)
+    }))
+    g.rotation.set(0.3, -0.5, 0)
   },
   corpora(g) {
     const cores = ['#eafff6', '#bfaeff', '#7cc8ff', '#eafff6', '#ffc93c', '#ff94bd', '#bfaeff', '#eafff6', '#7cc8ff']
