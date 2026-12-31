@@ -48,6 +48,7 @@ TEXTOS = {
     '>Abrir<': '>Open<',
     '>Código<': '>Code<',
     '>Artigo<': '>Article<',
+    '>Vídeo<': '>Video<',
     'href="curriculo-ana-clara-alcantara.pdf">Currículo<': 'href="resume-ana-clara-alcantara.pdf">Résumé<',
     'aria-label="Forma de ver os projetos"': 'aria-label="How to view the projects"',
     '>Faixa<': '>Ribbon<',
@@ -71,6 +72,7 @@ def main():
         en = en.replace(pt, ing)
     en = re.sub(r'(src|href|poster)="(img/|video/|fonts/|curriculo-|resume-)', r'\1="../\2', en)
     en = re.sub(r'srcset="([^"]+)"', lambda m: 'srcset="' + re.sub(r'(^|, )(img/)', r'\1../\2', m[1]) + '"', en)
+    en = re.sub(r'"\.\./video/(?!espiral)(\w+)\.mp4"', r'"../video/\1-en.mp4"', en)
     en = en.replace('href="/projeto-lumiere/"', 'href="/en/projeto-lumiere/"')
     en = en.replace('url(fonts/', 'url(../fonts/')
     en = en.replace('"url": "https://anac-borba.github.io/"', '"url": "https://anac-borba.github.io/en/"')
