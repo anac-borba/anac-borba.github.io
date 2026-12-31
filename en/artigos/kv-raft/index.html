@@ -75,6 +75,7 @@
 <p class="s">Testing specific cases does not prove the system is right in every situation. The property a database like this needs is called <em>linearizability</em>: it has to behave as if there were a single copy of the data and each operation took effect at some instant between the request and the response. To check it, I wrote a checker based on the Wing and Gong algorithm, the same one used by tools such as Porcupine and Knossos. It looks for an order of the operations that explains every response and backtracks when a choice does not work.</p>
 <p class="s">In the test, several clients run operations at the same time while the leader is isolated, nodes crash and the network heals. At the end, about 3,000 operations go through the checker. To find out whether the test really caught bugs, I broke the code on purpose by removing the leadership check from reads. In the first version the test still passed, because the simulated clients always talked to the newest leader, while a real client can end up talking to an old leader that was cut off. Once I made the clients behave like real ones, the broken code failed on every run.</p>
 <p class="s">The checker also showed me a problem I had not foreseen. If a client retried a request after a timeout and the original request was already in the log, the operation would be applied twice. Now each request carries the client's identity and a sequence number, and repeats are ignored.</p>
+<p class="s">It still needed a second opinion, because the checker is mine and a mistake of mine could be in both the checker and the database. Every week, <a href="https://jepsen.io">Jepsen</a>, which has found bugs in well-known databases, tests the real programs on five machines while it kills nodes, freezes processes and cuts the network. It then receives a version with a bug added on purpose and has to reject it. So far it has passed the right one and failed the broken one.</p>
 
 <h2 class="s" id="replacing-nodes-while-the-cluster-runs">Replacing nodes while the cluster runs</h2>
 <p class="s">In production, machines are replaced all the time, and stopping the database to do it is not acceptable. I implemented single-server membership changes, described in the Raft dissertation. The cluster configuration is a log entry and takes effect as soon as it reaches each node's log. A new node starts empty, receives everything from the leader and only starts voting after it joins the configuration. If the leader is removed, it stays until its own removal is committed and then steps down.</p>
@@ -94,6 +95,6 @@
 </article>
 </main>
 <footer class="fecho"><p class="s">The code is on <a href="https://github.com/anac-borba/kv-raft">GitHub</a>, with the <a href="https://github.com/anac-borba/kv-raft/tree/main/docs/decisoes">technical decisions</a> written down. You can take nodes down in the <a href="https://anac-borba.github.io/kv-raft/">demo</a>.</p><a class="voltar s" style="--i:1" href="/en/">Back to the portfolio</a></footer>
-<script src="/css/artigo.js?v=4"></script>
+<script src="/css/artigo.js?v=5"></script>
 </body>
 </html>

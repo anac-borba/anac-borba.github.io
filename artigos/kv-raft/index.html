@@ -75,6 +75,7 @@
 <p class="s">Testar casos específicos não garante que o sistema esteja certo em todas as situações. A propriedade que um banco como esse precisa ter se chama <em>linearizabilidade</em>: ele deve se comportar como se existisse uma única cópia dos dados e cada operação acontecesse em um instante entre o pedido e a resposta. Para verificar isso, escrevi um verificador com o algoritmo de Wing e Gong, o mesmo usado por ferramentas como o Porcupine e o Knossos. Ele procura uma ordem para as operações que explique todas as respostas e volta atrás quando uma escolha não funciona.</p>
 <p class="s">No teste, vários clientes fazem operações ao mesmo tempo enquanto o líder é isolado, nós caem e a rede volta ao normal. No fim, cerca de 3 mil operações passam pelo verificador. Para saber se o teste realmente encontrava erros, quebrei o código de propósito, tirando a confirmação de liderança das leituras. Na primeira versão, o teste passou mesmo assim, porque os clientes simulados sempre falavam com o líder mais recente, enquanto um cliente real pode acabar falando com um líder antigo que ficou isolado. Quando ajustei os clientes para se comportarem como os reais, o código quebrado passou a falhar em todas as execuções.</p>
 <p class="s">O verificador também me mostrou um problema que eu não tinha previsto. Se um cliente repetisse um pedido depois de esgotar o tempo de espera e o pedido original já estivesse no log, a operação seria aplicada duas vezes. Agora cada pedido leva a identificação do cliente e um número de sequência, e as repetições são ignoradas.</p>
+<p class="s">Faltava uma segunda opinião, porque o verificador é meu e um engano meu poderia estar nele e no banco. Toda semana, o <a href="https://jepsen.io">Jepsen</a>, que já achou defeitos em bancos conhecidos, testa os programas de verdade em cinco máquinas enquanto mata nós, congela processos e corta a rede. Depois ele recebe uma versão com um defeito colocado de propósito e precisa reprovar. Até agora, aprovou a certa e reprovou a errada.</p>
 
 <h2 class="s" id="trocar-os-nos-com-o-cluster-rodando">Trocar nós com o cluster funcionando</h2>
 <p class="s">Em produção, máquinas são trocadas com frequência, e parar o banco para isso não é aceitável. Implementei a mudança de membros de um nó por vez, descrita na tese do Raft. A configuração do cluster é uma entrada do log e passa a valer assim que chega ao log de cada nó. Um nó novo começa vazio, recebe tudo do líder e só passa a votar depois de entrar na configuração. Se o líder for removido, ele continua no cargo até confirmar a própria saída e então se afasta.</p>
@@ -94,6 +95,6 @@
 </article>
 </main>
 <footer class="fecho"><p class="s">O código está no <a href="https://github.com/anac-borba/kv-raft">GitHub</a>, com as <a href="https://github.com/anac-borba/kv-raft/tree/main/docs/decisoes">decisões técnicas</a> registradas. Você pode derrubar nós na <a href="https://anac-borba.github.io/kv-raft/">demonstração</a>.</p><a class="voltar s" style="--i:1" href="/">Voltar ao portfólio</a></footer>
-<script src="/css/artigo.js?v=4"></script>
+<script src="/css/artigo.js?v=5"></script>
 </body>
 </html>

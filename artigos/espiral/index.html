@@ -75,8 +75,8 @@
 <p class="s">No playground, o programa vira uma escrita de linhas finas e irregulares que se fecha em espiral. Cada instrução é um cruzamento dos fios, e cada bloco abre uma espiral menor a partir dele, como nas conversas nomai. O traço é sorteado a partir do código, então o mesmo programa dá sempre o mesmo desenho, e os trechos acendem na ordem em que ele é executado.</p>
 
 <h2 class="s" id="compilar-para-webassembly">Compilar para WebAssembly</h2>
-<p class="s">A máquina virtual é boa para pausar e registrar cada passo, mas é lenta em contas pesadas. Por isso escrevi um segundo compilador, que transforma números, textos, listas, objetos e ciclos diretamente em WebAssembly binário, também sem bibliotecas. O compilador escreve cada byte do módulo, incluindo tipos, funções, laços e uma área de memória para os textos exibidos. Os erros que a máquina virtual detecta, como divisão por zero e laço infinito, continuam sendo detectados, com a mesma mensagem.</p>
-<p class="s">O que ainda não pode ser compilado, como sinais e valores quânticos, é recusado com uma explicação e continua rodando na máquina virtual. Os testes executam cada programa nos dois modos e exigem a mesma saída. Nas medições no Node, a versão em WebAssembly ficou de 16 a 96 vezes mais rápida, conforme o programa. No playground, o botão "WebAssembly" executa o programa das duas formas e mostra os dois tempos.</p>
+<p class="s">A máquina virtual é boa para pausar e registrar cada passo, mas é lenta em contas pesadas. Por isso escrevi um segundo compilador, que transforma números, textos, listas, objetos, ciclos, funções e o tratamento de erros diretamente em WebAssembly binário, também sem bibliotecas. O compilador escreve cada byte do módulo, incluindo tipos, funções, laços e uma área de memória para os textos exibidos. Os erros que a máquina virtual detecta, como divisão por zero e laço infinito, continuam sendo detectados, com a mesma mensagem.</p>
+<p class="s">O que ainda não pode ser compilado, como sinais e valores quânticos, é recusado com uma explicação e continua rodando na máquina virtual. Os testes executam cada programa nos dois modos e exigem a mesma saída. Nas medições no Node, a versão em WebAssembly ficou de 16 a 160 vezes mais rápida, conforme o programa. A exceção é o programa que passa o tempo todo tratando erros, em que os dois levam quase o mesmo tempo. No playground, o botão "WebAssembly" executa o programa das duas formas e mostra os dois tempos.</p>
 <figure class="s"><div class="dia"><div class="barra"><span>Máquina virtual</span><div><i class="p" style="width:78%"></i>106 ms</div><span>WebAssembly</span><div class="r"><i class="p" style="--i:4;width:1.2%;min-width:3px"></i>1,6 ms</div></div></div><figcaption>Tempo para calcular <code>fib(25)</code> de forma recursiva, medido no Node 22.</figcaption></figure>
 
 <h2 class="s" id="ferramentas-em-volta">Ferramentas em volta</h2>
@@ -93,6 +93,6 @@
 </article>
 </main>
 <footer class="fecho"><p class="s">O código está no <a href="https://github.com/anac-borba/Espiral">GitHub</a>, com as <a href="https://github.com/anac-borba/Espiral/tree/main/docs/decisoes">decisões técnicas</a> registradas. Você pode testá-la no <a href="https://anac-borba.github.io/Espiral/">playground</a>.</p><a class="voltar s" style="--i:1" href="/">Voltar ao portfólio</a></footer>
-<script src="/css/artigo.js?v=4"></script>
+<script src="/css/artigo.js?v=5"></script>
 </body>
 </html>
