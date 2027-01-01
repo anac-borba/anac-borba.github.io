@@ -40,7 +40,10 @@ PT = {
     ],
     "outros": ("Outros no portfólio", [("Cora", SITE + "Cora/"), ("Projeto Lumière", SITE + "projeto-lumiere/"), ("Cinema em Dados", SITE + "cinema-em-dados/"), ("Render Farm", SITE + "render-farm/")]),
     "aberto": ("Pull request nº 2382, em revisão", "Documentação das transformações integradas da biblioteca de cor padrão da indústria do cinema."),
-    "cursos": [("MongoDB", "dez. 2026", "Basics for Students, Relational to Document Model e Schema Design Patterns and Anti-patterns."), ("Google Cloud, Amazon Web Services (AWS) e Databricks", "dez. 2026", "Derive Insights from BigQuery Data, AWS Knowledge: Cloud Essentials e Databricks Fundamentals Accreditation.")],
+    "cursos": [("Oracle", "Agentic AI Foundations Associate (jan. 2027)"),
+               ("Neo4j", "Graph Data Science (dez. 2026) e Neo4j &amp; Generative AI (jan. 2027)"),
+               ("Google Cloud, AWS e Databricks", "Derive Insights from BigQuery Data, AWS Knowledge: Cloud Essentials e Databricks Fundamentals Accreditation (dez. 2026)"),
+               ("MongoDB", "Basics for Students, Relational to Document Model e Schema Design Patterns (dez. 2026)")],
     "formacao": ("Bacharelado em Engenharia de Computação — UFG", "2025 – 2030 (previsão)"),
     "habilidades": [("Programação", "Python, SQL, TypeScript, JavaScript, Go, C, HTML, CSS"), ("Dados", "Modelagem dimensional, dbt, DuckDB, Dagster, Apache Iceberg, Apache Kafka, MySQL, testes de qualidade de dados"),
                     ("Back-end e web", "Node.js, FastAPI, APIs REST, AWS (Lambda, SQS, DynamoDB), React, WebAssembly"),
@@ -66,7 +69,10 @@ EN = {
     ],
     "outros": ("Also on my portfolio", [("Cora", SITE + "Cora/"), ("The Lumière Project", SITE + "projeto-lumiere/"), ("Cinema in Data", SITE + "cinema-em-dados/"), ("Render Farm", SITE + "render-farm/")]),
     "aberto": ("Pull request #2382, under review", "Documentation of the built-in color transforms of the film industry’s standard color library."),
-    "cursos": [("MongoDB", "Dec 2026", "Basics for Students, Relational to Document Model, and Schema Design Patterns and Anti-patterns."), ("Google Cloud, Amazon Web Services (AWS), and Databricks", "Dec 2026", "Derive Insights from BigQuery Data, AWS Knowledge: Cloud Essentials, and Databricks Fundamentals Accreditation.")],
+    "cursos": [("Oracle", "Agentic AI Foundations Associate (Jan 2027)"),
+               ("Neo4j", "Graph Data Science (Dec 2026) and Neo4j &amp; Generative AI (Jan 2027)"),
+               ("Google Cloud, AWS, and Databricks", "Derive Insights from BigQuery Data, AWS Knowledge: Cloud Essentials, and Databricks Fundamentals Accreditation (Dec 2026)"),
+               ("MongoDB", "Basics for Students, Relational to Document Model, and Schema Design Patterns (Dec 2026)")],
     "formacao": ("B.Sc. in Computer Engineering — Federal University of Goiás (UFG)", "2025 – 2030 (expected)"),
     "habilidades": [("Programming", "Python, SQL, TypeScript, JavaScript, Go, C, HTML, CSS"), ("Data", "Dimensional modeling, dbt, DuckDB, Dagster, Apache Iceberg, Apache Kafka, MySQL, data quality testing"),
                     ("Back end and web", "Node.js, FastAPI, REST APIs, AWS (Lambda, SQS, DynamoDB), React, WebAssembly"),
@@ -85,7 +91,7 @@ def pagina(c: dict) -> str:
     cargo, quando, feitos = c["experiencia"]
     projetos = "".join(f"<div class=item>{linha(n, t, u)}<ul><li>{d}</li></ul></div>" for n, u, t, d in c["projetos"])
     outros = ", ".join(f'<a href="{u}">{n}</a>' for n, u in c["outros"][1])
-    cursos = "".join(f"<div class=item>{linha(n, q)}<ul><li>{d}</li></ul></div>" for n, q, d in c["cursos"])
+    cursos = "".join(f"<p><b>{n}</b>: {x}</p>" for n, x in c["cursos"])
     habilidades = "".join(f"<p><b>{n}</b>: {x}</p>" for n, x in c["habilidades"])
     i = c["idiomas"]
     return f"""<!doctype html><html lang="{c['lang']}"><meta charset=utf-8><title>{c['titulo']}</title><style>{ESTILO}</style>
@@ -95,7 +101,7 @@ def pagina(c: dict) -> str:
 <h2>{s[1]}</h2>{linha(cargo, quando)}<ul>{''.join(f'<li>{x}</li>' for x in feitos)}</ul>
 <h2>{s[2]}</h2>{projetos}<p class=outros><b>{c['outros'][0]}</b>: {outros}.</p>
 <h2>{s[3]}</h2>{linha('OpenColorIO — Academy Software Foundation', c['aberto'][0], 'https://github.com/AcademySoftwareFoundation/OpenColorIO/pull/2382')}<ul><li>{c['aberto'][1]}</li></ul>
-<h2>{s[4]}</h2>{cursos}
+<h2>{s[4]}</h2><div class=hab>{cursos}</div>
 <h2>{s[5]}</h2>{linha(*c['formacao'])}
 <h2>{s[6]}</h2><div class=hab>{habilidades}<p><b>{i[0]}</b>: {i[1]}<a href="https://cert.efset.org/pt/GYD36t">{i[2]}</a>)</p></div>"""
 
