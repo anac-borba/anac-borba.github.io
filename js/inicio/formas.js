@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 export const PROJETOS = [
   { id: 'lumiere', fundo: '#ff4f2e', tinta: '#170400' },
+  { id: 'sidereus', fundo: '#14225c', tinta: '#ffffff' },
   { id: 'espiral', fundo: '#ffb21f', tinta: '#1b0b00' },
   { id: 'armazem', fundo: '#c3ee3c', tinta: '#141c00' },
   { id: 'cinema', fundo: '#7d1238', tinta: '#ffe9ee' },
@@ -44,6 +45,15 @@ const fazer = {
       const x = -1.55 + i * 0.66, y = -1.22 + Math.sin(i * 0.8) * 0.2, q = malha(new RoundedBoxGeometry(0.62, 0.82, 0.16, 8, 0.075), mat(cores[i]))
       q.position.set(x, y, 0.75); q.rotation.z = Math.cos(i * 0.8) * 0.22; g.add(q)
     }
+  },
+  sidereus(g) {
+    g.add(malha(new THREE.SphereGeometry(1.35, 96, 64), mat('#ffb21f')))
+    const orbita = (r, grosso, cor) => { const o = malha(new THREE.TorusGeometry(r, grosso, 24, 200), mat(cor)); o.rotation.x = Math.PI / 2; g.add(o) }
+    orbita(1.98, 0.055, '#7cc8ff'); orbita(2.5, 0.055, '#bfaeff')
+    for (const [r, a, tam, cor] of [[1.98, 1.2, 0.34, '#0c0530'], [2.5, 3.5, 0.3, '#ff94bd'], [2.5, 0.15, 0.24, '#ff4f2e']]) {
+      const q = malha(new THREE.SphereGeometry(tam, 64, 48), mat(cor)); q.position.set(Math.cos(a) * r, 0, Math.sin(a) * r); g.add(q)
+    }
+    g.rotation.set(0.42, 0, -0.3)
   },
   espiral(g) {
     const c = new Tubo(t => { const a = t * Math.PI * 5.4, r = 0.22 + t * 1.72; return [Math.cos(a) * r, Math.sin(a) * r, (1 - t) * 0.9] })

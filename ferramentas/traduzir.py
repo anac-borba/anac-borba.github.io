@@ -10,8 +10,8 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 
 TEXTOS = {
     'Ana Clara Alcântara · Portfólio': 'Ana Clara Alcântara · Portfolio',
-    'Projetos de Ana Clara Alcântara em cinema, arquitetura de dados, sistemas distribuídos, linguagens de programação e inteligência artificial: Armazém de Dados, Cinema em Dados, Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.':
-        'Projects by Ana Clara Alcântara in film, data architecture, distributed systems, programming languages and artificial intelligence: Data Warehouse, Cinema in Data, Cora, Lumière, Render Farm, KV Raft, Espiral, Error Monitor and Corpora.',
+    'Projetos de Ana Clara Alcântara em cinema, arquitetura de dados, sistemas distribuídos, linguagens de programação, astronomia e inteligência artificial: Sidereus, Armazém de Dados, Cinema em Dados, Cora, Lumière, Render Farm, KV Raft, Espiral, Monitor de Erros e Corpora.':
+        'Projects by Ana Clara Alcântara in film, data architecture, distributed systems, programming languages, astronomy and artificial intelligence: Sidereus, Data Warehouse, Cinema in Data, Cora, Lumière, Render Farm, KV Raft, Espiral, Error Monitor and Corpora.',
     'Engenharia de Computação. Projetos de cinema, dados, finanças, sistemas distribuídos, linguagens de programação e IA, todos com testes e documentação.':
         'Computer Engineering. Projects in film, data, finance, distributed systems, programming languages and AI, all with tests and documentation.',
     'img/previa/portfolio.jpg': 'img/previa/portfolio-en.jpg',
@@ -19,6 +19,9 @@ TEXTOS = {
     '<meta property="og:locale" content="pt_BR">': '<meta property="og:locale" content="en_US">',
     '"jobTitle": "Estudante de Engenharia de Computação"': '"jobTitle": "Computer Engineering student"',
     '>Cinema<': '>Film<',
+    '>Astronomia<': '>Astronomy<',
+    'Procura planetas em outras estrelas com os dados da NASA e mostra por que acredita em cada um.': 'Searches for planets around other stars in NASA data and shows why it believes in each one.',
+    'Python, processamento de sinais, JavaScript': 'Python, signal processing, JavaScript',
     '>Linguagem de programação<': '>Programming language<',
     '>Banco de dados<': '>Database<',
     '>Arquitetura de dados<': '>Data architecture<',
