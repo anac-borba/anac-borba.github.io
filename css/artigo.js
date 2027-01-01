@@ -66,6 +66,11 @@ if (tela.dataset.forma === 'espiral') {
     grao(Math.cos(a) * r, Math.sin(a) * r, .7 + rnd() * .9, .25 + rnd() * .45, o, 0); }
   for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6 + .13; for (let i = 0; i < 620; i++) { const r = .17 + .67 * rnd(), s = rnd() < .2 ? .03 : .007; grao(Math.cos(a) * r + gs() * s, Math.sin(a) * r + gs() * s, .7 + rnd() * .8, .2 + rnd() * .4, .3 + r * .4, 0); } }
   for (let i = 0; i < 1400; i++) { const x = rnd() * 2.6 - 1.3, y = -.95 + gs() * .05 + Math.sin(x * 6) * .03; grao(x, y, .7 + rnd() * .7, .1 + rnd() * .25, .9, 0); }
+} else if (tela.dataset.forma === 'sistema') {
+  const gira = (x, y) => [x * .95 + y * .31, y * .95 - x * .31], disco = (x, y, r, n, o, c) => { for (let i = 0; i < n; i++) { const t = rnd() * 6.2832, b = rnd() < .45, s = b ? r + gs() * .006 : r * Math.sqrt(rnd()); grao(x + Math.cos(t) * s, y + Math.sin(t) * s, .7 + rnd() * .9, (b ? .45 : .2) + rnd() * .45, o, c); } };
+  disco(0, 0, .36, 5200, .04, 2);
+  for (const [r, n, o] of [[.56, 1700, .35], [.78, 2100, .6], [1.02, 2500, .85]]) for (let i = 0; i < n; i++) { const t = rnd() * 6.2832; if (Math.sin(t) > 0 && Math.abs(Math.cos(t) * r) < .36) continue; const [x, y] = gira(Math.cos(t) * r, Math.sin(t) * r * .3), s = rnd() < .2 ? .02 : .005; grao(x + gs() * s, y + gs() * s, .7 + rnd() * .8, .22 + rnd() * .4, o, 0); }
+  for (const [r, a, d, o] of [[.56, 5.1, .07, .4], [.78, 3.4, .055, .65], [1.02, .25, .085, .9]]) { const [x, y] = gira(Math.cos(a) * r, Math.sin(a) * r * .3); disco(x, y, d, 900, o, 1); }
 } else if (tela.dataset.forma === 'modelo') {
   const caixa = (x, y, w, h, n, o, c, a) => { for (let i = 0; i < n; i++) { const borda = rnd() < .66, t = rnd() * 4, f = rnd() * 2 - 1, g = rnd() < .03;
     const [u, v] = !borda ? [f, rnd() * 2 - 1] : t < 1 ? [f, -1] : t < 2 ? [f, 1] : t < 3 ? [-1, f] : [1, f];
