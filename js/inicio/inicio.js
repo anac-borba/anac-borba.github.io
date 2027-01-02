@@ -1,6 +1,7 @@
-import { PROJETOS } from './dados.js?v=3'
-import { faixa } from './faixa.js?v=3'
-import { palco } from './palco.js?v=3'
+import { PROJETOS } from './dados.js?v=4'
+import { faixa } from './faixa.js?v=4'
+import { lista } from './lista.js?v=4'
+import { palco } from './palco.js?v=4'
 
 const $ = s => document.querySelector(s), raiz = document.documentElement
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -12,17 +13,22 @@ document.querySelectorAll('[data-onda]').forEach(a => {
   a.innerHTML = [...t].map((c, k) => `<i aria-hidden="true" style="--k:${k}">${c}</i>`).join('')
 })
 
-let um, dois
+const MODOS = { faixa: ['#faixa', faixa], formas: ['#palco', palco], lista: ['#lista', lista] }, prontos = {}
 function mostrar() {
-  const pedido = location.hash.slice(1), projeto = PROJETOS.findIndex(p => p.id === pedido), versao = pedido === 'formas' || pedido === 'faixa' ? pedido : guardar(localStorage) || 'faixa', formas = versao === 'formas'
+  const pedido = location.hash.slice(1), projeto = PROJETOS.findIndex(p => p.id === pedido), antes = guardar(localStorage)
+  const versao = MODOS[pedido] ? pedido : MODOS[antes] ? antes : 'faixa'
   guardar(localStorage, versao)
-  $('#faixa').hidden = formas
-  $('#palco').hidden = !formas
-  $('#b-faixa').setAttribute('aria-pressed', !formas)
-  $('#b-formas').setAttribute('aria-pressed', formas)
+  for (const [nome, [alvo]] of Object.entries(MODOS)) {
+    $(alvo).hidden = nome !== versao
+    $('#b-' + nome).setAttribute('aria-pressed', nome === versao)
+    if (nome !== versao) prontos[nome]?.ligar(false)
+  }
   raiz.style.setProperty('--menu', '#fff')
-  if (formas) { scrollTo(0, 0); dois ??= palco(); um?.ligar(false); dois.ligar(true) } else { um ??= faixa(); dois?.ligar(false); um.ligar(true) }
-  if (projeto >= 0) (formas ? dois : um).ir(projeto)
+  raiz.dataset.ver = versao
+  if (versao !== 'faixa') scrollTo(0, 0)
+  prontos[versao] ??= MODOS[versao][1]()
+  prontos[versao].ligar(true)
+  if (projeto >= 0) prontos[versao].ir(projeto)
 }
 
 function entrar() {
@@ -43,8 +49,7 @@ try {
   if (!document.createElement('canvas').getContext('webgl2')) throw new Error('WebGL indisponível')
   raiz.classList.add('tresd')
   mostrar()
-  $('#b-faixa').onclick = () => { location.hash = 'faixa' }
-  $('#b-formas').onclick = () => { location.hash = 'formas' }
+  for (const nome of Object.keys(MODOS)) $('#b-' + nome).onclick = () => { location.hash = nome }
   addEventListener('hashchange', mostrar)
   window.inicioPronto = true
   if (guardar(sessionStorage) || PROJETOS.some(p => p.id === location.hash.slice(1))) raiz.classList.remove('carrega')
