@@ -1,6 +1,6 @@
-import { PROJETOS } from './dados.js'
-import { faixa } from './faixa.js'
-import { palco } from './palco.js'
+import { PROJETOS } from './dados.js?v=3'
+import { faixa } from './faixa.js?v=3'
+import { palco } from './palco.js?v=3'
 
 const $ = s => document.querySelector(s), raiz = document.documentElement
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches

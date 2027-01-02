@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { PROJETOS } from './dados.js'
+import { PROJETOS } from './dados.js?v=3'
 
 const N = PROJETOS.length
 const calmo = matchMedia('(prefers-reduced-motion: reduce)')

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { forma, luzes } from './formas.js'
-import { PROJETOS } from './dados.js'
+import { forma, luzes } from './formas.js?v=3'
+import { PROJETOS } from './dados.js?v=3'
 
 const calmo = matchMedia('(prefers-reduced-motion: reduce)')
 const liso = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
