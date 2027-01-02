@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How I built a data warehouse that answers what no system knew · Ana Clara Alcântara</title>
-<meta name="description" content="Contracts, a star schema, history and tests that get tested: how I built the Data Warehouse with DuckDB and dbt.">
-<meta property="og:title" content="How I built a data warehouse that answers what no system knew">
-<meta property="og:description" content="Contracts, a star schema, history and tests that get tested: how I built the Data Warehouse with DuckDB and dbt.">
+<title>24 million complaints and the errors that give no warning · Ana Clara Alcântara</title>
+<meta name="description" content="What 24 million telecom complaints showed, the defects they came with, and how I measured whether my data warehouse notices an error.">
+<meta property="og:title" content="24 million complaints and the errors that give no warning">
+<meta property="og:description" content="What 24 million telecom complaints showed, the defects they came with, and how I measured whether my data warehouse notices an error.">
 <meta property="og:image" content="https://anac-borba.github.io/img/previa/armazem.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,17 +36,22 @@
 <header class="topo"><a href="/en/">Ana Clara Alcântara</a><nav><a href="/artigos/armazem/" hreflang="pt-BR" lang="pt-BR">Português</a><button class="modo" type="button" aria-label="Toggle light and dark mode"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav></header>
 <main>
 <div class="abre">
-<h1>How I built a data warehouse that answers what no system knew</h1>
-<p class="lead" style="--i:1">Each of my projects kept its own data. I brought four of them together in a warehouse and, along the way, found out that my tests were barely testing anything.</p>
-<div class="meta" style="--i:2"><span>December 2026</span><span>4 min read</span></div>
+<h1>24 million complaints and the errors that give no warning</h1>
+<p class="lead" style="--i:1">I brought four of my projects into a data warehouse, then added a public base from Anatel, the Brazilian telecom regulator. Size was not the hard part. The hard part was the error that never shows on screen.</p>
+<div class="meta" style="--i:2"><span>January 2027</span><span>6 min read</span></div>
 </div>
-<nav class="indice" aria-label="In this article"><a href="#a-question-nobody-owns">A question nobody owns</a><a href="#distrust-the-source">Distrust the source</a><a href="#the-star-schema">The star schema</a><a href="#the-past-does-not-change">The past does not change</a><a href="#who-tests-the-tests">Who tests the tests</a><a href="#do-i-need-spark">Do I need Spark?</a><a href="#what-i-learned">What I learned</a></nav>
+<nav class="indice" aria-label="In this article"><a href="#what-brazil-complains-about">What Brazil complains about</a><a href="#the-error-that-gives-no-warning">The error that gives no warning</a><a href="#distrust-the-source">Distrust the source</a><a href="#planting-errors">Planting errors</a><a href="#who-tests-the-tests">Who tests the tests</a><a href="#a-question-nobody-owns">A question nobody owns</a><a href="#do-i-need-spark">Do I need Spark?</a><a href="#what-i-learned">What I learned</a></nav>
 <article class="artigo">
-<h2 class="s" id="a-question-nobody-owns">A question nobody owns</h2>
-<p class="s">When part of a site breaks, how many extra questions reach the support team? My error monitor knows about the errors. My knowledge base knows about the questions. Neither can answer.</p>
-<p class="s">That is what a data warehouse is for: copy what each system knows into one place, with the same names and the same dates, and then ask. Mine brings together Monitor de Erros (error tracking), Corpora (support knowledge base), Cora (personal finance) and Render Farm.</p>
-<p class="s">My projects see little real traffic. So most of the numbers come from an invented scenario, from July to December, that runs each system's real code. What is real, such as the GitHub history, is kept apart and labelled on the page.</p>
-<figure class="s"><div class="dia"><div class="fluxo"><span class="p" style="--i:0">Source</span><i class="p" style="--i:1"></i><span class="p" style="--i:2">Contract</span><i class="p" style="--i:3"></i><span class="p" style="--i:4">Bronze</span><i class="p" style="--i:5"></i><span class="p" style="--i:6">Silver</span><i class="p" style="--i:7"></i><span class="p" style="--i:8">Gold</span></div></div><figcaption>Each layer reads only the one before it. Bronze keeps what arrived, silver cleans it and gold answers questions.</figcaption></figure>
+<h2 class="s" id="what-brazil-complains-about">What Brazil complains about</h2>
+<p class="s">Anatel publishes every complaint against mobile, internet, landline and TV companies since 2015. That is 24 million rows, with nothing about who complained. I work in support, so I wanted to know what people complain about most.</p>
+<p class="s">Over ten years the total fell to a third, but one thing got worse. In the last twelve months, complaints about <em>cancelling</em> grew 29%, and the total grew 7%. These are people who asked to cancel and were ignored, or who could not even register the request.</p>
+<figure class="s"><img src="/artigos/armazem/cidades.jpg" alt="Complaints per 10,000 residents in the largest cities. Goiânia is in fifth place." width="1520" height="898" loading="lazy"><figcaption>Complaints per 10,000 residents, over twelve months. Goiânia, where I live, is fifth among the 49 cities with more than 500,000 people.</figcaption></figure>
+<p class="s">The numbers update every month on the <a href="https://anac-borba.github.io/armazem-de-dados/reclamacoes/">dashboard</a>, in Portuguese. They almost came out wrong.</p>
+
+<h2 class="s" id="the-error-that-gives-no-warning">The error that gives no warning</h2>
+<p class="s">The base comes in two files, an old one and a new one. One seems to continue the other. But January to May 2020 are in both. Adding everything up would count 1.27 million records twice, and 2020 would look like a terrible year for the companies. No program would complain.</p>
+<p class="s">There was more. Company names arrived with swapped letters, such as “TELECOMUNICA€åES”. The list of subjects changed several times and reached 89 names, so “Trouble cancelling” vanished and became “Cancellation”. Forty cities appear under more than one name.</p>
+<p class="s">Every correction is written in a table, with the reason. And a test checks, month by month, that the amount that went in is the amount that came out.</p>
 
 <h2 class="s" id="distrust-the-source">Distrust the source</h2>
 <p class="s">The most common mistake in a warehouse is believing what it receives. A field is renamed at the source, the load keeps running, and the dashboard shows a wrong number for weeks.</p>
@@ -54,14 +59,14 @@
 <pre class="s" tabindex="0"><code><span class="l"><span class="k">uso</span>:</span><span class="l">  <span class="k">guarda</span>: 12 meses</span><span class="l">  <span class="k">campos</span>:</span><span class="l">    pergunta_marca: {tipo: VARCHAR, <span class="k">sensibilidade</span>: pseudônimo}</span><span class="l">    confianca: {tipo: DOUBLE}</span><span class="l">  <span class="k">regras</span>:</span><span class="l">    confiança fora de 0 a 1: <span class="f">"confianca IS NULL OR confianca BETWEEN 0 AND 1"</span></span></code></pre>
 
 <p class="s">The same contract says what is personal data and how long it may be kept. That turned erasing a person from every layer into one command.</p>
+<figure class="s"><div class="dia"><div class="fluxo"><span class="p" style="--i:0">Source</span><i class="p" style="--i:1"></i><span class="p" style="--i:2">Contract</span><i class="p" style="--i:3"></i><span class="p" style="--i:4">Bronze</span><i class="p" style="--i:5"></i><span class="p" style="--i:6">Silver</span><i class="p" style="--i:7"></i><span class="p" style="--i:8">Gold</span></div></div><figcaption>Each layer reads only the one before it. Bronze keeps what arrived, silver cleans it and gold answers questions.</figcaption></figure>
 
-<h2 class="s" id="the-star-schema">The star schema</h2>
-<p class="s">Facts sit in the middle. They are what happened: an error, a question, a rendered frame. Dimensions sit around them and say when, where and with what. The gain comes from shared dimensions. Since the error and the question point to the same date and the same site module, they can be placed side by side.</p>
-<p class="s">That is what answered the opening question. In the scenario, four badly broken releases stayed live for 12 days and brought in 189 more questions than usual.</p>
-
-<h2 class="s" id="the-past-does-not-change">The past does not change</h2>
-<p class="s">If I change a shop's category today, last month's report has to stay the same. The known solution is to keep each version of the row with the dates it was valid for.</p>
-<p class="s">dbt does this by comparing today's table with yesterday's, but then the history lives in a single place. Lose it and it is gone. I preferred to keep each day's raw snapshot and work out the periods from them. I can delete everything and rebuild it with the same result, and a test checks that.</p>
+<h2 class="s" id="planting-errors">Planting errors</h2>
+<p class="s">Finding defects does not tell me how many slipped by. To know that, I need to know the answer. So I planted my own: I took 990,000 real rows from 2026 and spoiled some on purpose, in twelve ways. I swapped the state, dropped letters from a name, added two zeros.</p>
+<p class="s">Common checks look at whether a field is empty, has the right type and holds a value from a list. They found 33%. Then I let the warehouse learn from earlier years what usually goes together, such as the code, name and state of each city.</p>
+<figure class="s"><div class="dia"><div class="barra"><span>The basics</span><div><i class="p" style="width:33%"></i>33%</div><span>With history</span><div class="r"><i class="p" style="--i:4;width:78%"></i>81%</div></div></div><figcaption>How many of the errors planted in rows each approach found, averaged over five draws.</figcaption></figure>
+<p class="s">The cost is alarms on rows I did not touch, one in every 986. I looked at some, and several were real changes: a city that changed its name, another that had just been created.</p>
+<p class="s">What it does not find is a copied row. Anatel publishes identical rows that may be requests from different people, and without a protocol number there is no way to know. It found almost none, and I left that in plain sight in the table.</p>
 
 <h2 class="s" id="who-tests-the-tests">Who tests the tests</h2>
 <p class="s">The model had 144 tests and they all passed. I wanted to know whether they would notice a wrong calculation, so I wrote a program that breaks the SQL on purpose: it swaps a <code>&gt;</code> for a <code>&gt;=</code>, a sum for an average, or removes a filter. One break at a time, then it runs the tests.</p>
@@ -69,16 +74,23 @@
 <figure class="s"><div class="dia"><div class="barra"><span>At first</span><div><i class="p" style="width:19%"></i>24%</div><span>With 17 new tests</span><div class="r"><i class="p" style="--i:4;width:78%"></i>98%</div></div></div><figcaption>How many of the breaks that changed some number the tests noticed.</figcaption></figure>
 <p class="s">I wrote 17 tests with small inputs and answers worked out by hand. The figure rose to 98%. Every week the program breaks the SQL again and fails if the score drops below 90%. It was the part of the project that taught me the most.</p>
 
+<h2 class="s" id="a-question-nobody-owns">A question nobody owns</h2>
+<p class="s">When part of a site breaks, how many extra questions reach the support team? My error monitor knows about the errors. My knowledge base knows about the questions. Neither can answer.</p>
+<p class="s">That is what a data warehouse is for: copy what each system knows into one place, with the same names and the same dates, and then ask. Mine brings together Monitor de Erros (error tracking), Corpora (support knowledge base), Cora (personal finance) and Render Farm.</p>
+<p class="s">Facts sit in the middle. They are what happened: an error, a question, a rendered frame. Dimensions sit around them and say when, where and with what. The gain comes from shared dimensions. Since the error and the question point to the same date and the same site module, they can be placed side by side.</p>
+<p class="s">That is what answered the opening question. In the scenario, four badly broken releases stayed live for 12 days and brought in 189 more questions than usual.</p>
+<p class="s">This part uses an invented scenario that runs the real code of each system, because my projects see little use. It is kept apart from the Anatel data and labelled on the page.</p>
+
 <h2 class="s" id="do-i-need-spark">Do I need Spark?</h2>
 <p class="s">Many job ads ask for Spark, so I measured it. The same transformation, on the same computer, gave the same result in both. DuckDB was 4 to 16 times faster, up to 50 million rows.</p>
 <figure class="s"><div class="dia"><div class="barra"><span>Spark</span><div><i class="p" style="width:78%"></i>74 s</div><span>DuckDB</span><div class="r"><i class="p" style="--i:4;width:19%"></i>18 s</div></div></div><figcaption>Time for the same transformation over 50 million rows, the faster of two runs, on 4 cores.</figcaption></figure>
-<p class="s">This does not mean Spark is slow. It was made to split work across many machines, and my warehouse has 1.8 million rows in its largest test. What made a difference here was the order of the data in the file: sorted by day, a query over 20 million rows opened 2 blocks instead of 163.</p>
+<p class="s">This does not mean Spark is slow. It was made to split work across many machines, and my warehouse fits on one: the 24 million rows are loaded, modelled and tested in 41 seconds. What made a difference here was the order of the data in the file: sorted by day, a query over 20 million rows opened 2 blocks instead of 163.</p>
 
 <h2 class="s" id="what-i-learned">What I learned</h2>
 <ul>
-<li class="s">A passing test proves nothing on its own. It is worth breaking the code on purpose to see if anyone complains.</li>
-<li class="s">Keeping raw data costs space and gives back freedom. Every time I got the model wrong, all I had to do was rebuild it.</li>
-<li class="s">One definition per metric avoids arguments. The site, Power BI and BigQuery read from the same file, and a test checks that BigQuery gives the same number as the site.</li>
+<li class="s">The dangerous error is the one that gives no warning. A doubled number just looks like a bad year.</li>
+<li class="s">A passing test proves nothing on its own. It is worth spoiling the code and the data on purpose to see if anyone complains.</li>
+<li class="s">Keeping raw data gives back freedom. Every time I got the model wrong, all I had to do was rebuild it.</li>
 </ul>
 </article>
 </main>

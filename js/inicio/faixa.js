@@ -105,9 +105,10 @@ export function faixa() {
     d.style.setProperty('--f', p.fundo); d.style.setProperty('--t', p.tinta); d.style.setProperty('--x', x + 'px'); d.style.setProperty('--y', y + 'px')
     d.querySelector('img').src = `/img/capas/${p.id}-forma.webp`
     d.querySelector('h2').textContent = p.nome; d.querySelector('.d-area').textContent = p.area
-    d.querySelector('.d-texto').textContent = p.texto; d.querySelector('.d-feito').textContent = p.feito
+    d.querySelector('.d-texto').textContent = p.texto; d.querySelector('.d-resultado').textContent = p.resultado; d.querySelector('.d-feito').textContent = p.feito
     d.querySelector('.d-links').replaceChildren(...p.links.map(a => a.cloneNode(true)))
     d.showModal(); requestAnimationFrame(() => d.classList.add('sim')); document.body.classList.add('aberto')
+    history.replaceState(null, '', '#' + p.id)
   }
 
   tela.addEventListener('wheel', e => { e.preventDefault(); alvo += (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * 0.006; ocioso = 0 }, { passive: false })
@@ -130,8 +131,9 @@ export function faixa() {
   $('#faixa .ver').onclick = e => { const b = e.currentTarget.getBoundingClientRect(); abrir(ativo, b.left + b.width / 2, b.top) }
   addEventListener('keydown', e => { if (!vivo || document.body.classList.contains('aberto')) return; if (e.key === 'ArrowRight') mudar(1); if (e.key === 'ArrowLeft') mudar(-1) })
   const d = $('#detalhe')
-  const fechar = () => { d.classList.remove('sim'); setTimeout(() => { d.close(); document.body.classList.remove('aberto'); ocioso = 0 }, calmo.matches ? 0 : 650) }
+  const fechar = () => { d.classList.remove('sim'); setTimeout(() => { d.close(); document.body.classList.remove('aberto'); ocioso = 0; history.replaceState(null, '', location.pathname) }, calmo.matches ? 0 : 650) }
   d.querySelector('button').onclick = fechar; d.addEventListener('cancel', e => { e.preventDefault(); fechar() })
   addEventListener('resize', medir); medir()
-  return { ligar(v) { if (v === vivo) return; vivo = v; if (v) { antes = performance.now(); medir(); quadro = requestAnimationFrame(passoQuadro) } else cancelAnimationFrame(quadro) } }
+  const ir = i => { alvo = pos = i * passo; ocioso = 0.36; mostrar(i); if (!document.body.classList.contains('aberto')) abrir(i, innerWidth / 2, innerHeight / 2) }
+  return { ir, ligar(v) { if (v === vivo) return; vivo = v; if (v) { antes = performance.now(); medir(); quadro = requestAnimationFrame(passoQuadro) } else cancelAnimationFrame(quadro) } }
 }

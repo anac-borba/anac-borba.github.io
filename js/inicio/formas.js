@@ -3,9 +3,9 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 export const PROJETOS = [
   { id: 'lumiere', fundo: '#ff4f2e', tinta: '#170400' },
+  { id: 'armazem', fundo: '#c3ee3c', tinta: '#141c00' },
   { id: 'sidereus', fundo: '#14225c', tinta: '#ffffff' },
   { id: 'espiral', fundo: '#ffb21f', tinta: '#1b0b00' },
-  { id: 'armazem', fundo: '#c3ee3c', tinta: '#141c00' },
   { id: 'cinema', fundo: '#7d1238', tinta: '#ffe9ee' },
   { id: 'kvraft', fundo: '#bfaeff', tinta: '#0c0530' },
   { id: 'cora', fundo: '#7cc8ff', tinta: '#001a2e' },

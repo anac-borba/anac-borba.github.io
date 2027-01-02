@@ -14,7 +14,7 @@ document.querySelectorAll('[data-onda]').forEach(a => {
 
 let um, dois
 function mostrar() {
-  const pedido = location.hash.slice(1), versao = pedido === 'formas' || pedido === 'faixa' ? pedido : guardar(localStorage) || 'faixa', formas = versao === 'formas'
+  const pedido = location.hash.slice(1), projeto = PROJETOS.findIndex(p => p.id === pedido), versao = pedido === 'formas' || pedido === 'faixa' ? pedido : guardar(localStorage) || 'faixa', formas = versao === 'formas'
   guardar(localStorage, versao)
   $('#faixa').hidden = formas
   $('#palco').hidden = !formas
@@ -22,6 +22,7 @@ function mostrar() {
   $('#b-formas').setAttribute('aria-pressed', formas)
   raiz.style.setProperty('--menu', '#fff')
   if (formas) { scrollTo(0, 0); dois ??= palco(); um?.ligar(false); dois.ligar(true) } else { um ??= faixa(); dois?.ligar(false); um.ligar(true) }
+  if (projeto >= 0) (formas ? dois : um).ir(projeto)
 }
 
 function entrar() {
@@ -46,7 +47,7 @@ try {
   $('#b-formas').onclick = () => { location.hash = 'formas' }
   addEventListener('hashchange', mostrar)
   window.inicioPronto = true
-  if (guardar(sessionStorage)) raiz.classList.remove('carrega')
+  if (guardar(sessionStorage) || PROJETOS.some(p => p.id === location.hash.slice(1))) raiz.classList.remove('carrega')
   else { guardar(sessionStorage, 'visto'); entrar() }
 } catch {
   raiz.classList.remove('tresd', 'carrega')

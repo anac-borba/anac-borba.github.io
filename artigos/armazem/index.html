@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Como fiz um armazém de dados que responde o que nenhum sistema sabia · Ana Clara Alcântara</title>
-<meta name="description" content="Contratos, modelo estrela, histórico e testes que são testados: como construí o Armazém de Dados com DuckDB e dbt.">
-<meta property="og:title" content="Como fiz um armazém de dados que responde o que nenhum sistema sabia">
-<meta property="og:description" content="Contratos, modelo estrela, histórico e testes que são testados: como construí o Armazém de Dados com DuckDB e dbt.">
+<title>24 milhões de reclamações e os erros que não avisam · Ana Clara Alcântara</title>
+<meta name="description" content="O que 24 milhões de reclamações da Anatel mostraram, os defeitos que elas traziam e como medi se o meu armazém de dados percebe um erro.">
+<meta property="og:title" content="24 milhões de reclamações e os erros que não avisam">
+<meta property="og:description" content="O que 24 milhões de reclamações da Anatel mostraram, os defeitos que elas traziam e como medi se o meu armazém de dados percebe um erro.">
 <meta property="og:image" content="https://anac-borba.github.io/img/previa/armazem.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,17 +36,22 @@
 <header class="topo"><a href="/">Ana Clara Alcântara</a><nav><a href="/en/artigos/armazem/" hreflang="en" lang="en">English</a><button class="modo" type="button" aria-label="Alternar modo claro e escuro"><svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></nav></header>
 <main>
 <div class="abre">
-<h1>Como fiz um armazém de dados que responde o que nenhum sistema sabia</h1>
-<p class="lead" style="--i:1">Meus projetos guardavam cada um os seus dados. Juntei quatro deles num armazém e, no caminho, descobri que os meus testes quase não testavam nada.</p>
-<div class="meta" style="--i:2"><span>dezembro de 2026</span><span>4 min de leitura</span></div>
+<h1>24 milhões de reclamações e os erros que não avisam</h1>
+<p class="lead" style="--i:1">Juntei quatro projetos meus num armazém de dados e depois trouxe uma base pública da Anatel. O mais difícil não foi o tamanho. Foi o erro que não aparece na tela.</p>
+<div class="meta" style="--i:2"><span>janeiro de 2027</span><span>6 min de leitura</span></div>
 </div>
-<nav class="indice" aria-label="Neste artigo"><a href="#uma-pergunta-sem-dono">Uma pergunta sem dono</a><a href="#desconfiar-da-origem">Desconfiar da origem</a><a href="#o-modelo-estrela">O modelo estrela</a><a href="#o-passado-nao-muda">O passado não muda</a><a href="#quem-testa-os-testes">Quem testa os testes</a><a href="#precisa-de-spark">Precisa de Spark?</a><a href="#o-que-aprendi">O que aprendi</a></nav>
+<nav class="indice" aria-label="Neste artigo"><a href="#o-que-o-brasil-reclama">O que o Brasil reclama</a><a href="#o-erro-que-nao-avisa">O erro que não avisa</a><a href="#desconfiar-da-origem">Desconfiar da origem</a><a href="#plantar-erros">Plantar erros</a><a href="#quem-testa-os-testes">Quem testa os testes</a><a href="#uma-pergunta-sem-dono">Uma pergunta sem dono</a><a href="#precisa-de-spark">Precisa de Spark?</a><a href="#o-que-aprendi">O que aprendi</a></nav>
 <article class="artigo">
-<h2 class="s" id="uma-pergunta-sem-dono">Uma pergunta sem dono</h2>
-<p class="s">Quando uma parte de um site quebra, quantas perguntas a mais chegam no suporte? O meu monitor sabe dos erros. A minha base de conhecimento sabe das perguntas. Nenhum dos dois sabe responder.</p>
-<p class="s">Um armazém de dados existe para isso: copiar o que cada sistema sabe para um lugar só, com os mesmos nomes e as mesmas datas, e então perguntar. O meu junta o Monitor de Erros, o Corpora, o Cora e o Render Farm.</p>
-<p class="s">Os meus projetos têm pouco uso de verdade. Por isso, a maior parte dos números vem de um cenário inventado, de julho a dezembro, que roda o código real de cada sistema. O que é real, como o histórico do GitHub, fica separado e sinalizado na página.</p>
-<figure class="s"><div class="dia"><div class="fluxo"><span class="p" style="--i:0">Origem</span><i class="p" style="--i:1"></i><span class="p" style="--i:2">Contrato</span><i class="p" style="--i:3"></i><span class="p" style="--i:4">Bronze</span><i class="p" style="--i:5"></i><span class="p" style="--i:6">Prata</span><i class="p" style="--i:7"></i><span class="p" style="--i:8">Ouro</span></div></div><figcaption>Cada camada só lê a anterior. A bronze guarda o que chegou, a prata limpa e a ouro responde.</figcaption></figure>
+<h2 class="s" id="o-que-o-brasil-reclama">O que o Brasil reclama</h2>
+<p class="s">A Anatel publica todas as reclamações contra operadoras de celular, internet, telefone e TV desde 2015. São 24 milhões de linhas, sem nenhum dado de quem reclamou. Trabalho com suporte, então quis saber do que as pessoas mais se queixam.</p>
+<p class="s">Em dez anos, o total caiu para um terço, mas uma coisa piorou. Nos últimos doze meses, as reclamações sobre <em>cancelar</em> cresceram 29%, e o total, 7%. É gente que pediu para cancelar e não foi atendida, ou que nem conseguiu registrar o pedido.</p>
+<figure class="s"><img src="/artigos/armazem/cidades.jpg" alt="Reclamações para cada 10 mil moradores nas maiores cidades. Goiânia aparece em quinto lugar." width="1520" height="898" loading="lazy"><figcaption>Reclamações para cada 10 mil moradores, em doze meses. Goiânia, onde moro, é a quinta entre as 49 cidades com mais de 500 mil pessoas.</figcaption></figure>
+<p class="s">Os números se atualizam todo mês no <a href="https://anac-borba.github.io/armazem-de-dados/reclamacoes/">painel</a>. Eles quase saíram errados.</p>
+
+<h2 class="s" id="o-erro-que-nao-avisa">O erro que não avisa</h2>
+<p class="s">A base vem em dois arquivos, um antigo e um novo. Parece que um continua o outro. Só que janeiro a maio de 2020 estão nos dois. Somar tudo contaria 1,27 milhão de registros em dobro, e 2020 viraria um ano horrível para as operadoras. Nenhum programa reclamaria.</p>
+<p class="s">Havia mais. Nomes de empresa chegaram com letras trocadas, como “TELECOMUNICA€åES”. A lista de assuntos mudou várias vezes e chegou a 89 nomes, então “Dificuldade em cancelar” sumiu e virou “Cancelamento”. Quarenta municípios aparecem com mais de um nome.</p>
+<p class="s">Cada correção ficou escrita numa tabela, com o motivo. E um teste confere, mês a mês, se a quantidade que entrou é a mesma que saiu.</p>
 
 <h2 class="s" id="desconfiar-da-origem">Desconfiar da origem</h2>
 <p class="s">O erro mais comum de um armazém é acreditar no que recebe. Um campo muda de nome na origem, a carga continua rodando e o painel mostra um número errado por semanas.</p>
@@ -54,14 +59,14 @@
 <pre class="s" tabindex="0"><code><span class="l"><span class="k">uso</span>:</span><span class="l">  <span class="k">guarda</span>: 12 meses</span><span class="l">  <span class="k">campos</span>:</span><span class="l">    pergunta_marca: {tipo: VARCHAR, <span class="k">sensibilidade</span>: pseudônimo}</span><span class="l">    confianca: {tipo: DOUBLE}</span><span class="l">  <span class="k">regras</span>:</span><span class="l">    confiança fora de 0 a 1: <span class="f">"confianca IS NULL OR confianca BETWEEN 0 AND 1"</span></span></code></pre>
 
 <p class="s">O mesmo contrato diz o que é dado pessoal e por quanto tempo pode ficar guardado. Assim, apagar uma pessoa de todas as camadas virou um comando.</p>
+<figure class="s"><div class="dia"><div class="fluxo"><span class="p" style="--i:0">Origem</span><i class="p" style="--i:1"></i><span class="p" style="--i:2">Contrato</span><i class="p" style="--i:3"></i><span class="p" style="--i:4">Bronze</span><i class="p" style="--i:5"></i><span class="p" style="--i:6">Prata</span><i class="p" style="--i:7"></i><span class="p" style="--i:8">Ouro</span></div></div><figcaption>Cada camada só lê a anterior. A bronze guarda o que chegou, a prata limpa e a ouro responde.</figcaption></figure>
 
-<h2 class="s" id="o-modelo-estrela">O modelo estrela</h2>
-<p class="s">No centro ficam os fatos, que são o que aconteceu: um erro, uma pergunta, um quadro renderizado. Em volta ficam as dimensões, que dizem quando, onde e com o quê. O ganho vem das dimensões compartilhadas. Como o erro e a pergunta apontam para a mesma data e para o mesmo módulo do site, dá para colocar um ao lado do outro.</p>
-<p class="s">Foi o que respondeu a pergunta do começo. No cenário, quatro versões com defeito grave ficaram 12 dias no ar e trouxeram 189 perguntas a mais do que o normal.</p>
-
-<h2 class="s" id="o-passado-nao-muda">O passado não muda</h2>
-<p class="s">Se hoje eu troco a categoria de um mercado, o relatório do mês passado tem que continuar igual. A solução conhecida é guardar cada versão da linha com a data em que valeu.</p>
-<p class="s">O dbt faz isso comparando a tabela de hoje com a de ontem, mas aí o histórico mora em um lugar só. Se ele se perde, acabou. Preferi guardar o retrato bruto de cada dia e calcular os períodos a partir deles. Posso apagar tudo e montar de novo com o mesmo resultado, e um teste confere isso.</p>
+<h2 class="s" id="plantar-erros">Plantar erros</h2>
+<p class="s">Achar defeitos não diz quantos passaram sem eu ver. Para saber isso, é preciso conhecer a resposta. Então plantei os meus: peguei 990 mil linhas reais de 2026 e estraguei algumas de propósito, de doze jeitos. Troquei o estado, tirei letras de um nome, acrescentei dois zeros.</p>
+<p class="s">As conferências comuns olham se o campo está vazio, se o tipo está certo e se o valor está numa lista. Acharam 33%. Depois deixei o armazém aprender com os anos anteriores o que costuma andar junto, como o código, o nome e o estado de cada cidade.</p>
+<figure class="s"><div class="dia"><div class="barra"><span>O básico</span><div><i class="p" style="width:33%"></i>33%</div><span>Com o histórico</span><div class="r"><i class="p" style="--i:4;width:78%"></i>81%</div></div></div><figcaption>Quantos dos erros plantados nas linhas cada jeito achou, na média de cinco sorteios.</figcaption></figure>
+<p class="s">O custo são alarmes em linhas que eu não mexi, um a cada 986. Fui olhar alguns e vários eram mudanças de verdade: um município que trocou de nome, outro que acabou de ser criado.</p>
+<p class="s">O que ele não acha é linha copiada. A Anatel publica linhas iguais que podem ser pedidos de pessoas diferentes, e sem um número de protocolo não há como saber. Achou quase nenhuma, e deixei isso à vista na tabela.</p>
 
 <h2 class="s" id="quem-testa-os-testes">Quem testa os testes</h2>
 <p class="s">O modelo tinha 144 testes e todos passavam. Eu queria saber se eles perceberiam uma conta errada, então escrevi um programa que estraga o SQL de propósito: troca um <code>&gt;</code> por <code>&gt;=</code>, uma soma por uma média, apaga um filtro. Um estrago por vez, e em seguida roda os testes.</p>
@@ -69,16 +74,23 @@
 <figure class="s"><div class="dia"><div class="barra"><span>No começo</span><div><i class="p" style="width:19%"></i>24%</div><span>Com 17 testes novos</span><div class="r"><i class="p" style="--i:4;width:78%"></i>98%</div></div></div><figcaption>Quantos dos estragos que mudavam algum número os testes perceberam.</figcaption></figure>
 <p class="s">Escrevi 17 testes com entradas pequenas e respostas calculadas à mão. O número subiu para 98%. Toda semana o programa estraga o SQL de novo e falha se a nota cair abaixo de 90%. Foi a parte do projeto em que mais aprendi.</p>
 
+<h2 class="s" id="uma-pergunta-sem-dono">Uma pergunta sem dono</h2>
+<p class="s">Quando uma parte de um site quebra, quantas perguntas a mais chegam no suporte? O meu monitor sabe dos erros. A minha base de conhecimento sabe das perguntas. Nenhum dos dois sabe responder.</p>
+<p class="s">Um armazém de dados existe para isso: copiar o que cada sistema sabe para um lugar só, com os mesmos nomes e as mesmas datas, e então perguntar. O meu junta o Monitor de Erros, o Corpora, o Cora e o Render Farm.</p>
+<p class="s">No centro ficam os fatos, que são o que aconteceu: um erro, uma pergunta, um quadro renderizado. Em volta ficam as dimensões, que dizem quando, onde e com o quê. O ganho vem das dimensões compartilhadas. Como o erro e a pergunta apontam para a mesma data e para o mesmo módulo do site, dá para colocar um ao lado do outro.</p>
+<p class="s">Foi o que respondeu a pergunta do começo. No cenário, quatro versões com defeito grave ficaram 12 dias no ar e trouxeram 189 perguntas a mais do que o normal.</p>
+<p class="s">Essa parte usa um cenário inventado, que roda o código real de cada sistema, porque os meus projetos têm pouco uso. Fica separada da Anatel e sinalizada na página.</p>
+
 <h2 class="s" id="precisa-de-spark">Precisa de Spark?</h2>
 <p class="s">Muita vaga pede Spark, então fui medir. A mesma transformação, no mesmo computador, deu o mesmo resultado nos dois. O DuckDB foi de 4 a 16 vezes mais rápido, até 50 milhões de linhas.</p>
 <figure class="s"><div class="dia"><div class="barra"><span>Spark</span><div><i class="p" style="width:78%"></i>74 s</div><span>DuckDB</span><div class="r"><i class="p" style="--i:4;width:19%"></i>18 s</div></div></div><figcaption>Tempo da mesma transformação sobre 50 milhões de linhas, na mais rápida de duas medições, em 4 núcleos.</figcaption></figure>
-<p class="s">Isso não quer dizer que o Spark seja lento. Ele foi feito para dividir o trabalho entre muitas máquinas, e o meu armazém tem 1,8 milhão de linhas no maior teste. O que fez diferença aqui foi a ordem dos dados no arquivo: com eles ordenados por dia, uma consulta em 20 milhões de linhas abriu 2 blocos em vez de 163.</p>
+<p class="s">Isso não quer dizer que o Spark seja lento. Ele foi feito para dividir o trabalho entre muitas máquinas, e o meu armazém cabe numa só: as 24 milhões de linhas são carregadas, modeladas e testadas em 41 segundos. O que fez diferença aqui foi a ordem dos dados no arquivo: com eles ordenados por dia, uma consulta em 20 milhões de linhas abriu 2 blocos em vez de 163.</p>
 
 <h2 class="s" id="o-que-aprendi">O que aprendi</h2>
 <ul>
-<li class="s">Teste que passa não prova nada sozinho. Vale quebrar o código de propósito e ver se alguém reclama.</li>
-<li class="s">Guardar o dado bruto custa espaço e devolve liberdade. Todas as vezes em que errei no modelo, bastou montar de novo.</li>
-<li class="s">Uma definição por métrica evita discussão. O site, o Power BI e o BigQuery leem do mesmo arquivo, e um teste confere se o BigQuery dá o mesmo número que o site.</li>
+<li class="s">O erro perigoso é o que não avisa. Um número em dobro parece só um ano ruim.</li>
+<li class="s">Teste que passa não prova nada sozinho. Vale estragar o código e o dado de propósito e ver se alguém reclama.</li>
+<li class="s">Guardar o dado bruto devolve liberdade. Todas as vezes em que errei no modelo, bastou montar de novo.</li>
 </ul>
 </article>
 </main>

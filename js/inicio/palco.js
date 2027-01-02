@@ -63,5 +63,6 @@ export function palco() {
   }
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1 })
   addEventListener('resize', medir); medir()
-  return { ligar(v) { if (v === vivo) return; vivo = v; menu = ''; if (v) { medir(); quadro = requestAnimationFrame(passo) } else cancelAnimationFrame(quadro) } }
+  const ir = i => { p = i + 1; scrollTo(0, (i + 1) * innerHeight * 1.5) }
+  return { ir, ligar(v) { if (v === vivo) return; vivo = v; menu = ''; if (v) { medir(); quadro = requestAnimationFrame(passo) } else cancelAnimationFrame(quadro) } }
 }
